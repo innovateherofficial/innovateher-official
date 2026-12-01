@@ -68,6 +68,8 @@
       border-radius: 20px;
       padding: 32px;
       width: min(92vw, 480px);
+      max-height: 85vh;
+      overflow-y: auto;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
       position: fixed;
       inset: 0;
@@ -75,7 +77,8 @@
     }
     dialog.leader-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
     dialog.leader-dialog h3 { margin: 0 0 12px; font-size: 1.6rem; padding-right: 32px; }
-    dialog.leader-dialog p { margin: 0; line-height: 1.6; }
+    dialog.leader-dialog p { margin: 0 0 14px; line-height: 1.6; }
+    dialog.leader-dialog p:last-child { margin-bottom: 0; }
     .leader-dialog-close {
       position: absolute;
       top: 12px;
@@ -249,7 +252,9 @@
   <dialog class="leader-dialog" id="dialog-yasmine" aria-labelledby="dialog-yasmine-title">
     <button type="button" class="leader-dialog-close" aria-label="Close">&times;</button>
     <h3 id="dialog-yasmine-title">Yasmine Saloum</h3>
-    <p>Description coming soon.</p>
+    <p>Hi, I'm Yasmine, a high school student! I live in a small town by the coast in New Jersey, and I'm the kind of person who always has a new project or idea going. When I'm not building something, you'll find me playing on the varsity tennis team, getting lost in a book, baking something that may or may not turn out, listening to music, going on long walks, or hanging out with friends.</p>
+    <p>I've always wanted to know how things work, and that turned into a love of engineering. Underwater robotics competitions are where it clicked for me. Nothing beats the moment when something you built actually works after it failed five times. That hands-on, try-it-and-see approach is also what pulls me toward entrepreneurship and toward finding ways to make a difference in my community.</p>
+    <p>I'm happy to say yes to new experiences, especially the ones that push me outside my comfort zone, because they've introduced me to people and perspectives I wouldn't have found otherwise. I'm excited to bring that curiosity to InnovateHER and see what we can create together.</p>
   </dialog>
 
   <dialog class="leader-dialog" id="dialog-samantha" aria-labelledby="dialog-samantha-title">
