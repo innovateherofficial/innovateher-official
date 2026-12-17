@@ -1590,3 +1590,69 @@ input[type="radio"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================
+   JAVASCRIPT COMPATIBILITY FIXES
+   ========================================================= */
+
+/* Mobile navigation */
+@media (max-width: 720px) {
+  .site-header.menu-open .nav-links {
+    display: flex;
+  }
+
+  .nav-toggle.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+/* Modals */
+.modal-overlay.open {
+  display: flex;
+}
+
+/* Resource tabs */
+.resource-tab.active,
+.involve-tab.active {
+  border-color: var(--wine);
+  background: var(--wine);
+  color: var(--white);
+}
+
+.resource-panel.active,
+.involve-panel.active {
+  display: block;
+  animation: panelFade 250ms ease;
+}
+
+.resource-panel[hidden],
+.involve-panel[hidden],
+.event-card[hidden] {
+  display: none !important;
+}
+
+/* Event filters */
+.filter-tab.active {
+  border-color: var(--wine);
+  background: var(--wine);
+  color: var(--white);
+}
+
+#events-empty {
+  display: none;
+  padding: 35px 15px;
+  color: var(--text-body);
+  text-align: center;
+}
+
+#events-empty.show {
+  display: block;
+}
