@@ -1,344 +1,229 @@
+
 /* =========================================================
-   InnovateHER — Main JS
-   Mobile nav, modals, form success states.
-   Note: tab switching (Resources, Get Involved) and the events
-   category filter are handled in pure CSS via radio inputs —
-   see the ":checked" rules in style.css — so they keep working
-   even if this script fails to load.
+   INNOVATEHER — MAIN JAVASCRIPT
+   Mobile navigation, tabs, event filters, modals and forms.
    ========================================================= */
 
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-  /* ---------- Mobile nav toggle ---------- */
-  var navToggle = document.querySelector('.nav-toggle');
-  var siteHeader = document.querySelector('.site-header');
+  /* ---------- 1. MOBILE NAVIGATION ---------- */
+
+  const navToggle = document.querySelector(".nav-toggle");
+  const siteHeader = document.querySelector(".site-header");
 
   if (navToggle && siteHeader) {
-    navToggle.addEventListener('click', function () {
-      var isOpen = siteHeader.classList.toggle('menu-open');
-      navToggle.classList.toggle('open', isOpen);
-      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    navToggle.addEventListener("click", function () {
+      const isOpen = siteHeader.classList.toggle("menu-open");
+
+      navToggle.classList.toggle("open", isOpen);
+      navToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-    // Close mobile menu when a nav link is tapped
-    document.querySelectorAll('.nav-links a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        siteHeader.classList.remove('menu-open');
-        navToggle.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        siteHeader.classList.remove("menu-open");
+        navToggle.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
       });
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 720) {
+        siteHeader.classList.remove("menu-open");
+        navToggle.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
     });
   }
 
-  /* ---------- Generic modal handling (About page leadership cards) ---------- */
-  var modalTriggers = document.querySelectorAll('[data-modal-target]');
-  var modalOverlays = document.querySelectorAll('.modal-overlay');
+
+  /* ---------- 2. MODALS ---------- */
+
+  const modalTriggers = document.querySelectorAll("[data-modal-target]");
+  const modalOverlays = document.querySelectorAll(".modal-overlay");
+
+  function openModal(trigger) {
+    const targetId = trigger.getAttribute("data-modal-target");
+    const modal = document.getElementById(targetId);
+
+    if (modal) {
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+
+      const closeButton = modal.querySelector(".modal-close");
+      if (closeButton) closeButton.focus();
+    }
+  }
+
+  function closeModal(modal) {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+
+    const trigger = document.querySelector(
+      '[data-modal-target="' + modal.id + '"]'
+    );
+
+    if (trigger) trigger.focus();
+  }
 
   modalTriggers.forEach(function (trigger) {
-    trigger.addEventListener('click', function () {
-      openModalFromTrigger(trigger);
+    trigger.addEventListener("click", function () {
+      openModal(trigger);
     });
-    trigger.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openModalFromTrigger(trigger);
+
+    trigger.addEventListener("keydown", function (event) {
+      if (
+        (event.key === "Enter" || event.key === " ") &&
+        trigger.tagName !== "BUTTON" &&
+        trigger.tagName !== "A"
+      ) {
+        event.preventDefault();
+        openModal(trigger);
       }
     });
   });
 
-  function openModalFromTrigger(trigger) {
-    var targetId = trigger.getAttribute('data-modal-target');
-    var modal = document.getElementById(targetId);
-    if (modal) {
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-  }
+  modalOverlays.forEach(function (modal) {
+    const closeButton = modal.querySelector(".modal-close");
 
-  modalOverlays.forEach(function (overlay) {
-    var closeBtn = overlay.querySelector('.modal-close');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', function () {
-        closeModal(overlay);
+    if (closeButton) {
+      closeButton.addEventListener("click", function () {
+        closeModal(modal);
       });
     }
-    overlay.addEventListener('click', function (e) {
-      if (e.target === overlay) {
-        closeModal(overlay);
+
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) {
+        closeModal(modal);
       }
     });
   });
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      modalOverlays.forEach(function (overlay) {
-        if (overlay.classList.contains('open')) {
-          closeModal(overlay);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      modalOverlays.forEach(function (modal) {
+        if (modal.classList.contains("open")) {
+          closeModal(modal);
         }
       });
     }
   });
 
-  function closeModal(overlay) {
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
 
-  /* ---------- Newsletter + contact forms: lightweight success state ----------
-     These forms are static-site placeholders. Hook up your form backend of
-     choice (e.g. Formspree, Netlify Forms, Google Forms) by giving the
-     <form> a real "action" attribute — this handler just gives visual
-     feedback so the flow feels complete in the meantime. ---------- */
-  var demoForms = document.querySelectorAll('[data-demo-form]');
+  /* ---------- 3. GET INVOLVED TABS ---------- */
 
-  demoForms.forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var successEl = form.querySelector('.form-success');
-      if (successEl) {
-        successEl.classList.add('show');
-      }
-      form.reset();
-    });
-  });
-
-});    trigger.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openModalFromTrigger(trigger);
-      }
-    });
-  });
-
-  function openModalFromTrigger(trigger) {
-    var targetId = trigger.getAttribute('data-modal-target');
-    var modal = document.getElementById(targetId);
-    if (modal) {
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-  }
-
-  modalOverlays.forEach(function (overlay) {
-    var closeBtn = overlay.querySelector('.modal-close');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', function () {
-        closeModal(overlay);
-      });
-    }
-    overlay.addEventListener('click', function (e) {
-      if (e.target === overlay) {
-        closeModal(overlay);
-      }
-    });
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      modalOverlays.forEach(function (overlay) {
-        if (overlay.classList.contains('open')) {
-          closeModal(overlay);
-        }
-      });
-    }
-  });
-
-  function closeModal(overlay) {
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  /* ---------- Get Involved: tab switching ---------- */
-  var involveTabs = document.querySelectorAll('.involve-tab');
-  var involvePanels = document.querySelectorAll('.involve-panel');
+  const involveTabs = document.querySelectorAll(".involve-tab");
+  const involvePanels = document.querySelectorAll(".involve-panel");
 
   involveTabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var targetPanel = tab.getAttribute('data-tab-target');
+    tab.addEventListener("click", function () {
+      const targetId = tab.getAttribute("data-tab-target");
 
-      involveTabs.forEach(function (t) { t.classList.remove('active'); });
-      involvePanels.forEach(function (p) { p.classList.remove('active'); });
+      involveTabs.forEach(function (item) {
+        item.classList.remove("active");
+        item.setAttribute("aria-selected", "false");
+      });
 
-      tab.classList.add('active');
-      var panel = document.getElementById(targetPanel);
-      if (panel) panel.classList.add('active');
+      involvePanels.forEach(function (panel) {
+        panel.classList.remove("active");
+        panel.hidden = true;
+      });
+
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+
+      const targetPanel = document.getElementById(targetId);
+
+      if (targetPanel) {
+        targetPanel.classList.add("active");
+        targetPanel.hidden = false;
+      }
     });
   });
 
-  /* ---------- Resources: grade-level tab switching ---------- */
-  var resourceTabs = document.querySelectorAll('.resource-tab');
-  var resourcePanels = document.querySelectorAll('.resource-panel');
+
+  /* ---------- 4. RESOURCES TABS ---------- */
+
+  const resourceTabs = document.querySelectorAll(".resource-tab");
+  const resourcePanels = document.querySelectorAll(".resource-panel");
 
   resourceTabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var targetPanel = tab.getAttribute('data-tab-target');
+    tab.addEventListener("click", function () {
+      const targetId = tab.getAttribute("data-tab-target");
 
-      resourceTabs.forEach(function (t) { t.classList.remove('active'); });
-      resourcePanels.forEach(function (p) { p.classList.remove('active'); });
+      resourceTabs.forEach(function (item) {
+        item.classList.remove("active");
+        item.setAttribute("aria-selected", "false");
+      });
 
-      tab.classList.add('active');
-      var panel = document.getElementById(targetPanel);
-      if (panel) panel.classList.add('active');
+      resourcePanels.forEach(function (panel) {
+        panel.classList.remove("active");
+        panel.hidden = true;
+      });
+
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+
+      const targetPanel = document.getElementById(targetId);
+
+      if (targetPanel) {
+        targetPanel.classList.add("active");
+        targetPanel.hidden = false;
+      }
     });
   });
 
-  /* ---------- Events: category filter ---------- */
-  var filterTabs = document.querySelectorAll('.filter-tab');
-  var eventCards = document.querySelectorAll('[data-event-category]');
-  var eventsEmpty = document.getElementById('events-empty');
+
+  /* ---------- 5. EVENTS CATEGORY FILTER ---------- */
+
+  const filterTabs = document.querySelectorAll(".filter-tab");
+  const eventCards = document.querySelectorAll("[data-event-category]");
+  const eventsEmpty = document.getElementById("events-empty");
 
   filterTabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var filter = tab.getAttribute('data-filter');
+    tab.addEventListener("click", function () {
+      const filter = tab.getAttribute("data-filter");
+      let visibleCount = 0;
 
-      filterTabs.forEach(function (t) { t.classList.remove('active'); });
-      tab.classList.add('active');
+      filterTabs.forEach(function (item) {
+        item.classList.remove("active");
+        item.setAttribute("aria-pressed", "false");
+      });
 
-      var visibleCount = 0;
+      tab.classList.add("active");
+      tab.setAttribute("aria-pressed", "true");
+
       eventCards.forEach(function (card) {
-        var category = card.getAttribute('data-event-category');
-        var show = filter === 'all' || filter === category;
-        card.style.display = show ? '' : 'none';
-        if (show) visibleCount++;
+        const category = card.getAttribute("data-event-category");
+        const shouldShow = filter === "all" || filter === category;
+
+        card.hidden = !shouldShow;
+
+        if (shouldShow) visibleCount++;
       });
 
       if (eventsEmpty) {
-        eventsEmpty.classList.toggle('show', visibleCount === 0);
+        eventsEmpty.classList.toggle("show", visibleCount === 0);
       }
     });
   });
 
-  /* ---------- Newsletter + contact forms: lightweight success state ----------
-     These forms are static-site placeholders. Hook up your form backend of
-     choice (e.g. Formspree, Netlify Forms, Google Forms) by giving the
-     <form> a real "action" attribute — this handler just gives visual
-     feedback so the flow feels complete in the meantime. ---------- */
-  var demoForms = document.querySelectorAll('[data-demo-form]');
+
+  /* ---------- 6. DEMO FORMS ---------- */
+
+  const demoForms = document.querySelectorAll("[data-demo-form]");
 
   demoForms.forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var successEl = form.querySelector('.form-success');
-      if (successEl) {
-        successEl.classList.add('show');
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const successMessage = form.querySelector(".form-success");
+
+      if (successMessage) {
+        successMessage.classList.add("show");
+        successMessage.setAttribute("role", "status");
       }
-      form.reset();
-    });
-  });
 
-});    trigger.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openModalFromTrigger(trigger);
-      }
-    });
-  });
-
-  function openModalFromTrigger(trigger) {
-    var targetId = trigger.getAttribute('data-modal-target');
-    var modal = document.getElementById(targetId);
-    if (modal) {
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-  }
-
-  modalOverlays.forEach(function (overlay) {
-    var closeBtn = overlay.querySelector('.modal-close');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', function () {
-        closeModal(overlay);
-      });
-    }
-    overlay.addEventListener('click', function (e) {
-      if (e.target === overlay) {
-        closeModal(overlay);
-      }
-    });
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      modalOverlays.forEach(function (overlay) {
-        if (overlay.classList.contains('open')) {
-          closeModal(overlay);
-        }
-      });
-    }
-  });
-
-  function closeModal(overlay) {
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  /* ---------- Get Involved: tab switching ---------- */
-  var involveTabs = document.querySelectorAll('.involve-tab');
-  var involvePanels = document.querySelectorAll('.involve-panel');
-
-  involveTabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var targetPanel = tab.getAttribute('data-tab-target');
-
-      involveTabs.forEach(function (t) { t.classList.remove('active'); });
-      involvePanels.forEach(function (p) { p.classList.remove('active'); });
-
-      tab.classList.add('active');
-      var panel = document.getElementById(targetPanel);
-      if (panel) panel.classList.add('active');
-    });
-  });
-
-  /* ---------- Resources: grade-level tab switching ---------- */
-  var resourceTabs = document.querySelectorAll('.resource-tab');
-  var resourcePanels = document.querySelectorAll('.resource-panel');
-
-  resourceTabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var targetPanel = tab.getAttribute('data-tab-target');
-
-      resourceTabs.forEach(function (t) { t.classList.remove('active'); });
-      resourcePanels.forEach(function (p) { p.classList.remove('active'); });
-
-      tab.classList.add('active');
-      var panel = document.getElementById(targetPanel);
-      if (panel) panel.classList.add('active');
-    });
-  });
-
-  /* ---------- Events: category filter ---------- */
-  var filterTabs = document.querySelectorAll('.filter-tab');
-  var eventCards = document.querySelectorAll('[data-event-category]');
-
-  filterTabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var filter = tab.getAttribute('data-filter');
-
-      filterTabs.forEach(function (t) { t.classList.remove('active'); });
-      tab.classList.add('active');
-
-      eventCards.forEach(function (card) {
-        var category = card.getAttribute('data-event-category');
-        var show = filter === 'all' || filter === category;
-        card.style.display = show ? '' : 'none';
-      });
-    });
-  });
-
-  /* ---------- Newsletter + contact forms: lightweight success state ----------
-     These forms are static-site placeholders. Hook up your form backend of
-     choice (e.g. Formspree, Netlify Forms, Google Forms) by giving the
-     <form> a real "action" attribute — this handler just gives visual
-     feedback so the flow feels complete in the meantime. ---------- */
-  var demoForms = document.querySelectorAll('[data-demo-form]');
-
-  demoForms.forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var successEl = form.querySelector('.form-success');
-      if (successEl) {
-        successEl.classList.add('show');
-      }
       form.reset();
     });
   });
