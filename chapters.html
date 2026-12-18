@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapters — InnovateHER</title>
+  <meta name="description" content="Find an InnovateHER chapter near you, or start your own.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-mark">
+          <img src="assets/images/logo.png" alt="" onerror="this.parentElement.style.display='none'">
+        </span>
+        Innovate<span class="her">HER</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="chapters.html" aria-current="page">Chapters</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="get-involved.html" class="btn btn-primary">Join the movement</a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ PAGE HERO ============ -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Chapters</span>
+        <h1>Find your <em>chapter</em>.</h1>
+        <p>InnovateHER chapters are run by girls and volunteers in their own communities. Pick your state to see what's near you.</p>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>&rsaquo;</span>
+          <span class="current">Chapters</span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ STATE PICKER ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="state-legend" aria-hidden="true">
+          <span><i class="dot dot-active"></i> Active chapters</span>
+          <span><i class="dot"></i> Coming soon</span>
+        </div>
+
+        <!-- To open a new state: change its <button> into an <a class="state-tile active" href="chapters/xx.html">
+             (copy chapters/nj.html for the new page). -->
+        <div class="state-grid">
+          <button type="button" class="state-tile" data-state="Alabama" aria-controls="state-panel"><span class="state-name">Alabama</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Alaska" aria-controls="state-panel"><span class="state-name">Alaska</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Arizona" aria-controls="state-panel"><span class="state-name">Arizona</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Arkansas" aria-controls="state-panel"><span class="state-name">Arkansas</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="California" aria-controls="state-panel"><span class="state-name">California</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Colorado" aria-controls="state-panel"><span class="state-name">Colorado</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Connecticut" aria-controls="state-panel"><span class="state-name">Connecticut</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Delaware" aria-controls="state-panel"><span class="state-name">Delaware</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Florida" aria-controls="state-panel"><span class="state-name">Florida</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Georgia" aria-controls="state-panel"><span class="state-name">Georgia</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Hawaii" aria-controls="state-panel"><span class="state-name">Hawaii</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Idaho" aria-controls="state-panel"><span class="state-name">Idaho</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Illinois" aria-controls="state-panel"><span class="state-name">Illinois</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Indiana" aria-controls="state-panel"><span class="state-name">Indiana</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Iowa" aria-controls="state-panel"><span class="state-name">Iowa</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Kansas" aria-controls="state-panel"><span class="state-name">Kansas</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Kentucky" aria-controls="state-panel"><span class="state-name">Kentucky</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Louisiana" aria-controls="state-panel"><span class="state-name">Louisiana</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Maine" aria-controls="state-panel"><span class="state-name">Maine</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Maryland" aria-controls="state-panel"><span class="state-name">Maryland</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Massachusetts" aria-controls="state-panel"><span class="state-name">Massachusetts</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Michigan" aria-controls="state-panel"><span class="state-name">Michigan</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Minnesota" aria-controls="state-panel"><span class="state-name">Minnesota</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Mississippi" aria-controls="state-panel"><span class="state-name">Mississippi</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Missouri" aria-controls="state-panel"><span class="state-name">Missouri</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Montana" aria-controls="state-panel"><span class="state-name">Montana</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Nebraska" aria-controls="state-panel"><span class="state-name">Nebraska</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Nevada" aria-controls="state-panel"><span class="state-name">Nevada</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="New Hampshire" aria-controls="state-panel"><span class="state-name">New Hampshire</span><span class="state-status">Coming soon</span></button>
+          <a class="state-tile active" href="chapters/nj.html"><span class="state-name">New Jersey</span><span class="state-status">Active chapters</span></a>
+          <button type="button" class="state-tile" data-state="New Mexico" aria-controls="state-panel"><span class="state-name">New Mexico</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="New York" aria-controls="state-panel"><span class="state-name">New York</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="North Carolina" aria-controls="state-panel"><span class="state-name">North Carolina</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="North Dakota" aria-controls="state-panel"><span class="state-name">North Dakota</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Ohio" aria-controls="state-panel"><span class="state-name">Ohio</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Oklahoma" aria-controls="state-panel"><span class="state-name">Oklahoma</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Oregon" aria-controls="state-panel"><span class="state-name">Oregon</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Pennsylvania" aria-controls="state-panel"><span class="state-name">Pennsylvania</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Rhode Island" aria-controls="state-panel"><span class="state-name">Rhode Island</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="South Carolina" aria-controls="state-panel"><span class="state-name">South Carolina</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="South Dakota" aria-controls="state-panel"><span class="state-name">South Dakota</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Tennessee" aria-controls="state-panel"><span class="state-name">Tennessee</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Texas" aria-controls="state-panel"><span class="state-name">Texas</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Utah" aria-controls="state-panel"><span class="state-name">Utah</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Vermont" aria-controls="state-panel"><span class="state-name">Vermont</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Virginia" aria-controls="state-panel"><span class="state-name">Virginia</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Washington" aria-controls="state-panel"><span class="state-name">Washington</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="West Virginia" aria-controls="state-panel"><span class="state-name">West Virginia</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Wisconsin" aria-controls="state-panel"><span class="state-name">Wisconsin</span><span class="state-status">Coming soon</span></button>
+          <button type="button" class="state-tile" data-state="Wyoming" aria-controls="state-panel"><span class="state-name">Wyoming</span><span class="state-status">Coming soon</span></button>
+        </div>
+
+        <!-- Shown when someone clicks a state with no chapter yet (see js/main.js) -->
+        <div class="state-panel" id="state-panel" hidden tabindex="-1" aria-live="polite">
+          <h3 id="state-panel-title"></h3>
+          <p>There isn't an InnovateHER chapter here yet &mdash; which means you could be the first! We'll help you get started.</p>
+          <div class="actions">
+            <a href="get-involved.html?tab=chapter" class="btn btn-primary">Start a chapter</a>
+            <a href="mailto:innovateheroffcl@gmail.com" class="btn btn-secondary">Email us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ START A CHAPTER ============ -->
+    <section class="section bg-blush">
+      <div class="container know-more">
+        <span class="section-eyebrow">Start a chapter</span>
+        <h2>Don't have a chapter near you?</h2>
+        <p>Bring InnovateHER to your school or community. Each chapter runs its own events and volunteers, and decides how to share them &mdash; with a website, social media, or whatever works for your community.</p>
+        <div class="actions">
+          <a href="get-involved.html?tab=chapter" class="btn btn-primary">Start a local chapter</a>
+          <a href="mailto:innovateheroffcl@gmail.com" class="btn btn-secondary">Email us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+ <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-mark">
+              <img src="assets/images/logo.png" alt="" onerror="this.parentElement.style.display='none'">
+            </span>
+            Innovate<span class="her">HER</span>
+          </a>
+          <p>A girls-led national community empowering young women to lead, create, and innovate with confidence.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/innovateheroffcl/" target="_blank" rel="noopener" aria-label="InnovateHER on Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <!-- TODO: replace # with your Facebook page link -->
+            <a href="#" target="_blank" rel="noopener" aria-label="InnovateHER on Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <!-- TODO: replace # with your TikTok page link -->
+            <a href="#" target="_blank" rel="noopener" aria-label="InnovateHER on TikTok">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="chapters.html">Chapters</a></li>
+            <li><a href="get-involved.html">Get involved</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:innovateheroffcl@gmail.com">innovateheroffcl@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 InnovateHER. All rights reserved.
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
