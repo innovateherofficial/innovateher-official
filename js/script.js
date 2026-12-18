@@ -94,4 +94,33 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  /* ---------- 3. CHAPTERS: click a state with no chapter yet ---------- */
+
+  var stateTiles = document.querySelectorAll(".state-tile[data-state]");
+  var statePanel = document.getElementById("state-panel");
+  var statePanelTitle = document.getElementById("state-panel-title");
+
+  if (stateTiles.length && statePanel && statePanelTitle) {
+    stateTiles.forEach(function (tile) {
+      tile.addEventListener("click", function () {
+        stateTiles.forEach(function (t) { t.setAttribute("aria-pressed", "false"); });
+        tile.setAttribute("aria-pressed", "true");
+        statePanelTitle.textContent = "No chapter in " + tile.getAttribute("data-state") + " yet";
+        statePanel.hidden = false;
+        statePanel.scrollIntoView({ behavior: "smooth", block: "center" });
+        statePanel.focus({ preventScroll: true });
+      });
+    });
+  }
+
+
+  /* ---------- 4. GET INVOLVED: open the right tab from a link ---------- */
+  /* e.g. get-involved.html?tab=chapter opens "Start a chapter" */
+
+  var tabParam = new URLSearchParams(window.location.search).get("tab");
+  if (tabParam === "chapter") {
+    var chapterRadio = document.getElementById("tab-chapter");
+    if (chapterRadio) chapterRadio.checked = true;
+  }
+
 });
