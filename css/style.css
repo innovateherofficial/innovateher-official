@@ -414,7 +414,7 @@ em {
   gap: 18px;
   border: 3px solid var(--blush);
   border-radius: var(--radius-md);
-  background: var(--white);
+  background: var(--wine);
   box-shadow: var(--shadow-soft);
   transition: transform var(--transition), box-shadow var(--transition), border-color 150ms;
 }
@@ -435,12 +435,14 @@ em {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: var(--butter);
+  background: var(--pink);
   color: var(--wine);
 }
 
+
 .mission-card:nth-child(2) .icon { background: var(--white); }
 .mission-card:nth-child(3) .icon { background: var(--white); }
+.mission-card:nth-child(1) .icon { background: var(--white); }
 
 .feature-grid, .values-grid, .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; text-align: left; }
 
