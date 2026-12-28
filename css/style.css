@@ -424,7 +424,7 @@ em {
 .mission-card p { font-size: 16px; line-height: 1.65; }
 .mission-card.accent { border-color: var(--wine); background: var(--wine); }
 .mission-card.accent h3 { color: var(--white); }
-.mission-card.accent p { color: rgba(255, 255, 255, 0.85); }
+.mission-card.accent p { color: rgba(255, 255, 255); }
 
 /* Round pastel icon bubbles */
 .icon {
@@ -450,6 +450,7 @@ em {
   padding: 36px 30px;
   border: 3px solid var(--blush);
   border-radius: var(--radius-lg);
+   color: var(--white)
   background: var(--white);
   box-shadow: var(--shadow-soft);
   transition: transform var(--transition), box-shadow var(--transition), border-color 150ms;
