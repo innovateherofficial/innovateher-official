@@ -10,50 +10,30 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    .chapter-directory-controls {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(210px, 260px);
-      gap: 18px;
-      align-items: end;
-      margin: 0 0 22px;
+    .chapter-tools {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
     }
 
-    .chapter-search-wrap,
-    .chapter-filter-wrap {
-      display: grid;
-      gap: 8px;
-    }
-
-    .control-label {
-      color: var(--color-text, #4b3038);
-      font-size: .82rem;
-      font-weight: 600;
-      letter-spacing: .04em;
-    }
-
-    .chapter-search,
-    .chapter-status-filter {
-      width: 100%;
-      min-height: 48px;
-      padding: 12px 15px;
-      border: 1px solid rgba(100, 43, 61, .2);
-      border-radius: 10px;
-      background: #fff;
-      color: #3f3034;
+    .chapter-tools input,
+    .chapter-tools select {
+      padding: 13px 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
       font: inherit;
-      outline: none;
+      background: white;
+      color: #333;
     }
 
-    .chapter-search:focus,
-    .chapter-status-filter:focus {
-      border-color: #9b5369;
-      box-shadow: 0 0 0 3px rgba(184, 117, 134, .17);
+    .chapter-tools input {
+      flex: 1;
+      min-width: 220px;
     }
 
-    .chapter-results-count {
-      margin: 0 0 14px;
-      color: #786970;
-      font-size: .88rem;
+    .chapter-tools select {
+      min-width: 190px;
     }
 
     .state-grid {
@@ -63,45 +43,33 @@
     }
 
     .state-tile {
+      width: 100%;
       min-width: 0;
+      text-align: left;
+      cursor: pointer;
     }
 
     .state-tile[hidden] {
       display: none !important;
     }
 
-    .state-tile:not(.active) {
-      cursor: pointer;
+    .state-tile.active {
+      text-decoration: none;
     }
 
-    .state-tile.active .state-status {
-      color: #52785d;
+    .state-results {
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: #777;
     }
 
-    .state-tile:not(.active) .state-status {
-      color: #8a7b80;
-    }
-
-    .state-no-results {
-      grid-column: 1 / -1;
-      padding: 26px 20px;
-      border: 1px dashed rgba(100, 43, 61, .25);
-      border-radius: 12px;
-      color: #786970;
-      text-align: center;
-    }
-
-    @media (max-width: 760px) {
+    @media (max-width: 700px) {
       .state-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
-      .chapter-directory-controls {
-        grid-template-columns: 1fr;
-      }
     }
 
-    @media (max-width: 440px) {
+    @media (max-width: 430px) {
       .state-grid {
         grid-template-columns: 1fr;
       }
@@ -111,30 +79,27 @@
 
 <body>
 
-  <!-- HEADER -->
+  <!-- HEADER / NAV -->
   <header class="site-header">
     <nav class="nav">
       <a href="index.html" class="nav-logo">
         <span class="logo-mark">
-          <img src="assets/images/logo.png" alt=""
-            onerror="this.parentElement.style.display='none'">
+          <img src="assets/images/logo.png" alt="" onerror="this.parentElement.style.display='none'">
         </span>
         Innovate<span class="her">HER</span>
       </a>
 
       <ul class="nav-links">
         <li><a href="about.html">About</a></li>
+        <li><a href="events.html">Events</a></li>
         <li><a href="resources.html">Resources</a></li>
         <li><a href="chapters.html" aria-current="page">Chapters</a></li>
         <li><a href="get-involved.html">Get Involved</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="get-involved.html" class="btn btn-primary">
-          Join the movement
-        </a>
-        <button class="nav-toggle" aria-label="Toggle menu"
-          aria-expanded="false">
+        <a href="get-involved.html" class="btn btn-primary">Join the movement</a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -148,11 +113,7 @@
       <div class="container">
         <span class="eyebrow">Chapters</span>
         <h1>Find your <em>chapter</em>.</h1>
-        <p>
-          Explore InnovateHER chapters across the country.
-          Search by state or filter by chapter status to find
-          a community near you.
-        </p>
+        <p>InnovateHER chapters are run by girls and volunteers in their own communities. Find a chapter near you or bring InnovateHER to your own community.</p>
 
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <a href="index.html">Home</a>
@@ -166,126 +127,310 @@
     <section class="section">
       <div class="container">
 
-        <!-- SEARCH AND FILTER -->
-        <div class="chapter-directory-controls"
-          role="search" aria-label="Search and filter chapters">
-
-          <label class="chapter-search-wrap" for="chapter-search">
-            <span class="control-label">Search states</span>
-            <input
-              id="chapter-search"
-              class="chapter-search"
-              type="search"
-              placeholder="Search by state name..."
-              autocomplete="off">
-          </label>
-
-          <label class="chapter-filter-wrap"
-            for="chapter-status-filter">
-            <span class="control-label">Chapter status</span>
-            <select id="chapter-status-filter"
-              class="chapter-status-filter">
-              <option value="all">All states</option>
-              <option value="active">Active chapters</option>
-              <option value="inactive">Inactive states</option>
-            </select>
-          </label>
-        </div>
-
-        <!-- STATUS LEGEND -->
         <div class="state-legend" aria-hidden="true">
-          <span>
-            <i class="dot dot-active"></i>
-            Active chapter
-          </span>
-          <span>
-            <i class="dot"></i>
-            Inactive state
-          </span>
+          <span><i class="dot dot-active"></i> Active chapters</span>
+          <span><i class="dot"></i> Coming soon</span>
         </div>
 
-        <p class="chapter-results-count"
-          id="chapter-results-count" aria-live="polite">
-          Showing all 50 states
+        <!-- SEARCH AND FILTER -->
+        <div class="chapter-tools">
+          <input
+            type="search"
+            id="state-search"
+            placeholder="Search for a state..."
+            aria-label="Search states"
+          >
+
+          <select id="state-filter" aria-label="Filter states">
+            <option value="all">All states</option>
+            <option value="active">Active chapters</option>
+            <option value="inactive">Coming soon</option>
+          </select>
+        </div>
+
+        <p class="state-results" id="state-results" aria-live="polite">
+          Showing 50 states
         </p>
 
-        <!-- STATE CARDS -->
-        <div class="state-grid">
+        <div class="state-grid" id="state-grid">
 
-          <button type="button" class="state-tile" data-status="inactive" data-state="Alabama" aria-controls="state-panel"><span class="state-name">Alabama</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Alaska" aria-controls="state-panel"><span class="state-name">Alaska</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Arizona" aria-controls="state-panel"><span class="state-name">Arizona</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Arkansas" aria-controls="state-panel"><span class="state-name">Arkansas</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="California" aria-controls="state-panel"><span class="state-name">California</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Colorado" aria-controls="state-panel"><span class="state-name">Colorado</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Connecticut" aria-controls="state-panel"><span class="state-name">Connecticut</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Delaware" aria-controls="state-panel"><span class="state-name">Delaware</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Florida" aria-controls="state-panel"><span class="state-name">Florida</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Georgia" aria-controls="state-panel"><span class="state-name">Georgia</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Hawaii" aria-controls="state-panel"><span class="state-name">Hawaii</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Idaho" aria-controls="state-panel"><span class="state-name">Idaho</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Illinois" aria-controls="state-panel"><span class="state-name">Illinois</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Indiana" aria-controls="state-panel"><span class="state-name">Indiana</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Iowa" aria-controls="state-panel"><span class="state-name">Iowa</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Kansas" aria-controls="state-panel"><span class="state-name">Kansas</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Kentucky" aria-controls="state-panel"><span class="state-name">Kentucky</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Louisiana" aria-controls="state-panel"><span class="state-name">Louisiana</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Maine" aria-controls="state-panel"><span class="state-name">Maine</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Maryland" aria-controls="state-panel"><span class="state-name">Maryland</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Massachusetts" aria-controls="state-panel"><span class="state-name">Massachusetts</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Michigan" aria-controls="state-panel"><span class="state-name">Michigan</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Minnesota" aria-controls="state-panel"><span class="state-name">Minnesota</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Mississippi" aria-controls="state-panel"><span class="state-name">Mississippi</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Missouri" aria-controls="state-panel"><span class="state-name">Missouri</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Montana" aria-controls="state-panel"><span class="state-name">Montana</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Nebraska" aria-controls="state-panel"><span class="state-name">Nebraska</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Nevada" aria-controls="state-panel"><span class="state-name">Nevada</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="New Hampshire" aria-controls="state-panel"><span class="state-name">New Hampshire</span><span class="state-status">Inactive</span></button>
+          <button type="button" class="state-tile" data-state="Alabama" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Alabama</span>
+            <span class="state-status">Coming soon</span>
+          </button>
 
-          <!-- New Jersey: ACTIVE -->
-          <a class="state-tile active"
-            data-status="active"
-            href="chapters/nj.html">
+          <button type="button" class="state-tile" data-state="Alaska" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Alaska</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Arizona" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Arizona</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Arkansas" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Arkansas</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="California" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">California</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Colorado" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Colorado</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Connecticut" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Connecticut</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Delaware" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Delaware</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Florida" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Florida</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Georgia" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Georgia</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Hawaii" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Hawaii</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Idaho" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Idaho</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Illinois" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Illinois</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Indiana" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Indiana</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Iowa" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Iowa</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Kansas" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Kansas</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Kentucky" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Kentucky</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Louisiana" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Louisiana</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Maine" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Maine</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Maryland" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Maryland</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Massachusetts" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Massachusetts</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Michigan" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Michigan</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Minnesota" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Minnesota</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Mississippi" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Mississippi</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Missouri" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Missouri</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Montana" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Montana</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Nebraska" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Nebraska</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Nevada" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Nevada</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="New Hampshire" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">New Hampshire</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <a class="state-tile active" href="chapters/nj.html" data-state="New Jersey" data-status="active">
             <span class="state-name">New Jersey</span>
-            <span class="state-status">Active chapter</span>
+            <span class="state-status">Active chapters</span>
           </a>
 
-          <button type="button" class="state-tile" data-status="inactive" data-state="New Mexico" aria-controls="state-panel"><span class="state-name">New Mexico</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="New York" aria-controls="state-panel"><span class="state-name">New York</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="North Carolina" aria-controls="state-panel"><span class="state-name">North Carolina</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="North Dakota" aria-controls="state-panel"><span class="state-name">North Dakota</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Ohio" aria-controls="state-panel"><span class="state-name">Ohio</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Oklahoma" aria-controls="state-panel"><span class="state-name">Oklahoma</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Oregon" aria-controls="state-panel"><span class="state-name">Oregon</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Pennsylvania" aria-controls="state-panel"><span class="state-name">Pennsylvania</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Rhode Island" aria-controls="state-panel"><span class="state-name">Rhode Island</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="South Carolina" aria-controls="state-panel"><span class="state-name">South Carolina</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="South Dakota" aria-controls="state-panel"><span class="state-name">South Dakota</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Tennessee" aria-controls="state-panel"><span class="state-name">Tennessee</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Texas" aria-controls="state-panel"><span class="state-name">Texas</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Utah" aria-controls="state-panel"><span class="state-name">Utah</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Vermont" aria-controls="state-panel"><span class="state-name">Vermont</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Virginia" aria-controls="state-panel"><span class="state-name">Virginia</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Washington" aria-controls="state-panel"><span class="state-name">Washington</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="West Virginia" aria-controls="state-panel"><span class="state-name">West Virginia</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Wisconsin" aria-controls="state-panel"><span class="state-name">Wisconsin</span><span class="state-status">Inactive</span></button>
-          <button type="button" class="state-tile" data-status="inactive" data-state="Wyoming" aria-controls="state-panel"><span class="state-name">Wyoming</span><span class="state-status">Inactive</span></button>
+          <button type="button" class="state-tile" data-state="New Mexico" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">New Mexico</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="New York" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">New York</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="North Carolina" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">North Carolina</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="North Dakota" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">North Dakota</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Ohio" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Ohio</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Oklahoma" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Oklahoma</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Oregon" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Oregon</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Pennsylvania" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Pennsylvania</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Rhode Island" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Rhode Island</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="South Carolina" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">South Carolina</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="South Dakota" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">South Dakota</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Tennessee" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Tennessee</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Texas" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Texas</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Utah" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Utah</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Vermont" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Vermont</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Virginia" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Virginia</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Washington" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Washington</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="West Virginia" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">West Virginia</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Wisconsin" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Wisconsin</span>
+            <span class="state-status">Coming soon</span>
+          </button>
+
+          <button type="button" class="state-tile" data-state="Wyoming" data-status="inactive" aria-controls="state-panel">
+            <span class="state-name">Wyoming</span>
+            <span class="state-status">Coming soon</span>
+          </button>
 
         </div>
 
-        <!-- INACTIVE STATE MESSAGE -->
-        <div class="state-panel" id="state-panel"
-          hidden tabindex="-1" aria-live="polite">
+        <p id="no-states" hidden>
+          No states match your search. Try another search or filter.
+        </p>
+
+        <!-- INACTIVE STATE PANEL -->
+        <div class="state-panel" id="state-panel" hidden tabindex="-1" aria-live="polite">
           <h3 id="state-panel-title"></h3>
           <p>
-            There isn't an active InnovateHER chapter in this state yet.
-            You could help bring one to your community!
+            There isn't an InnovateHER chapter here yet &mdash; which means
+            you could be the first! We're excited to help you get started.
           </p>
+
           <div class="actions">
-            <a href="get-involved.html?tab=chapter"
-              class="btn btn-primary">Start a chapter</a>
-            <a href="mailto:innovateheroffcl@gmail.com"
-              class="btn btn-secondary">Email us</a>
+            <a
+              href="https://forms.gle/RGDLptAKQvCsjeq88"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener"
+            >
+              Start a chapter
+            </a>
+
+            <a href="mailto:innovateheroffcl@gmail.com" class="btn btn-secondary">
+              Email us
+            </a>
           </div>
         </div>
 
@@ -297,17 +442,26 @@
       <div class="container know-more">
         <span class="section-eyebrow">Start a chapter</span>
         <h2>Don't have a chapter near you?</h2>
+
         <p>
-          Bring InnovateHER to your school or community.
-          Each local chapter manages its own workshops, events,
-          volunteers, and updates through its chapter page,
-          keeping activities organized as our network grows.
+          Bring InnovateHER to your school or community. Start a local chapter,
+          organize hands-on STEM workshops, build a volunteer team, and create
+          opportunities for girls to explore their interests and develop new skills.
         </p>
+
         <div class="actions">
-          <a href="get-involved.html?tab=chapter"
-            class="btn btn-primary">Start a local chapter</a>
-          <a href="mailto:innovateheroffcl@gmail.com"
-            class="btn btn-secondary">Email us</a>
+          <a
+            href="https://forms.gle/RGDLptAKQvCsjeq88"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener"
+          >
+            Start a local chapter
+          </a>
+
+          <a href="mailto:innovateheroffcl@gmail.com" class="btn btn-secondary">
+            Email us
+          </a>
         </div>
       </div>
     </section>
@@ -317,49 +471,39 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
+
       <div class="footer-top">
 
         <div class="footer-brand">
           <a href="index.html" class="nav-logo">
             <span class="logo-mark">
-              <img src="assets/images/logo.png" alt=""
-                onerror="this.parentElement.style.display='none'">
+              <img src="assets/images/logo.png" alt="" onerror="this.parentElement.style.display='none'">
             </span>
             Innovate<span class="her">HER</span>
           </a>
 
           <p>
-            A girls-led national community empowering young women
-            to lead, create, and innovate with confidence.
+            A girls-led community empowering young women to lead, create,
+            and innovate with confidence.
           </p>
 
           <div class="social-links">
-            <a href="https://www.instagram.com/innovateheroffcl/"
-              target="_blank" rel="noopener"
-              aria-label="InnovateHER on Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+            <a href="https://www.instagram.com/innovateheroffcl/" target="_blank" rel="noopener" aria-label="InnovateHER on Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="5"/>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
               </svg>
             </a>
 
-            <a href="#" target="_blank" rel="noopener"
-              aria-label="InnovateHER on Facebook">
-              <svg width="18" height="18" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+            <a href="#" target="_blank" rel="noopener" aria-label="InnovateHER on Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
               </svg>
             </a>
 
-            <a href="#" target="_blank" rel="noopener"
-              aria-label="InnovateHER on TikTok">
-              <svg width="18" height="18" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+            <a href="#" target="_blank" rel="noopener" aria-label="InnovateHER on TikTok">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
               </svg>
             </a>
@@ -370,6 +514,7 @@
           <h4>Explore</h4>
           <ul>
             <li><a href="about.html">About</a></li>
+            <li><a href="events.html">Events</a></li>
             <li><a href="resources.html">Resources</a></li>
             <li><a href="chapters.html">Chapters</a></li>
             <li><a href="get-involved.html">Get involved</a></li>
@@ -379,11 +524,7 @@
         <div class="footer-col">
           <h4>Get in touch</h4>
           <ul>
-            <li>
-              <a href="mailto:innovateheroffcl@gmail.com">
-                innovateheroffcl@gmail.com
-              </a>
-            </li>
+            <li><a href="mailto:innovateheroffcl@gmail.com">innovateheroffcl@gmail.com</a></li>
           </ul>
         </div>
 
@@ -392,90 +533,67 @@
       <div class="footer-bottom">
         &copy; 2026 InnovateHER. All rights reserved.
       </div>
+
     </div>
   </footer>
 
-  <!-- SEARCH AND FILTER FUNCTIONALITY -->
+  <script src="js/main.js"></script>
+
+  <!-- CHAPTER SEARCH AND FILTER -->
   <script>
-    (() => {
-      const searchInput =
-        document.getElementById('chapter-search');
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchInput = document.getElementById("state-search");
+      const filterSelect = document.getElementById("state-filter");
+      const stateTiles = Array.from(document.querySelectorAll(".state-tile"));
+      const resultsText = document.getElementById("state-results");
+      const noStates = document.getElementById("no-states");
+      const statePanel = document.getElementById("state-panel");
+      const statePanelTitle = document.getElementById("state-panel-title");
 
-      const statusFilter =
-        document.getElementById('chapter-status-filter');
+      function filterStates() {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        const selectedStatus = filterSelect.value;
+        let visibleCount = 0;
 
-      const grid =
-        document.querySelector('.state-grid');
-
-      const resultsCount =
-        document.getElementById('chapter-results-count');
-
-      if (!searchInput || !statusFilter || !grid || !resultsCount) {
-        return;
-      }
-
-      const tiles =
-        Array.from(grid.querySelectorAll('.state-tile'));
-
-      const noResults = document.createElement('p');
-      noResults.className = 'state-no-results';
-      noResults.textContent =
-        'No states match your search. Try another state name or change the status filter.';
-      noResults.hidden = true;
-
-      grid.appendChild(noResults);
-
-      function updateDirectory() {
-        const query =
-          searchInput.value.trim().toLocaleLowerCase();
-
-        const selectedStatus = statusFilter.value;
-
-        let visible = 0;
-
-        tiles.forEach((tile) => {
-          const stateName =
-            tile.querySelector('.state-name')?.textContent.trim() || '';
-
-          const status = tile.dataset.status || 'inactive';
-
-          const matchesName =
-            stateName.toLocaleLowerCase().includes(query);
-
+        stateTiles.forEach(function (tile) {
+          const stateName = tile.dataset.state.toLowerCase();
+          const status = tile.dataset.status;
+          const matchesSearch = stateName.includes(searchTerm);
           const matchesStatus =
-            selectedStatus === 'all' || status === selectedStatus;
+            selectedStatus === "all" || status === selectedStatus;
 
-          const show = matchesName && matchesStatus;
+          const isVisible = matchesSearch && matchesStatus;
+          tile.hidden = !isVisible;
 
-          tile.hidden = !show;
-
-          if (show) visible++;
+          if (isVisible) visibleCount++;
         });
 
-        noResults.hidden = visible !== 0;
+        resultsText.textContent =
+          "Showing " + visibleCount + " of 50 states";
 
-        const noun = visible === 1 ? 'state' : 'states';
+        noStates.hidden = visibleCount !== 0;
 
-        resultsCount.textContent =
-          `Showing ${visible} ${noun}` +
-          (selectedStatus === 'active'
-            ? ' with active chapters'
-            : selectedStatus === 'inactive'
-              ? ' without active chapters'
-              : '') +
-          (query
-            ? ` matching “${searchInput.value.trim()}”`
-            : '');
+        statePanel.hidden = true;
       }
 
-      searchInput.addEventListener('input', updateDirectory);
-      statusFilter.addEventListener('change', updateDirectory);
+      searchInput.addEventListener("input", filterStates);
+      filterSelect.addEventListener("change", filterStates);
 
-      updateDirectory();
-    })();
+      document.querySelectorAll(".state-tile[data-status='inactive']").forEach(function (tile) {
+        tile.addEventListener("click", function () {
+          const stateName = tile.dataset.state;
+
+          statePanelTitle.textContent = "Bring InnovateHER to " + stateName;
+          statePanel.hidden = false;
+
+          statePanel.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+          });
+        });
+      });
+    });
   </script>
-
-  <script src="js/main.js"></script>
 
 </body>
 </html>
