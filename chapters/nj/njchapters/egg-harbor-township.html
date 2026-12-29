@@ -1,90 +1,295 @@
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-/* Egg Harbor Township chapter page stylesheet.
-   Load after the main site stylesheet.
-   Required body class: <body class="chapter-page chapter-eht">
-*/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egg Harbor Township Chapter | InnovateHER</title>
+  <meta name="description" content="Meet the InnovateHER Egg Harbor Township Chapter.">
 
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/egg-harbor-township.css">
 
-/* =========================================================
-   22. LOCAL CHAPTER PAGES
-   Add one class to each page's <body>:
-   Mainland: <body class="chapter-page chapter-mainland">
-   EHT:      <body class="chapter-page chapter-eht">
-   Ocean:    <body class="chapter-page chapter-ocean">
-   These styles are deliberately scoped so the main site is untouched.
-   ========================================================= */
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-.chapter-page {
-  --chapter-accent: var(--wine, #642d3d);
-  --chapter-accent-soft: #f4e3e5;
-  --chapter-ink: #392d32;
-  --chapter-muted: #766a70;
-  --chapter-paper: #fcfaf7;
-  --chapter-line: rgba(100, 45, 61, .13);
-  background: var(--chapter-paper);
-  color: var(--chapter-ink);
-}
-.chapter-page *,
-.chapter-page *::before,
-.chapter-page *::after { box-sizing: border-box; }
-.chapter-page h1,
-.chapter-page h2,
-.chapter-page h3 { font-family: var(--font-display, "Playfair Display", serif); }
-.chapter-page p { line-height: 1.8; }
-.chapter-page a { text-underline-offset: 4px; }
-.chapter-page :focus-visible {
-  outline: 3px solid var(--chapter-accent);
-  outline-offset: 4px;
-}
+  <script src="../../js/egg-harbor-township.js" defer></script>
+</head>
 
-/* Shared chapter header compatibility: all three current HTML versions
-   use different navigation markup, so each is normalized visually here. */
-.chapter-page .site-header,
-.chapter-page > header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+<body class="chapter-page chapter-eht">
+
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="../../index.html" class="logo">InnovateHER</a>
+
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../events.html">Events</a></li>
+        <li><a href="../../resources.html">Resources</a></li>
+        <li><a href="../nj.html" aria-current="page">Chapters</a></li>
+        <li><a href="../../get-involved.html">Get Involved</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="chapter-hero">
+      <div class="hero-inner">
+        <div class="eyebrow">New Jersey · Egg Harbor Township</div>
+        <h1>Egg Harbor Township Chapter</h1>
+        <p>
+          Bringing new opportunities for girls in Egg Harbor Township
+          to explore science, technology, engineering, and creativity.
+          Our chapter is building a community where curiosity leads to possibility.
+        </p>
+      </div>
+    </section>
+
+    <section class="chapter-section">
+      <div class="section-heading">
+        <div class="eyebrow">Meet the Team</div>
+        <h2>Chapter Leadership</h2>
+        <p>Meet the people helping bring InnovateHER to Egg Harbor Township.</p>
+      </div>
+
+      <div class="leadership-grid">
+
+        <article class="leader-card">
+          <div class="leader-photo">
+            <!-- Replace with Olivia's photo:
+            <img src="../../assets/images/olivia.jpg" alt="Olivia Lefsky">
+            -->
+            Photo coming soon
+          </div>
+
+          <h3>Olivia Lefsky</h3>
+          <div class="leader-role">Co-President</div>
+
+          <button
+            class="chapter-button bio-trigger"
+            type="button"
+            data-name="Olivia Lefsky"
+            data-role="Co-President"
+            data-bio="Biography coming soon! Check back to learn more about Olivia and her work with the Egg Harbor Township Chapter."
+          >
+            Read Bio
+          </button>
+        </article>
+
+        <article class="leader-card">
+          <div class="leader-photo">
+            <!-- Replace with Bidita's photo:
+            <img src="../../assets/images/bidita.jpg" alt="Bidita Das">
+            -->
+            Photo coming soon
+          </div>
+
+          <h3>Bidita Das</h3>
+          <div class="leader-role">Co-President</div>
+
+          <button
+            class="chapter-button bio-trigger"
+            type="button"
+            data-name="Bidita Das"
+            data-role="Co-President"
+            data-bio="Biography coming soon! Check back to learn more about Bidita and her work with the Egg Harbor Township Chapter."
+          >
+            Read Bio
+          </button>
+        </article>
+
+      </div>
+    </section>
+
+    <dialog class="bio-modal" id="bio-modal">
+      <div class="bio-modal-card">
+        <button class="bio-close" id="bio-close" aria-label="Close biography">&times;</button>
+        <div class="eyebrow">Meet Our Leadership</div>
+        <h2 id="bio-name">Name</h2>
+        <div class="leader-role" id="bio-role">Position</div>
+        <p id="bio-description"></p>
+      </div>
+    </dialog>
+
+    <section class="chapter-section events-section">
+      <div class="events-inner">
+
+        <div class="section-heading">
+          <div class="eyebrow">Explore What We're Doing</div>
+          <h2>Events</h2>
+          <p>
+            Discover workshops, activities, and experiences happening
+            throughout Egg Harbor Township.
+          </p>
+        </div>
+
+        <div class="event-carousel" id="event-carousel">
+
+          <article class="event-slide active">
+            <div class="event-image">Event photo coming soon</div>
+            <div class="event-content">
+              <div class="event-label">Coming Soon</div>
+              <h3>Upcoming Chapter Event</h3>
+              <p>Details about our next chapter event will be announced soon.</p>
+            </div>
+          </article>
+
+          <article class="event-slide">
+            <div class="event-image">Event photo coming soon</div>
+            <div class="event-content">
+              <div class="event-label">Coming Soon</div>
+              <h3>Hands-On STEM Workshops</h3>
+              <p>More information about upcoming workshops will be shared here.</p>
+            </div>
+          </article>
+
+          <article class="event-slide">
+            <div class="event-image">Event photo coming soon</div>
+            <div class="event-content">
+              <div class="event-label">Coming Soon</div>
+              <h3>Community Events</h3>
+              <p>Stay tuned for opportunities to learn, create, and connect.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="event-controls">
+          <button class="event-arrow" id="event-prev" type="button" aria-label="Previous event">‹</button>
+          <div class="event-dots" id="event-dots"></div>
+          <button class="event-arrow" id="event-next" type="button" aria-label="Next event">›</button>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="chapter-section">
+      <div class="section-heading">
+        <div class="eyebrow">Moments & Memories</div>
+        <h2>Gallery</h2>
+        <p>A look into our chapter's workshops, projects, and community.</p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <div class="gallery-item">
+          <!-- <img src="../../assets/images/eht-1.jpg" alt="EHT chapter workshop"> -->
+          Photo coming soon
+        </div>
+
+        <div class="gallery-item">
+          <!-- <img src="../../assets/images/eht-2.jpg" alt="EHT chapter workshop"> -->
+          Photo coming soon
+        </div>
+
+        <div class="gallery-item">
+          <!-- <img src="../../assets/images/eht-3.jpg" alt="EHT chapter workshop"> -->
+          Photo coming soon
+        </div>
+
+        <div class="gallery-item">
+          <!-- <img src="../../assets/images/eht-4.jpg" alt="EHT chapter workshop"> -->
+          Photo coming soon
+        </div>
+
+        <div class="gallery-item">
+          <!-- <img src="../../assets/images/eht-5.jpg" alt="EHT chapter workshop"> -->
+          Photo coming soon
+        </div>
+
+        <div class="gallery-item">
+          <!-- <img src="../../assets/images/eht-6.jpg" alt="EHT chapter workshop"> -->
+          Photo coming soon
+        </div>
+
+      </div>
+    </section>
+
+    <section class="chapter-section involvement-section">
+      <div class="involvement-inner">
+
+        <div class="section-heading">
+          <div class="eyebrow">Be Part of Something</div>
+          <h2>Get Involved</h2>
+          <p>There are many ways to contribute to our growing community.</p>
+        </div>
+
+        <div class="involvement-grid">
+
+          <div class="involvement-card">
+            <h3>Join a Workshop</h3>
+            <p>
+              Explore STEM through creative, hands-on activities
+              and experiences.
+            </p>
+          </div>
+
+          <div class="involvement-card">
+            <h3>Volunteer</h3>
+            <p>
+              Help support workshops and encourage the next
+              generation of innovators.
+            </p>
+          </div>
+
+          <div class="involvement-card">
+            <h3>Partner With Us</h3>
+            <p>
+              Bring STEM opportunities to your school, library,
+              or local community.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="chapter-cta-row">
+          <a href="../../get-involved.html" class="chapter-button">Get Involved</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="chapter-contact">
+      <div class="eyebrow">Stay Connected</div>
+      <h2>Connect With Our Chapter</h2>
+      <p>
+        Have a question or want to learn more?
+        We'd love to hear from you.
+      </p>
+
+      <div class="contact-links">
+        <a
+          class="chapter-button"
+          href="mailto:innovateheroffcl@gmail.com?subject=Egg%20Harbor%20Township%20Chapter%20Inquiry"
+        >
+          Email Us
+        </a>
+
+        <a
+          class="chapter-button"
+          href="https://www.instagram.com/innovateheroffcl/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+      </div>
+
+      <a href="../nj.html" class="back-link">
+        ← Back to New Jersey Chapters
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 InnovateHER. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
