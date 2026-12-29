@@ -420,11 +420,11 @@ em {
 }
 
 .mission-card:hover { transform: translateY(-4px) rotate(-0.6deg); border-color: var(--pink); box-shadow: var(--shadow-hover); }
-.mission-card h3 { margin-bottom: 6px; font-size: 22px; }
-.mission-card p { font-size: 16px; line-height: 1.65; }
+.mission-card h3 { margin-bottom: 6px; font-size: 22px; color: var(--white); }
+.mission-card p { font-size: 16px; line-height: 1.65;color: var(--white);}
 .mission-card.accent { border-color: var(--wine); background: var(--wine); }
 .mission-card.accent h3 { color: var(--white); }
-.mission-card.accent p { color: rgba(255, 255, 255); }
+.mission-card.accent p { color: rgba(255, 255, 255);}
 
 /* Round pastel icon bubbles */
 .icon {
@@ -462,8 +462,9 @@ em {
 
 .feature-card:hover { transform: translateY(-6px) rotate(0deg); border-color: var(--pink); box-shadow: var(--shadow-hover); }
 .feature-card .icon { width: 66px; height: 66px; margin-bottom: 20px; background: var(--wine); }
-.feature-card:nth-child(2) .icon { background: var(--wine); }
-.feature-card:nth-child(3) .icon { background: var(--wine); }
+.feature-card:nth-child(1) .icon{ color: var(--white); background: car (--wine);}
+.feature-card:nth-child(2) .icon { color: var(--white); background: var(--wine); }
+.feature-card:nth-child(3) .icon {color: var(--white); background: var(--wine); }
 .feature-card h3 { margin-bottom: 10px; color: white}
 .feature-card p { font-size: 16px; line-height: 1.7; }
 
