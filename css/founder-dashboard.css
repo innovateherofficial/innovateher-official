@@ -83,3 +83,16 @@
   .chapter-create-form { padding:19px; }
   .founder-table th,.founder-table td { padding:12px; }
 }
+.chapter-edit-button { padding:7px 13px; font-size:12px; cursor:pointer; }
+.chapter-edit-dialog {
+  width:min(620px,calc(100% - 28px)); max-height:calc(100% - 32px);
+  padding:0; border:1px solid #ead9dc; border-radius:18px;
+  background:#fff; color:#34242a; box-shadow:0 24px 80px rgba(73,32,45,.22);
+}
+.chapter-edit-dialog::backdrop { background:rgba(42,25,31,.48); backdrop-filter:blur(3px); }
+.chapter-edit-form { padding:clamp(22px,4vw,34px); }
+.chapter-edit-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:24px; }
+.chapter-edit-heading h2 { margin:5px 0 0; color:#49202d; font-size:27px; }
+.chapter-edit-close { width:34px; height:34px; border:0; border-radius:50%; background:#f7edef; color:#642d3d; font-size:24px; line-height:1; cursor:pointer; }
+.chapter-edit-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; }
+@media(max-width:520px) { .chapter-edit-actions { flex-direction:column-reverse; } .chapter-edit-actions .btn { width:100%; } }
