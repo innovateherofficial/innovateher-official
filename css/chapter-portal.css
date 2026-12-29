@@ -1,0 +1,228 @@
+
+/* =================================
+   INNOVATEHER CHAPTER PORTAL
+================================= */
+
+.portal-page {
+  min-height: 100vh;
+  background: var(--ivory, #fcfaf7);
+}
+
+.portal-back {
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.portal-login {
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 75px 24px;
+  background:
+    radial-gradient(circle, rgba(219,168,177,.2) 2px, transparent 2.5px)
+    0 0 / 26px 26px,
+    linear-gradient(135deg, #fbf3f1, #f4e3e5);
+}
+
+.portal-login-card {
+  width: min(100%, 480px);
+  padding: 48px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+.portal-eyebrow {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: var(--rose-text);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.portal-login-card h1,
+.portal-welcome h1 {
+  margin-bottom: 16px;
+}
+
+.portal-login-card > p {
+  margin-bottom: 28px;
+  line-height: 1.8;
+}
+
+.portal-login-card form {
+  display: grid;
+  gap: 12px;
+}
+
+.portal-login-card label {
+  color: var(--wine-dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.portal-login-card input {
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: 10px;
+  padding: 13px 16px;
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
+  background: var(--ivory);
+  font-size: 15px;
+}
+
+.portal-login-card input:focus {
+  outline: 2px solid var(--pink);
+  border-color: var(--wine);
+}
+
+.login-help {
+  margin-top: 25px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.login-help a {
+  color: var(--wine);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* DASHBOARD */
+
+.portal-dashboard {
+  width: min(1160px, calc(100% - 48px));
+  margin: auto;
+  padding: 75px 0 100px;
+}
+
+.portal-welcome {
+  max-width: 760px;
+  margin-bottom: 50px;
+}
+
+.portal-welcome p {
+  max-width: 620px;
+  line-height: 1.85;
+}
+
+.chapter-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 34px;
+  margin-bottom: 65px;
+  border: 1px solid #ead9dc;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #f8e9eb, #fffaf7);
+}
+
+.portal-label {
+  color: var(--rose-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.chapter-overview h2 {
+  margin: 8px 0 4px;
+  font-size: 27px;
+}
+
+.chapter-overview p {
+  font-size: 14px;
+}
+
+.chapter-status {
+  padding: 9px 17px;
+  border-radius: 999px;
+  background: white;
+  color: var(--wine);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.portal-section-heading {
+  margin-bottom: 28px;
+}
+
+.portal-section-heading h2 {
+  font-size: 35px;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.portal-card {
+  display: block;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 8px 25px rgba(73,32,45,.045);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.portal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card);
+}
+
+.portal-icon {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 23px;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--wine);
+  font-size: 25px;
+}
+
+.portal-card h3 {
+  margin-bottom: 10px;
+}
+
+.portal-card p {
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.portal-card-link {
+  color: var(--wine);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .portal-login-card {
+    padding: 30px 24px;
+  }
+
+  .portal-dashboard {
+    padding-top: 50px;
+  }
+
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-overview {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
