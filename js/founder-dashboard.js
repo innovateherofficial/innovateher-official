@@ -10,6 +10,7 @@
   const chaptersBody = document.getElementById("chaptersTableBody");
   const eventsList = document.getElementById("eventsList");
   let founderUser = null;
+  let currentChapters = [];
 
   const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -29,6 +30,7 @@
     if (pendingResult.error) throw pendingResult.error;
 
     const chapters = chaptersResult.data || [];
+    currentChapters = chapters;
     document.getElementById("activeChapterCount").textContent = chapters.filter(c => c.status === "active").length;
     document.getElementById("totalChapterCount").textContent = chapters.length;
     document.getElementById("pendingEventCount").textContent = pendingResult.count ?? 0;
@@ -39,6 +41,7 @@
         <td>${escapeHTML([chapter.city, chapter.state, chapter.country].filter(Boolean).join(", "))}</td>
         <td><span class="status-pill status-${escapeHTML(chapter.status)}">${escapeHTML(chapter.status)}</span></td>
         <td>${formatDate(chapter.created_at)}</td>
+        <td><button class="btn btn-secondary chapter-edit-button" data-chapter-id="${escapeHTML(chapter.id)}" type="button">Edit</button></td>
       </tr>`).join("") : '<tr><td colspan="4" class="table-empty">No chapters yet. Add your first chapter above.</td></tr>';
   }
 
@@ -80,6 +83,61 @@
         </div>
       </article>`).join("");
   }
+
+  chaptersBody.addEventListener("click", event => {
+    const button = event.target.closest(".chapter-edit-button");
+    if (!button) return;
+    const chapter = currentChapters.find(item => item.id === button.dataset.chapterId);
+    if (!chapter) {
+      auth.showMessage(message, "That chapter could not be found. Refresh the dashboard and try again.");
+      return;
+    }
+    const form = document.getElementById("chapterEditForm");
+    const dialog = document.getElementById("chapterEditDialog");
+    for (const field of ["name", "country", "state", "city", "description", "status"]) {
+      form.elements[field].value = chapter[field] ?? "";
+    }
+    dialog.dataset.chapterId = chapter.id;
+    dialog.showModal();
+  });
+
+  document.getElementById("chapterEditForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const dialog = document.getElementById("chapterEditDialog");
+    const chapterId = dialog.dataset.chapterId;
+    if (!chapterId) return;
+    const values = Object.fromEntries(new FormData(form).entries());
+    values.name = values.name.trim();
+    values.country = values.country.trim();
+    values.state = values.state.trim() || null;
+    values.city = values.city.trim();
+    values.description = values.description.trim() || null;
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.textContent = "Saving…";
+    try {
+      const {data, error} = await client.from("chapters")
+        .update(values).eq("id", chapterId).select("id").maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("No chapter was updated. Refresh and confirm you still have founder access.");
+      dialog.close();
+      auth.showMessage(message, "Chapter changes saved successfully.", false);
+      await loadOverview();
+    } catch (error) {
+      auth.showMessage(message, error.message || "Could not save chapter changes.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Save changes";
+    }
+  });
+
+  document.getElementById("chapterEditCancel").addEventListener("click", () => {
+    document.getElementById("chapterEditDialog").close();
+  });
+  document.getElementById("chapterEditCancelSecondary").addEventListener("click", () => {
+    document.getElementById("chapterEditDialog").close();
+  });
 
   document.getElementById("chapterForm").addEventListener("submit", async event => {
     event.preventDefault();
