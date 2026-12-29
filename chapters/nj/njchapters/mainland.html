@@ -1,90 +1,164 @@
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-/* Mainland chapter page stylesheet.
-   Load after the main site stylesheet.
-   Required body class: <body class="chapter-page chapter-mainland">
-*/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mainland Chapter | InnovateHER</title>
+  <meta name="description" content="Explore the InnovateHER Mainland Chapter and its community of young innovators.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/mainland.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="../../js/mainland.js" defer></script>
+</head>
+<body class="chapter-page chapter-mainland">
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../../index.html" class="logo">InnovateHER</a>
+      <ul class="nav-links">
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../events.html">Events</a></li>
+        <li><a href="../../resources.html">Resources</a></li>
+        <li><a href="../nj.html" aria-current="page">Chapters</a></li>
+        <li><a href="../../get-involved.html">Get Involved</a></li>
+      </ul>
+    </nav>
+  </header>
 
+  <main>
+    <section class="chapter-hero">
+      <div class="hero-inner">
+        <span class="eyebrow">New Jersey · Mainland Regional</span>
+        <h1>Mainland Chapter</h1>
+        <p>Rooted in our local community, the InnovateHER Mainland Chapter creates opportunities for girls to explore science, technology, engineering, and creativity through hands-on learning and collaboration.</p>
+      </div>
+    </section>
 
-/* =========================================================
-   22. LOCAL CHAPTER PAGES
-   Add one class to each page's <body>:
-   Mainland: <body class="chapter-page chapter-mainland">
-   EHT:      <body class="chapter-page chapter-eht">
-   Ocean:    <body class="chapter-page chapter-ocean">
-   These styles are deliberately scoped so the main site is untouched.
-   ========================================================= */
+    <section class="chapter-section">
+      <div class="section-heading">
+        <span class="eyebrow">Meet the Team</span>
+        <h2>Chapter Leadership</h2>
+        <p>Meet the students helping bring InnovateHER to the Mainland community.</p>
+      </div>
 
-.chapter-page {
-  --chapter-accent: var(--wine, #642d3d);
-  --chapter-accent-soft: #f4e3e5;
-  --chapter-ink: #392d32;
-  --chapter-muted: #766a70;
-  --chapter-paper: #fcfaf7;
-  --chapter-line: rgba(100, 45, 61, .13);
-  background: var(--chapter-paper);
-  color: var(--chapter-ink);
-}
-.chapter-page *,
-.chapter-page *::before,
-.chapter-page *::after { box-sizing: border-box; }
-.chapter-page h1,
-.chapter-page h2,
-.chapter-page h3 { font-family: var(--font-display, "Playfair Display", serif); }
-.chapter-page p { line-height: 1.8; }
-.chapter-page a { text-underline-offset: 4px; }
-.chapter-page :focus-visible {
-  outline: 3px solid var(--chapter-accent);
-  outline-offset: 4px;
-}
+      <div class="leadership-grid">
+        <article class="leader-card">
+          <div class="leader-photo">Leadership photo coming soon</div>
+          <h3>Chapter Leadership</h3>
+          <p class="leader-role">Mainland Chapter</p>
+          <p>Leadership profiles will be added here.</p>
+        </article>
+      </div>
+    </section>
 
-/* Shared chapter header compatibility: all three current HTML versions
-   use different navigation markup, so each is normalized visually here. */
-.chapter-page .site-header,
-.chapter-page > header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+    <section class="chapter-section events-section">
+      <div class="events-inner">
+        <div class="section-heading">
+          <span class="eyebrow">Explore What We're Doing</span>
+          <h2>Events</h2>
+          <p>Discover workshops, activities, and experiences happening through the Mainland Chapter.</p>
+        </div>
+
+        <div class="event-carousel" id="event-carousel">
+          <article class="event-slide active">
+            <div class="event-image">Event photo coming soon</div>
+            <div class="event-content">
+              <span class="event-label">Coming Soon</span>
+              <h3>Upcoming Chapter Events</h3>
+              <p>Details about upcoming workshops and chapter activities will be shared here.</p>
+            </div>
+          </article>
+
+          <article class="event-slide">
+            <div class="event-image">Event photo coming soon</div>
+            <div class="event-content">
+              <span class="event-label">Hands-On Learning</span>
+              <h3>STEM Workshops</h3>
+              <p>Explore creative, hands-on opportunities to experiment, build, and learn.</p>
+            </div>
+          </article>
+
+          <article class="event-slide">
+            <div class="event-image">Event photo coming soon</div>
+            <div class="event-content">
+              <span class="event-label">Community</span>
+              <h3>Community Connections</h3>
+              <p>More opportunities to connect with the Mainland community will be announced soon.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="event-controls">
+          <button class="event-arrow" id="event-prev" type="button" aria-label="Previous event">‹</button>
+          <div class="event-dots" id="event-dots"></div>
+          <button class="event-arrow" id="event-next" type="button" aria-label="Next event">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-section">
+      <div class="section-heading">
+        <span class="eyebrow">Moments & Memories</span>
+        <h2>Gallery</h2>
+        <p>A look into the chapter's workshops, projects, and community.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">Photo coming soon</div>
+        <div class="gallery-item">Photo coming soon</div>
+        <div class="gallery-item">Photo coming soon</div>
+        <div class="gallery-item">Photo coming soon</div>
+        <div class="gallery-item">Photo coming soon</div>
+        <div class="gallery-item">Photo coming soon</div>
+      </div>
+    </section>
+
+    <section class="chapter-section involvement-section">
+      <div class="involvement-inner">
+        <div class="section-heading">
+          <span class="eyebrow">Be Part of Something</span>
+          <h2>Get Involved</h2>
+          <p>There are many ways to contribute to our growing community.</p>
+        </div>
+
+        <div class="involvement-grid">
+          <article class="involvement-card">
+            <h3>Join a Workshop</h3>
+            <p>Explore STEM through creative, hands-on activities and experiences.</p>
+          </article>
+          <article class="involvement-card">
+            <h3>Volunteer</h3>
+            <p>Help support workshops and encourage younger students to explore their interests.</p>
+          </article>
+          <article class="involvement-card">
+            <h3>Partner With Us</h3>
+            <p>Bring STEM opportunities to your school, library, or local community.</p>
+          </article>
+        </div>
+
+        <div class="chapter-cta-row">
+          <a href="../../get-involved.html" class="chapter-button">Get Involved</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-contact">
+      <span class="eyebrow">Stay Connected</span>
+      <h2>Connect With Our Chapter</h2>
+      <p>Have a question or want to learn more? We'd love to hear from you.</p>
+
+      <div class="contact-links">
+        <a class="chapter-button" href="mailto:innovateheroffcl@gmail.com?subject=Mainland%20Chapter%20Inquiry">Email Us</a>
+        <a class="chapter-button" href="https://www.instagram.com/innovateheroffcl/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+
+      <a href="../nj.html" class="back-link">← Back to New Jersey Chapters</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 InnovateHER. All rights reserved.</p>
+  </footer>
+</body>
+</html>
