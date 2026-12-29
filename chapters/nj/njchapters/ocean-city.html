@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Ocean City Chapter | InnovateHER</title>
   <meta name="description" content="Meet the InnovateHER Ocean City Chapter and discover opportunities to explore STEM, leadership, and creativity.">
 
@@ -12,465 +12,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/ocean-city.css">
 
-  <style>
-    :root {
-      --maroon: #641f36;
-      --rose: #b87989;
-      --blush: #f7eeee;
-      --cream: #fcfaf8;
-      --text: #393136;
-      --muted: #81747a;
-      --white: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
-      color: var(--maroon);
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .chapter-container {
-      width: min(1100px, 90%);
-      margin: 0 auto;
-    }
-
-    .chapter-hero {
-      padding: 105px 0 90px;
-      text-align: center;
-      background: var(--blush);
-    }
-
-    .eyebrow {
-      color: var(--rose);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .chapter-hero h1 {
-      margin: 16px 0;
-      font-size: clamp(2.8rem, 7vw, 5rem);
-    }
-
-    .chapter-hero p {
-      max-width: 650px;
-      margin: 0 auto;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .chapter-section {
-      padding: 80px 0;
-    }
-
-    .section-heading {
-      margin-bottom: 42px;
-      text-align: center;
-    }
-
-    .section-heading h2 {
-      margin: 10px 0;
-      font-size: clamp(2rem, 4vw, 3rem);
-    }
-
-    .section-heading p {
-      max-width: 600px;
-      margin: 0 auto;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    /* Leadership */
-
-    .leadership-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 280px);
-      justify-content: center;
-      gap: 30px;
-    }
-
-    .leader-card {
-      overflow: hidden;
-      background: var(--white);
-      border: 1px solid #eee3e5;
-      border-radius: 5px;
-      text-align: center;
-      box-shadow: 0 8px 25px rgba(65, 30, 43, 0.05);
-    }
-
-    .leader-photo {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--blush);
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .leader-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .leader-info {
-      padding: 25px 20px 28px;
-    }
-
-    .leader-info h3 {
-      margin: 0 0 7px;
-      font-size: 1.5rem;
-    }
-
-    .leader-role {
-      margin: 0 0 20px;
-      color: var(--rose);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .outline-button {
-      display: inline-block;
-      padding: 11px 22px;
-      border: 1px solid var(--maroon);
-      border-radius: 2px;
-      background: transparent;
-      color: var(--maroon);
-      font: inherit;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .outline-button:hover {
-      background: var(--maroon);
-      color: var(--white);
-    }
-
-    /* Biography modal */
-
-    .bio-modal {
-      width: min(480px, calc(100% - 35px));
-      padding: 0;
-      border: none;
-      border-radius: 5px;
-      background: var(--white);
-      color: var(--text);
-      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
-    }
-
-    .bio-modal::backdrop {
-      background: rgba(35, 20, 27, 0.65);
-      backdrop-filter: blur(3px);
-    }
-
-    .modal-content {
-      position: relative;
-      padding: 45px 35px;
-      text-align: center;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 13px;
-      right: 17px;
-      border: none;
-      background: none;
-      color: var(--muted);
-      font-size: 1.6rem;
-      cursor: pointer;
-    }
-
-    .modal-content h2 {
-      margin: 10px 0;
-      font-size: 2rem;
-    }
-
-    .modal-role {
-      color: var(--rose);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .modal-content p {
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    /* Events slideshow */
-
-    .events-section {
-      background: var(--blush);
-    }
-
-    .slideshow {
-      position: relative;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .event-slide {
-      display: none;
-      min-height: 270px;
-      padding: 55px 35px;
-      border: 1px solid #eadadd;
-      background: var(--white);
-      text-align: center;
-    }
-
-    .event-slide.active {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      animation: fadeIn 0.5s ease;
-    }
-
-    .event-slide .event-label {
-      color: var(--rose);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .event-slide h3 {
-      margin: 15px 0 10px;
-      font-size: 1.9rem;
-    }
-
-    .event-slide p {
-      max-width: 480px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .slideshow-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      margin-top: 25px;
-    }
-
-    .slide-arrow {
-      width: 38px;
-      height: 38px;
-      border: 1px solid var(--maroon);
-      border-radius: 50%;
-      background: transparent;
-      color: var(--maroon);
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    .slide-arrow:hover {
-      background: var(--maroon);
-      color: var(--white);
-    }
-
-    .slide-dots {
-      display: flex;
-      gap: 9px;
-    }
-
-    .slide-dot {
-      width: 8px;
-      height: 8px;
-      padding: 0;
-      border: none;
-      border-radius: 50%;
-      background: #d6b8c0;
-      cursor: pointer;
-    }
-
-    .slide-dot.active {
-      background: var(--maroon);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    /* Gallery */
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .gallery-item {
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      background: var(--blush);
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-
-    .gallery-item:hover img {
-      transform: scale(1.04);
-    }
-
-    .gallery-placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    /* Get involved */
-
-    .involvement-section {
-      background: var(--blush);
-    }
-
-    .involvement-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .involvement-card {
-      padding: 30px 24px;
-      background: var(--white);
-      text-align: center;
-    }
-
-    .involvement-card h3 {
-      margin: 0 0 12px;
-      font-size: 1.35rem;
-    }
-
-    .involvement-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.7;
-    }
-
-    /* Contact */
-
-    .contact-section {
-      padding: 75px 0;
-      text-align: center;
-    }
-
-    .contact-section h2 {
-      margin: 10px 0;
-      font-size: 2.5rem;
-    }
-
-    .contact-section p {
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-      margin-top: 25px;
-    }
-
-    .contact-links a {
-      color: var(--maroon);
-      font-size: 0.9rem;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-top: 35px;
-      color: var(--maroon);
-      font-size: 0.85rem;
-      text-decoration: none;
-    }
-
-    .back-link:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 700px) {
-      .chapter-hero {
-        padding: 75px 0;
-      }
-
-      .chapter-section {
-        padding: 60px 0;
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .involvement-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <script src="../../js/ocean-city.js" defer></script>
 </head>
 
-<body>
+<body class="chapter-page chapter-ocean">
 
-  <!-- Navigation -->
-  <header>
-    <nav>
-      <a href="../../index.html" aria-label="InnovateHER Home">InnovateHER</a>
-      <div>
-        <a href="../../about.html">About</a>
-        <a href="../../events.html">Events</a>
-        <a href="../../resources.html">Resources</a>
-        <a href="../../chapters.html">Chapters</a>
-        <a href="../../get-involved.html">Get Involved</a>
-      </div>
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="../../index.html" class="logo" aria-label="InnovateHER Home">
+        InnovateHER
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../events.html">Events</a></li>
+        <li><a href="../../resources.html">Resources</a></li>
+        <li><a href="../nj.html" aria-current="page">Chapters</a></li>
+        <li><a href="../../get-involved.html">Get Involved</a></li>
+      </ul>
     </nav>
   </header>
 
   <main>
 
-    <!-- Hero -->
     <section class="chapter-hero">
       <div class="chapter-container">
         <span class="eyebrow">New Jersey · Ocean City</span>
@@ -483,9 +49,9 @@
       </div>
     </section>
 
-    <!-- Leadership -->
     <section class="chapter-section">
       <div class="chapter-container">
+
         <div class="section-heading">
           <span class="eyebrow">Meet the Team</span>
           <h2>Chapter Leadership</h2>
@@ -499,17 +65,22 @@
 
           <article class="leader-card">
             <div class="leader-photo">
-              <!-- Replace with: <img src="../../assets/images/jane.jpg" alt="Jane Heng"> -->
+              <!-- Replace with Jane's photo:
+              <img src="../../assets/images/jane.jpg" alt="Jane Heng">
+              -->
               <span>Jane's Photo</span>
             </div>
 
             <div class="leader-info">
               <h3>Jane Heng</h3>
               <p class="leader-role">President</p>
+
               <button
                 class="outline-button"
                 type="button"
-                onclick="openBio('Jane Heng', 'President')"
+                data-name="Jane Heng"
+                data-role="President"
+                data-bio="Biography coming soon! Check back to learn more about Jane and her work with the Ocean City Chapter."
               >
                 Read Bio
               </button>
@@ -520,29 +91,33 @@
       </div>
     </section>
 
-    <!-- Biography Modal -->
     <dialog class="bio-modal" id="bio-modal">
       <div class="modal-content">
+
         <button
           class="modal-close"
+          id="bio-close"
           type="button"
           aria-label="Close biography"
-          onclick="closeBio()"
-        >&times;</button>
+        >
+          &times;
+        </button>
 
         <span class="eyebrow">Chapter Leadership</span>
         <h2 id="bio-name">Jane Heng</h2>
         <div class="modal-role" id="bio-role">President</div>
+
         <p id="bio-description">
           Biography coming soon! Check back to learn more about Jane and
           her work with the Ocean City Chapter.
         </p>
+
       </div>
     </dialog>
 
-    <!-- Events -->
     <section class="chapter-section events-section">
       <div class="chapter-container">
+
         <div class="section-heading">
           <span class="eyebrow">What's Happening</span>
           <h2>Events</h2>
@@ -554,7 +129,6 @@
 
         <div class="slideshow" id="events-slideshow">
 
-          <!-- Replace these placeholders with confirmed chapter events. -->
           <article class="event-slide active">
             <span class="event-label">Ocean City Chapter</span>
             <h3>Upcoming Events</h3>
@@ -583,7 +157,13 @@
           </article>
 
           <div class="slideshow-controls">
-            <button class="slide-arrow" id="prev-slide" type="button" aria-label="Previous event">
+
+            <button
+              class="slide-arrow"
+              id="prev-slide"
+              type="button"
+              aria-label="Previous event"
+            >
               &#8592;
             </button>
 
@@ -593,17 +173,23 @@
               <button class="slide-dot" type="button" aria-label="Go to slide 3"></button>
             </div>
 
-            <button class="slide-arrow" id="next-slide" type="button" aria-label="Next event">
+            <button
+              class="slide-arrow"
+              id="next-slide"
+              type="button"
+              aria-label="Next event"
+            >
               &#8594;
             </button>
+
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Gallery -->
     <section class="chapter-section">
       <div class="chapter-container">
+
         <div class="section-heading">
           <span class="eyebrow">Our Community</span>
           <h2>Gallery</h2>
@@ -614,7 +200,7 @@
         </div>
 
         <div class="gallery-grid">
-          <!-- Replace placeholders with chapter photos. -->
+
           <div class="gallery-item">
             <div class="gallery-placeholder">Photo 1</div>
             <!-- <img src="../../assets/images/oceancity-1.jpg" alt="Ocean City chapter activity"> -->
@@ -644,13 +230,14 @@
             <div class="gallery-placeholder">Photo 6</div>
             <!-- <img src="../../assets/images/oceancity-6.jpg" alt="Ocean City chapter community"> -->
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- Get Involved -->
     <section class="chapter-section involvement-section">
       <div class="chapter-container">
+
         <div class="section-heading">
           <span class="eyebrow">Be Part of Something</span>
           <h2>Get Involved</h2>
@@ -661,6 +248,7 @@
         </div>
 
         <div class="involvement-grid">
+
           <article class="involvement-card">
             <h3>Join a Workshop</h3>
             <p>
@@ -684,21 +272,24 @@
               for girls in your community.
             </p>
           </article>
+
         </div>
 
-        <div style="text-align:center; margin-top:35px;">
+        <div class="chapter-cta-row">
           <a href="../../get-involved.html" class="outline-button">
             Learn More
           </a>
         </div>
+
       </div>
     </section>
 
-    <!-- Contact -->
     <section class="contact-section">
       <div class="chapter-container">
+
         <span class="eyebrow">Connect With Us</span>
         <h2>Let's Stay in Touch</h2>
+
         <p>
           Have a question about the Ocean City Chapter?
           We'd love to hear from you.
@@ -709,7 +300,11 @@
             Email InnovateHER
           </a>
 
-          <a href="https://www.instagram.com/innovateheroffcl/" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://www.instagram.com/innovateheroffcl/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Follow Us on Instagram
           </a>
         </div>
@@ -717,108 +312,15 @@
         <a href="../nj.html" class="back-link">
           &larr; Back to New Jersey Chapters
         </a>
+
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer>
+  <footer class="site-footer">
     <p>&copy; 2026 InnovateHER. All rights reserved.</p>
   </footer>
 
-  <script>
-    /* Biography modal */
-
-    const bioModal = document.getElementById('bio-modal');
-
-    function openBio(name, role) {
-      document.getElementById('bio-name').textContent = name;
-      document.getElementById('bio-role').textContent = role;
-
-      document.getElementById('bio-description').textContent =
-        'Biography coming soon! Check back to learn more about Jane and her work with the Ocean City Chapter.';
-
-      bioModal.showModal();
-    }
-
-    function closeBio() {
-      bioModal.close();
-    }
-
-    bioModal.addEventListener('click', function(event) {
-      if (event.target === bioModal) {
-        bioModal.close();
-      }
-    });
-
-    /* Events slideshow */
-
-    const slideshow = document.getElementById('events-slideshow');
-    const slides = slideshow.querySelectorAll('.event-slide');
-    const dots = slideshow.querySelectorAll('.slide-dot');
-
-    const previousButton = document.getElementById('prev-slide');
-    const nextButton = document.getElementById('next-slide');
-
-    let currentSlide = 0;
-    let slideshowTimer;
-
-    function showSlide(index) {
-      slides[currentSlide].classList.remove('active');
-      dots[currentSlide].classList.remove('active');
-
-      currentSlide = (index + slides.length) % slides.length;
-
-      slides[currentSlide].classList.add('active');
-      dots[currentSlide].classList.add('active');
-    }
-
-    function nextSlide() {
-      showSlide(currentSlide + 1);
-    }
-
-    function previousSlide() {
-      showSlide(currentSlide - 1);
-    }
-
-    function startSlideshow() {
-      stopSlideshow();
-
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        slideshowTimer = setInterval(nextSlide, 5000);
-      }
-    }
-
-    function stopSlideshow() {
-      clearInterval(slideshowTimer);
-    }
-
-    nextButton.addEventListener('click', function() {
-      nextSlide();
-      startSlideshow();
-    });
-
-    previousButton.addEventListener('click', function() {
-      previousSlide();
-      startSlideshow();
-    });
-
-    dots.forEach(function(dot, index) {
-      dot.addEventListener('click', function() {
-        showSlide(index);
-        startSlideshow();
-      });
-    });
-
-    slideshow.addEventListener('mouseenter', stopSlideshow);
-    slideshow.addEventListener('mouseleave', startSlideshow);
-    slideshow.addEventListener('focusin', stopSlideshow);
-    slideshow.addEventListener('focusout', startSlideshow);
-
-    startSlideshow();
-  </script>
-
 </body>
 </html>
-
