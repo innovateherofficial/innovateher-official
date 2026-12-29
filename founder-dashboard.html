@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Founder Dashboard | InnovateHER</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/founder-dashboard.css">
+</head>
+<body class="portal-page founder-dashboard-page">
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-logo">Innovate<span class="her">HER</span></a>
+      <div class="founder-nav-actions">
+        <span id="founderIdentity" class="founder-identity">Founder workspace</span>
+        <button id="signOutButton" class="btn btn-secondary founder-signout" type="button">Sign out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="founder-dashboard">
+    <section class="founder-welcome">
+      <span class="portal-eyebrow">National Leadership · Founder Workspace</span>
+      <h1>Build the movement. <em>Lead what’s next.</em></h1>
+      <p>Manage InnovateHER’s chapters and review community event submissions from one place.</p>
+    </section>
+
+    <div id="dashboardMessage" class="auth-message" role="status" aria-live="polite" hidden></div>
+
+    <section class="founder-stats" aria-label="Organization overview">
+      <article class="founder-stat"><span>Active chapters</span><strong id="activeChapterCount">—</strong></article>
+      <article class="founder-stat"><span>Total chapters</span><strong id="totalChapterCount">—</strong></article>
+      <article class="founder-stat"><span>Events awaiting review</span><strong id="pendingEventCount">—</strong></article>
+    </section>
+
+    <section class="founder-section" id="chaptersSection">
+      <div class="founder-section-heading">
+        <div><span class="portal-eyebrow">Organization network</span><h2>Chapter management</h2></div>
+      </div>
+
+      <form id="chapterForm" class="chapter-create-form">
+        <div class="form-heading"><h3>Add a chapter</h3><p>New chapters are created as active only when you choose that status.</p></div>
+        <div class="form-grid">
+          <label>Chapter name<input name="name" required maxlength="100" placeholder="e.g. Ocean City"></label>
+          <label>Country<input name="country" required value="United States"></label>
+          <label>State / region<input name="state" placeholder="e.g. New Jersey"></label>
+          <label>City<input name="city" required placeholder="e.g. Ocean City"></label>
+          <label class="form-wide">Short description<textarea name="description" rows="2" placeholder="A brief description of this chapter"></textarea></label>
+          <label>Status<select name="status"><option value="pending">Pending</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+        </div>
+        <button class="btn btn-primary" type="submit">Create chapter</button>
+      </form>
+
+      <div class="table-wrap">
+        <table class="founder-table">
+          <thead><tr><th>Chapter</th><th>Location</th><th>Status</th><th>Created</th></tr></thead>
+          <tbody id="chaptersTableBody"><tr><td colspan="4" class="table-empty">Loading chapters…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="founder-section" id="eventsSection">
+      <div class="founder-section-heading">
+        <div><span class="portal-eyebrow">Community programming</span><h2>Event submissions</h2></div>
+        <label class="filter-label">Show
+          <select id="eventStatusFilter">
+            <option value="pending">Awaiting review</option>
+            <option value="all">All events</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="draft">Drafts</option>
+          </select>
+        </label>
+      </div>
+      <div id="eventsList" class="founder-events-list"><p class="table-empty">Loading events…</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><div class="footer-bottom">&copy; 2026 InnovateHER. All rights reserved.</div></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/founder-auth.js"></script>
+  <script src="js/founder-dashboard.js"></script>
+</body>
+</html>
