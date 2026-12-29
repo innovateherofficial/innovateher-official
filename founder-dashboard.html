@@ -54,11 +54,34 @@
 
       <div class="table-wrap">
         <table class="founder-table">
-          <thead><tr><th>Chapter</th><th>Location</th><th>Status</th><th>Created</th></tr></thead>
-          <tbody id="chaptersTableBody"><tr><td colspan="4" class="table-empty">Loading chapters…</td></tr></tbody>
+          <thead><tr><th>Chapter</th><th>Location</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+          <tbody id="chaptersTableBody"><tr><td colspan="5" class="table-empty">Loading chapters…</td></tr></tbody>
         </table>
       </div>
     </section>
+
+    <dialog id="chapterEditDialog" class="chapter-edit-dialog" aria-labelledby="chapterEditTitle">
+      <form id="chapterEditForm" class="chapter-edit-form">
+        <div class="chapter-edit-heading">
+          <div><span class="portal-eyebrow">Organization network</span><h2 id="chapterEditTitle">Edit chapter</h2></div>
+          <button class="chapter-edit-close" type="button" id="chapterEditCancel" aria-label="Close edit form">×</button>
+        </div>
+        <div class="form-grid">
+          <label>Chapter name<input name="name" required maxlength="100"></label>
+          <label>Country<input name="country" required></label>
+          <label>State / region<input name="state"></label>
+          <label>City<input name="city" required></label>
+          <label class="form-wide">Short description<textarea name="description" rows="3"></textarea></label>
+          <label>Status<select name="status" required>
+            <option value="pending">Pending</option><option value="active">Active</option><option value="inactive">Inactive</option>
+          </select></label>
+        </div>
+        <div class="chapter-edit-actions">
+          <button class="btn btn-secondary" type="button" id="chapterEditCancelSecondary">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
 
     <section class="founder-section" id="eventsSection">
       <div class="founder-section-heading">
