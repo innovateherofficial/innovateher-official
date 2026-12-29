@@ -1,0 +1,519 @@
+/* =====================================================
+   EGG HARBOR TOWNSHIP CHAPTER
+   Loaded after the shared css/style.css file.
+   ===================================================== */
+
+/* 1. CHAPTER COLORS AND BASE STYLES */
+
+.chapter-eht {
+  --maroon: #64263f;
+  --rose: #ad647e;
+  --blush: #f7e9ee;
+  --cream: #fffaf9;
+  --text: #393136;
+  --muted: #786b72;
+
+  --chapter-hero-bg: linear-gradient(
+    135deg,
+    #faedf1 0%,
+    #f0dce5 55%,
+    #fff8f5 100%
+  );
+
+  --chapter-section-bg: #f8edf0;
+
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+}
+
+.chapter-eht *,
+.chapter-eht *::before,
+.chapter-eht *::after {
+  box-sizing: border-box;
+}
+
+.chapter-eht h1,
+.chapter-eht h2,
+.chapter-eht h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--maroon);
+}
+
+/* 2. HERO SECTION */
+
+.chapter-eht .chapter-hero {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 90px 24px;
+  background: var(--chapter-hero-bg);
+  border-bottom: 1px solid #ead4dd;
+}
+
+.chapter-eht .hero-inner {
+  max-width: 760px;
+}
+
+.chapter-eht .eyebrow {
+  color: var(--rose);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.chapter-eht .chapter-hero h1 {
+  font-size: clamp(42px, 7vw, 68px);
+  line-height: 1.1;
+  margin: 0 0 20px;
+}
+
+.chapter-eht .chapter-hero p {
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+/* 3. GENERAL SECTIONS */
+
+.chapter-eht .chapter-section {
+  padding: 85px 7%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.chapter-eht .section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.chapter-eht .section-heading h2 {
+  font-size: clamp(32px, 5vw, 43px);
+  margin: 0 0 12px;
+}
+
+.chapter-eht .section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* 4. LEADERSHIP CARDS */
+
+.chapter-eht .leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 280px));
+  justify-content: center;
+  gap: 35px;
+}
+
+.chapter-eht .leader-card {
+  background: white;
+  text-align: center;
+  padding: 18px 18px 28px;
+  border: 1px solid #eee3e5;
+  border-radius: 14px 14px 24px 14px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.chapter-eht .leader-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(75, 35, 48, .08);
+}
+
+.chapter-eht .leader-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rose);
+  font-size: 12px;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.chapter-eht .leader-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chapter-eht .leader-card h3 {
+  font-size: 24px;
+  margin: 0 0 7px;
+}
+
+.chapter-eht .leader-role {
+  color: var(--rose);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* 5. BUTTONS */
+
+.chapter-eht .chapter-button {
+  display: inline-block;
+  border: 1px solid var(--maroon);
+  background: var(--maroon);
+  color: white;
+  padding: 12px 23px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .25s ease;
+  text-decoration: none;
+}
+
+.chapter-eht .chapter-button:hover {
+  background: transparent;
+  color: var(--maroon);
+}
+
+/* 6. LEADERSHIP BIO MODAL */
+
+.chapter-eht .bio-modal {
+  width: min(90%, 540px);
+  border: none;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.chapter-eht .bio-modal::backdrop {
+  background: rgba(35, 20, 27, .65);
+  backdrop-filter: blur(4px);
+}
+
+.chapter-eht .bio-modal-card {
+  background: var(--cream);
+  padding: 40px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .18);
+}
+
+.chapter-eht .bio-modal-card h2 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.chapter-eht .bio-modal-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.chapter-eht .bio-close {
+  position: absolute;
+  top: 12px;
+  right: 17px;
+  background: none;
+  border: none;
+  font-size: 27px;
+  color: var(--maroon);
+  cursor: pointer;
+}
+
+/* 7. EVENTS SLIDESHOW */
+
+.chapter-eht .events-section {
+  background: var(--chapter-section-bg);
+  max-width: none;
+  padding-left: 7%;
+  padding-right: 7%;
+}
+
+.chapter-eht .events-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.chapter-eht .event-carousel {
+  position: relative;
+  max-width: 850px;
+  margin: auto;
+}
+
+.chapter-eht .event-slide {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  min-height: 310px;
+  background: white;
+  animation: ehtFadeIn .6s ease;
+}
+
+.chapter-eht .event-slide.active {
+  display: grid;
+}
+
+@keyframes ehtFadeIn {
+  from {
+    opacity: .3;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.chapter-eht .event-image {
+  background: #ead9dd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  color: var(--rose);
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.chapter-eht .event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chapter-eht .event-content {
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.chapter-eht .event-label {
+  text-transform: uppercase;
+  color: var(--rose);
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.chapter-eht .event-content h3 {
+  font-size: 27px;
+  margin: 0 0 13px;
+}
+
+.chapter-eht .event-content p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* Event navigation */
+
+.chapter-eht .event-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.chapter-eht .event-arrow {
+  background: none;
+  border: 1px solid var(--maroon);
+  color: var(--maroon);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.chapter-eht .event-arrow:hover {
+  background: var(--maroon);
+  color: white;
+}
+
+.chapter-eht .event-dots {
+  display: flex;
+  gap: 9px;
+}
+
+.chapter-eht .event-dot {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  background: #d4b8c0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.chapter-eht .event-dot.active {
+  background: var(--maroon);
+}
+
+/* 8. GALLERY */
+
+.chapter-eht .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.chapter-eht .gallery-item {
+  aspect-ratio: 1 / 1;
+  background: var(--blush);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--rose);
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.chapter-eht .gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.chapter-eht .gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+/* 9. GET INVOLVED */
+
+.chapter-eht .involvement-section {
+  background: var(--chapter-section-bg);
+  max-width: none;
+}
+
+.chapter-eht .involvement-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.chapter-eht .involvement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.chapter-eht .involvement-card {
+  background: white;
+  padding: 32px 25px;
+  text-align: center;
+  border-radius: 14px 14px 24px 14px;
+}
+
+.chapter-eht .involvement-card h3 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.chapter-eht .involvement-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.chapter-eht .chapter-cta-row {
+  text-align: center;
+  margin-top: 35px;
+}
+
+/* 10. CONTACT */
+
+.chapter-eht .chapter-contact {
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.chapter-eht .chapter-contact h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.chapter-eht .chapter-contact p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.chapter-eht .contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.chapter-eht .back-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: var(--maroon);
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+/* 11. SHARED PAGE REFINEMENTS */
+
+.chapter-eht {
+  min-height: 100vh;
+}
+
+.chapter-eht .site-footer {
+  text-align: center;
+}
+
+/* 12. RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+  .chapter-eht .chapter-section {
+    padding: 65px 6%;
+  }
+
+  .chapter-eht .leadership-grid {
+    grid-template-columns: minmax(0, 320px);
+  }
+
+  .chapter-eht .event-slide.active {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-eht .event-image {
+    min-height: 220px;
+  }
+
+  .chapter-eht .event-content {
+    padding: 28px;
+  }
+
+  .chapter-eht .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .chapter-eht .involvement-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 13. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-eht *,
+  .chapter-eht *::before,
+  .chapter-eht *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
