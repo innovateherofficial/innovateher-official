@@ -1,16 +1,697 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Get Involved — InnovateHER</title>
-  <meta name="description" content="Send us your questions, or apply to help build InnovateHER from the ground up.">
+  <title>Get Involved | InnovateHER</title>
+  <meta name="description" content="Join InnovateHER. Explore leadership opportunities, volunteer, start a chapter, and help create more opportunities for girls in STEM.">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* =========================================
+       GET INVOLVED PAGE
+       All styles are scoped to this page.
+    ========================================= */
+
+    .get-involved-page {
+      --gi-wine: #642b3d;
+      --gi-rose: #b87586;
+      --gi-blush: #ebcfd4;
+      --gi-ivory: #f8f3ef;
+      --gi-sand: #e9e2d6;
+      --gi-ink: #332b2e;
+      --gi-muted: #82777a;
+      overflow: hidden;
+    }
+
+    .get-involved-page h1,
+    .get-involved-page h2,
+    .get-involved-page h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .get-involved-page .gi-container {
+      width: min(1160px, 88%);
+      margin: 0 auto;
+    }
+
+    .get-involved-page .gi-eyebrow {
+      display: inline-block;
+      color: var(--gi-rose);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .get-involved-page .gi-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 47px;
+      padding: 13px 22px;
+      border: 1px solid var(--gi-wine);
+      background: var(--gi-wine);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .get-involved-page .gi-button:hover {
+      background: transparent;
+      color: var(--gi-wine);
+    }
+
+    .get-involved-page .gi-button-light {
+      border-color: white;
+      background: white;
+      color: var(--gi-wine);
+    }
+
+    .get-involved-page .gi-button-light:hover {
+      background: transparent;
+      color: white;
+    }
+
+    .get-involved-page .gi-arrow {
+      font-size: 1.1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .get-involved-page .gi-button:hover .gi-arrow {
+      transform: translateX(4px);
+    }
+
+    /* =========================================
+       01 — HERO
+       Editorial split layout
+    ========================================= */
+
+    .gi-hero {
+      position: relative;
+      padding: 95px 0 105px;
+      background: var(--gi-ivory);
+    }
+
+    .gi-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 75px;
+    }
+
+    .gi-hero-copy h1 {
+      max-width: 650px;
+      margin: 20px 0;
+      color: var(--gi-wine);
+      font-size: clamp(3.3rem, 6.5vw, 5.8rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+
+    .gi-hero-copy h1 em {
+      color: var(--gi-rose);
+      font-weight: 400;
+    }
+
+    .gi-hero-copy > p {
+      max-width: 490px;
+      color: var(--gi-muted);
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .gi-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+      margin-top: 32px;
+    }
+
+    .gi-text-link {
+      color: var(--gi-wine);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--gi-rose);
+      padding-bottom: 5px;
+    }
+
+    .gi-hero-image-wrap {
+      position: relative;
+      padding: 0 0 25px 25px;
+    }
+
+    .gi-hero-image-wrap::before {
+      position: absolute;
+      top: 25px;
+      left: 0;
+      width: 85%;
+      height: 85%;
+      border: 1px solid var(--gi-rose);
+      content: "";
+    }
+
+    .gi-hero-image {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      background: var(--gi-blush);
+    }
+
+    .gi-image-caption {
+      position: absolute;
+      z-index: 2;
+      right: -15px;
+      bottom: 0;
+      max-width: 230px;
+      padding: 17px 21px;
+      background: white;
+      color: var(--gi-wine);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      box-shadow: 0 8px 30px rgba(50, 30, 35, 0.08);
+    }
+
+    /* =========================================
+       02 — LEADERSHIP
+       Three distinct opportunity columns
+    ========================================= */
+
+    .gi-leadership {
+      padding: 105px 0;
+      background: white;
+    }
+
+    .gi-section-intro {
+      max-width: 680px;
+      margin-bottom: 55px;
+    }
+
+    .gi-section-intro h2 {
+      margin: 14px 0;
+      color: var(--gi-wine);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 500;
+      line-height: 1.12;
+    }
+
+    .gi-section-intro p {
+      max-width: 590px;
+      color: var(--gi-muted);
+      line-height: 1.85;
+    }
+
+    .gi-leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--gi-sand);
+      border-bottom: 1px solid var(--gi-sand);
+    }
+
+    .gi-leadership-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 390px;
+      padding: 32px 30px 35px;
+      border-right: 1px solid var(--gi-sand);
+    }
+
+    .gi-leadership-card:first-child {
+      padding-left: 0;
+    }
+
+    .gi-leadership-card:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .gi-card-number {
+      color: var(--gi-rose);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.2rem;
+    }
+
+    .gi-leadership-card h3 {
+      margin: 25px 0 12px;
+      color: var(--gi-wine);
+      font-size: 1.75rem;
+      font-weight: 500;
+    }
+
+    .gi-leadership-card > p {
+      margin: 0 0 25px;
+      color: var(--gi-muted);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .gi-role-list {
+      display: grid;
+      gap: 9px;
+      margin: 0 0 28px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .gi-role-list li {
+      color: var(--gi-ink);
+      font-size: 0.8rem;
+    }
+
+    .gi-role-list li::before {
+      margin-right: 9px;
+      color: var(--gi-rose);
+      content: "—";
+    }
+
+    .gi-card-bottom {
+      margin-top: auto;
+    }
+
+    .gi-card-bottom a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gi-wine);
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .gi-card-bottom a:hover {
+      color: var(--gi-rose);
+    }
+
+    .gi-coming-soon {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--gi-muted);
+      font-size: 0.72rem;
+      font-style: italic;
+    }
+
+    /* =========================================
+       03 — VOLUNTEER
+       Dark editorial banner + opportunity list
+    ========================================= */
+
+    .gi-volunteer {
+      padding: 100px 0;
+      background: var(--gi-wine);
+      color: white;
+    }
+
+    .gi-volunteer-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 90px;
+      align-items: start;
+    }
+
+    .gi-volunteer-copy .gi-eyebrow {
+      color: var(--gi-blush);
+    }
+
+    .gi-volunteer-copy h2 {
+      margin: 18px 0;
+      font-size: clamp(2.7rem, 5vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .gi-volunteer-copy p {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.95rem;
+      line-height: 1.9;
+    }
+
+    .gi-volunteer-list {
+      border-top: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .gi-volunteer-item {
+      display: grid;
+      grid-template-columns: 45px 1fr 25px;
+      align-items: center;
+      gap: 15px;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .gi-volunteer-item .gi-item-number {
+      color: var(--gi-blush);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+    }
+
+    .gi-volunteer-item h3 {
+      margin: 0 0 5px;
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 400;
+    }
+
+    .gi-volunteer-item p {
+      margin: 0;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    .gi-volunteer-item .gi-item-arrow {
+      color: var(--gi-blush);
+      font-size: 1.3rem;
+    }
+
+    .gi-volunteer-cta {
+      margin-top: 30px;
+    }
+
+    /* =========================================
+       04 — START A CHAPTER
+       Large offset feature panel
+    ========================================= */
+
+    .gi-chapters {
+      padding: 110px 0;
+      background: var(--gi-ivory);
+    }
+
+    .gi-chapter-feature {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      min-height: 440px;
+      background: var(--gi-blush);
+    }
+
+    .gi-chapter-art {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 440px;
+      padding: 35px;
+      background: var(--gi-sand);
+    }
+
+    .gi-chapter-art .gi-art-label {
+      color: var(--gi-wine);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .gi-art-statement {
+      max-width: 350px;
+      color: var(--gi-wine);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.7rem, 4vw, 4rem);
+      line-height: 1.1;
+    }
+
+    .gi-art-statement em {
+      color: var(--gi-rose);
+      font-weight: 400;
+    }
+
+    .gi-chapter-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 55px 65px;
+    }
+
+    .gi-chapter-copy h2 {
+      margin: 15px 0;
+      color: var(--gi-wine);
+      font-size: clamp(2.2rem, 4vw, 3.3rem);
+      font-weight: 500;
+      line-height: 1.12;
+    }
+
+    .gi-chapter-copy p {
+      color: var(--gi-muted);
+      font-size: 0.9rem;
+      line-height: 1.9;
+    }
+
+    .gi-chapter-copy .gi-button {
+      margin-top: 18px;
+    }
+
+    /* =========================================
+       05 — PARTICIPATE
+       Horizontal editorial links
+    ========================================= */
+
+    .gi-participate {
+      padding: 100px 0;
+      background: white;
+    }
+
+    .gi-participate-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 35px;
+      margin-bottom: 40px;
+    }
+
+    .gi-participate-heading h2 {
+      max-width: 540px;
+      margin: 12px 0 0;
+      color: var(--gi-wine);
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .gi-participate-heading p {
+      max-width: 330px;
+      margin: 0;
+      color: var(--gi-muted);
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    .gi-participate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .gi-participate-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 230px;
+      padding: 28px;
+      border: 1px solid var(--gi-sand);
+      background: var(--gi-ivory);
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .gi-participate-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gi-rose);
+      background: white;
+    }
+
+    .gi-participate-card .gi-card-icon {
+      color: var(--gi-rose);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+    }
+
+    .gi-participate-card h3 {
+      margin: 25px 0 8px;
+      color: var(--gi-wine);
+      font-size: 1.45rem;
+      font-weight: 500;
+    }
+
+    .gi-participate-card p {
+      margin: 0;
+      color: var(--gi-muted);
+      font-size: 0.83rem;
+      line-height: 1.7;
+    }
+
+    .gi-participate-card .gi-card-link {
+      margin-top: auto;
+      padding-top: 22px;
+      color: var(--gi-wine);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* =========================================
+       06 — PARTNERSHIPS
+       Simple closing invitation
+    ========================================= */
+
+    .gi-partners {
+      padding: 85px 0;
+      background: var(--gi-sand);
+    }
+
+    .gi-partners-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .gi-partners h2 {
+      margin: 12px 0;
+      color: var(--gi-wine);
+      font-size: clamp(2.3rem, 4vw, 3.5rem);
+      font-weight: 500;
+    }
+
+    .gi-partners p {
+      max-width: 650px;
+      margin: 0;
+      color: var(--gi-muted);
+      line-height: 1.8;
+    }
+
+    /* =========================================
+       07 — FINAL CTA
+    ========================================= */
+
+    .gi-final-cta {
+      padding: 90px 0;
+      background: var(--gi-ivory);
+      text-align: center;
+    }
+
+    .gi-final-cta h2 {
+      margin: 15px auto;
+      color: var(--gi-wine);
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .gi-final-cta p {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      color: var(--gi-muted);
+      line-height: 1.8;
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 850px) {
+      .gi-hero-grid {
+        grid-template-columns: 1fr 0.85fr;
+        gap: 35px;
+      }
+
+      .gi-volunteer-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .gi-chapter-copy {
+        padding: 40px;
+      }
+
+      .gi-partners-inner {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .gi-hero {
+        padding: 65px 0 75px;
+      }
+
+      .gi-hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gi-hero-image-wrap {
+        margin: 15px 12px 0 0;
+      }
+
+      .gi-hero-image {
+        height: 330px;
+      }
+
+      .gi-leadership,
+      .gi-volunteer,
+      .gi-chapters,
+      .gi-participate {
+        padding: 70px 0;
+      }
+
+      .gi-leadership-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gi-leadership-card,
+      .gi-leadership-card:first-child,
+      .gi-leadership-card:last-child {
+        min-height: auto;
+        padding: 30px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--gi-sand);
+      }
+
+      .gi-leadership-card:last-child {
+        border-bottom: 0;
+      }
+
+      .gi-chapter-feature {
+        grid-template-columns: 1fr;
+      }
+
+      .gi-chapter-art {
+        min-height: 280px;
+      }
+
+      .gi-chapter-copy {
+        padding: 35px 25px;
+      }
+
+      .gi-participate-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .gi-participate-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gi-partners {
+        padding: 65px 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <!-- ============ HEADER / NAV ============ -->
+  <!-- ============ SHARED NAVIGATION ============ -->
   <header class="site-header">
     <nav class="nav">
       <a href="index.html" class="nav-logo">
@@ -29,7 +710,7 @@
       </ul>
 
       <div class="nav-actions">
-        <a href="get-involved.html" class="btn btn-primary">Join the movement</a>
+        <a href="#leadership" class="btn btn-primary">Join the movement</a>
         <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -37,161 +718,409 @@
     </nav>
   </header>
 
-  <main>
-    <!-- ============ PAGE HERO ============ -->
-    <section class="page-hero">
-      <div class="container">
-        <span class="eyebrow">Get Involved</span>
-        <h1>There's a way for everyone to <em>show up</em>.</h1>
-        <p>Send us your questions, or apply to help build InnovateHER from the ground up.</p>
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
-          <span>&rsaquo;</span>
-          <span class="current">Get Involved</span>
-        </nav>
-      </div>
-    </section>
+  <main class="get-involved-page">
 
-    <!-- ============ INVOLVE LAYOUT ============ -->
-    <section class="section">
-      <div class="container involve-layout">
-        <input type="radio" name="involve-tab" id="tab-questions" class="tab-radio" checked>
-        <input type="radio" name="involve-tab" id="tab-chapter" class="tab-radio">
+    <!-- =====================================
+         01 — HERO
+    ====================================== -->
+    <section class="gi-hero">
+      <div class="gi-container gi-hero-grid">
 
-        <div class="involve-left">
-          <div class="involve-media">
-            <img src="assets/images/get-involved.jpg" alt="Two girls smiling while working on a robotics project" onerror="this.parentElement.style.background='linear-gradient(135deg,#f6b8c4,#e88fa0)'">
-          </div>
+        <div class="gi-hero-copy">
+          <span class="gi-eyebrow">Be part of the movement</span>
 
-          <div class="involve-tabs">
-            <label for="tab-questions" class="involve-tab">
-              <span class="icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              </span>
-              <span>
-                <strong>Questions or concerns</strong>
-                <span>Students &amp; parents</span>
-              </span>
-            </label>
+          <h1>
+            There's a place for <em>you</em> here.
+          </h1>
 
-            <label for="tab-chapter" class="involve-tab">
-              <span class="icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 4.6-4.9.4 3.7 3.2L7.8 16 12 13.5 16.2 16l-1.1-4.8 3.7-3.2-4.9-.4Z"/></svg>
-              </span>
-              <span>
-                <strong>Start a chapter</strong>
-                <span>Bring InnovateHER to your area</span>
-              </span>
-            </label>
+          <p>
+            Whether you want to lead, volunteer, build a chapter, or
+            support our mission, there's more than one way to make
+            an impact with InnovateHER.
+          </p>
+
+          <div class="gi-hero-actions">
+            <a href="#leadership" class="gi-button">
+              Explore opportunities
+              <span class="gi-arrow">&rarr;</span>
+            </a>
+
+            <a href="#chapters" class="gi-text-link">
+              Start a chapter
+            </a>
           </div>
         </div>
 
-        <div class="involve-right">
-          <!-- Questions or concerns panel -->
-          <div class="involve-panel" id="panel-questions">
-            <h2>Questions or concerns</h2>
-            <p>For students and parents — share what's on your mind and we'll get back to you.</p>
+        <div class="gi-hero-image-wrap">
+          <img
+            class="gi-hero-image"
+            src="assets/images/IMG_2047.webp"
+            alt="Students collaborating during an InnovateHER STEM workshop"
+          >
 
-            <form class="form-grid" data-demo-form action="https://formspree.io/f/mzeblgaq" method="POST">
-              <input type="hidden" name="formType" value="Questions or concerns">
-              <div class="field">
-                <label for="q-name">Full name <span class="required">*</span></label>
-                <input type="text" id="q-name" name="fullName" required>
-              </div>
-
-              <div class="field">
-                <label for="q-email">Email <span class="required">*</span></label>
-                <input type="email" id="q-email" name="email" required>
-              </div>
-
-              <div class="field">
-                <label for="q-role">I am a... <span class="required">*</span></label>
-                <select id="q-role" name="role" required>
-                  <option value="" selected disabled>Select...</option>
-                  <option value="student">Student</option>
-                  <option value="parent">Parent / Guardian</option>
-                  <option value="educator">Educator</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="q-subject">Subject <span class="required">*</span></label>
-                <input type="text" id="q-subject" name="subject" placeholder="What's this about?" required>
-              </div>
-
-              <div class="field">
-                <label for="q-message">Your message <span class="required">*</span></label>
-                <textarea id="q-message" name="message" placeholder="Tell us your question or concern." required></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-block">Send message</button>
-              <p class="form-success">Thanks for reaching out — we'll get back to you soon.</p>
-            </form>
+          <div class="gi-image-caption">
+            Build sisterhood. Open every door.
           </div>
+        </div>
 
-          <!-- Start a chapter panel -->
-          <div class="involve-panel" id="panel-chapter">
-            <h2>Start a chapter</h2>
-            <p>Want to bring InnovateHER to your school or community? Tell us about yourself and we'll help you launch a local chapter. Each chapter manages its own volunteers and events through its own website.</p>
+      </div>
+    </section>
 
-            <form class="form-grid" data-demo-form action="https://formspree.io/f/mzeblgaq" method="POST">
-              <input type="hidden" name="formType" value="Start a chapter">
-              <div class="field">
-                <label for="c-name">Full name <span class="required">*</span></label>
-                <input type="text" id="c-name" name="fullName" required>
-              </div>
 
-              <div class="field">
-                <label for="c-email">Email <span class="required">*</span></label>
-                <input type="email" id="c-email" name="email" required>
-              </div>
+    <!-- =====================================
+         02 — LEADERSHIP OPPORTUNITIES
+    ====================================== -->
+    <section class="gi-leadership" id="leadership">
+      <div class="gi-container">
 
-              <div class="field">
-                <label for="c-org">School or organization <span class="required">*</span></label>
-                <input type="text" id="c-org" name="organization" placeholder="Where would your chapter be based?" required>
-              </div>
+        <div class="gi-section-intro">
+          <span class="gi-eyebrow">Take the lead</span>
+          <h2>Help shape what comes next.</h2>
+          <p>
+            InnovateHER grows because students take initiative.
+            Our leadership opportunities allow you to contribute
+            ideas, develop programs, support communities, and help
+            expand our mission.
+          </p>
+        </div>
 
-              <div class="field">
-                <label for="c-location">City &amp; state / region <span class="required">*</span></label>
-                <input type="text" id="c-location" name="location" placeholder="e.g., Austin, TX" required>
-              </div>
+        <div class="gi-leadership-grid">
 
-              <div class="field">
-                <label for="c-role">Grade level or role <span class="required">*</span></label>
-                <input type="text" id="c-role" name="gradeOrRole" placeholder="e.g., 11th grade, educator, etc." required>
-              </div>
+          <!-- International Leadership -->
+          <article class="gi-leadership-card">
+            <span class="gi-card-number">01</span>
 
-              <div class="field">
-                <label for="c-why">Why do you want to start a chapter? <span class="required">*</span></label>
-                <textarea id="c-why" name="why" placeholder="Tell us about your vision and what InnovateHER would look like in your community." required></textarea>
-              </div>
+            <h3>International Leadership</h3>
 
-              <button type="submit" class="btn btn-primary btn-block">Submit chapter application</button>
-              <p class="form-success">Thanks! We'll be in touch about starting your chapter.</p>
-            </form>
-          </div>
+            <p>
+              Join the organization-wide leadership team and help
+              guide InnovateHER's mission, initiatives, and growth
+              across its broader network.
+            </p>
+
+            <ul class="gi-role-list">
+              <li>Programs and initiatives</li>
+              <li>Communications and outreach</li>
+              <li>Community engagement</li>
+              <li>Strategy and development</li>
+            </ul>
+
+            <div class="gi-card-bottom">
+              <!-- TODO: Replace with international leadership application URL -->
+              <a href="#international-application">
+                Explore leadership
+                <span class="gi-arrow">&rarr;</span>
+              </a>
+              <span class="gi-coming-soon">Application details coming soon</span>
+            </div>
+          </article>
+
+          <!-- State Leadership -->
+          <article class="gi-leadership-card">
+            <span class="gi-card-number">02</span>
+
+            <h3>State Leadership</h3>
+
+            <p>
+              Help coordinate InnovateHER's growth within your state
+              by connecting local chapters, supporting student leaders,
+              and developing regional opportunities.
+            </p>
+
+            <ul class="gi-role-list">
+              <li>Chapter coordination</li>
+              <li>Statewide outreach</li>
+              <li>Community partnerships</li>
+              <li>Regional initiatives</li>
+            </ul>
+
+            <div class="gi-card-bottom">
+              <!-- TODO: Replace with state leadership application URL -->
+              <a href="#state-application">
+                Explore leadership
+                <span class="gi-arrow">&rarr;</span>
+              </a>
+              <span class="gi-coming-soon">Application details coming soon</span>
+            </div>
+          </article>
+
+          <!-- Chapter Leadership -->
+          <article class="gi-leadership-card">
+            <span class="gi-card-number">03</span>
+
+            <h3>Chapter Leadership</h3>
+
+            <p>
+              Bring InnovateHER to your own school or community.
+              Build a local team, organize workshops, and create
+              opportunities for girls in your area.
+            </p>
+
+            <ul class="gi-role-list">
+              <li>Local chapter development</li>
+              <li>Workshop planning</li>
+              <li>Volunteer coordination</li>
+              <li>Community engagement</li>
+            </ul>
+
+            <div class="gi-card-bottom">
+              <a
+                href="https://forms.gle/RGDLptAKQvCsjeq88"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Start a chapter
+                <span class="gi-arrow">&rarr;</span>
+              </a>
+              <span class="gi-coming-soon">Chapter applications available</span>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- ============ VOLUNTEER ============ -->
-    <section class="section bg-blush" id="volunteer">
-      <div class="container know-more">
-        <span class="section-eyebrow">Volunteer</span>
-        <h2>Want to volunteer with us?</h2>
-        <p>Help us build InnovateHER from the ground up. Fill out our volunteer form and we'll be in touch about ways to get involved.</p>
-        <div class="actions">
-          <a href="https://forms.gle/STygMsNkGni9668h8" target="_blank" rel="noopener" class="btn btn-primary">Sign up to volunteer</a>
+
+    <!-- =====================================
+         03 — VOLUNTEER
+    ====================================== -->
+    <section class="gi-volunteer" id="volunteer">
+      <div class="gi-container gi-volunteer-grid">
+
+        <div class="gi-volunteer-copy">
+          <span class="gi-eyebrow">Give your time. Share your skills.</span>
+
+          <h2>Make an impact, one opportunity at a time.</h2>
+
+          <p>
+            You don't need a leadership title to make a difference.
+            Volunteers help bring our workshops, programs, and
+            initiatives to life. Contribute your skills, learn
+            something new, and help create meaningful experiences
+            for younger students.
+          </p>
+
+          <div class="gi-volunteer-cta">
+            <!-- TODO: Add volunteer application form URL -->
+            <a href="mailto:innovateheroffcl@gmail.com?subject=Volunteer%20Interest" class="gi-button gi-button-light">
+              Become a volunteer
+              <span class="gi-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="gi-volunteer-list">
+
+          <div class="gi-volunteer-item">
+            <span class="gi-item-number">01</span>
+            <div>
+              <h3>Workshop Volunteers</h3>
+              <p>Assist with hands-on STEM activities and educational workshops.</p>
+            </div>
+            <span class="gi-item-arrow">&rarr;</span>
+          </div>
+
+          <div class="gi-volunteer-item">
+            <span class="gi-item-number">02</span>
+            <div>
+              <h3>Activity Development</h3>
+              <p>Help design, test, and develop engaging STEM activities.</p>
+            </div>
+            <span class="gi-item-arrow">&rarr;</span>
+          </div>
+
+          <div class="gi-volunteer-item">
+            <span class="gi-item-number">03</span>
+            <div>
+              <h3>Outreach and Communications</h3>
+              <p>Support community outreach, social media, and event promotion.</p>
+            </div>
+            <span class="gi-item-arrow">&rarr;</span>
+          </div>
+
+          <div class="gi-volunteer-item">
+            <span class="gi-item-number">04</span>
+            <div>
+              <h3>Event Support</h3>
+              <p>Help organize events, coordinate materials, and welcome participants.</p>
+            </div>
+            <span class="gi-item-arrow">&rarr;</span>
+          </div>
+
         </div>
       </div>
     </section>
+
+
+    <!-- =====================================
+         04 — START A CHAPTER
+    ====================================== -->
+    <section class="gi-chapters" id="chapters">
+      <div class="gi-container">
+
+        <div class="gi-chapter-feature">
+
+          <div class="gi-chapter-art">
+            <span class="gi-art-label">The chapter network</span>
+
+            <div class="gi-art-statement">
+              Big ideas start <em>somewhere.</em>
+            </div>
+
+            <span class="gi-eyebrow">Build sisterhood · Open every door</span>
+          </div>
+
+          <div class="gi-chapter-copy">
+            <span class="gi-eyebrow">Bring InnovateHER to your community</span>
+
+            <h2>Your community. Your chapter. Your impact.</h2>
+
+            <p>
+              Start an InnovateHER chapter at your school or in your
+              community. With guidance and resources from our team,
+              you can bring students together, organize workshops,
+              recruit volunteers, and create a space where girls
+              can explore STEM and leadership.
+            </p>
+
+            <p>
+              You don't need to have everything figured out.
+              Start with an idea and a willingness to build.
+            </p>
+
+            <a
+              href="https://forms.gle/RGDLptAKQvCsjeq88"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="gi-button"
+            >
+              Apply to start a chapter
+              <span class="gi-arrow">&rarr;</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================
+         05 — PARTICIPATE
+    ====================================== -->
+    <section class="gi-participate" id="participate">
+      <div class="gi-container">
+
+        <div class="gi-participate-heading">
+          <div>
+            <span class="gi-eyebrow">Explore and participate</span>
+            <h2>You don't have to lead to belong.</h2>
+          </div>
+
+          <p>
+            Interested in what we do? There are plenty of ways
+            to learn, connect, and take part in the InnovateHER
+            community.
+          </p>
+        </div>
+
+        <div class="gi-participate-grid">
+
+          <a href="events.html" class="gi-participate-card">
+            <span class="gi-card-icon">01</span>
+            <h3>Attend a Workshop</h3>
+            <p>
+              Explore hands-on activities and discover new interests
+              through STEM workshops hosted by local chapters.
+            </p>
+            <span class="gi-card-link">Explore opportunities &rarr;</span>
+          </a>
+
+          <a href="resources.html" class="gi-participate-card">
+            <span class="gi-card-icon">02</span>
+            <h3>Explore Resources</h3>
+            <p>
+              Discover educational materials, activities, and
+              resources designed to encourage curiosity and learning.
+            </p>
+            <span class="gi-card-link">Explore resources &rarr;</span>
+          </a>
+
+          <a href="chapters.html" class="gi-participate-card">
+            <span class="gi-card-icon">03</span>
+            <h3>Find Your Chapter</h3>
+            <p>
+              Connect with an InnovateHER chapter and discover
+              opportunities within your local community.
+            </p>
+            <span class="gi-card-link">Find a chapter &rarr;</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================
+         06 — PARTNERSHIPS
+    ====================================== -->
+    <section class="gi-partners" id="partnerships">
+      <div class="gi-container gi-partners-inner">
+
+        <div>
+          <span class="gi-eyebrow">Collaborate with us</span>
+
+          <h2>Let's create more opportunities together.</h2>
+
+          <p>
+            Are you an educator, library, school, business, organization,
+            or STEM professional? We welcome collaborations that help
+            expand access to meaningful learning experiences.
+            From hosting workshops to sharing expertise, there's
+            room to work together.
+          </p>
+        </div>
+
+        <a
+          href="mailto:innovateheroffcl@gmail.com?subject=InnovateHER%20Partnership%20Inquiry"
+          class="gi-button"
+        >
+          Explore partnerships
+          <span class="gi-arrow">&rarr;</span>
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================
+         07 — CLOSING CTA
+    ====================================== -->
+    <section class="gi-final-cta">
+      <div class="gi-container">
+        <span class="gi-eyebrow">The next step starts here</span>
+
+        <h2>There's room for your ideas.</h2>
+
+        <p>
+          Whether you're ready to lead, volunteer, or simply get
+          involved, we'd love to have you be part of what we're building.
+        </p>
+
+        <a href="mailto:innovateheroffcl@gmail.com" class="gi-button">
+          Get in touch
+          <span class="gi-arrow">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
   </main>
 
-  <!-- ============ FOOTER ============ -->
- <footer class="site-footer">
+
+  <!-- ============ SHARED FOOTER ============ -->
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
+
         <div class="footer-brand">
           <a href="index.html" class="nav-logo">
             <span class="logo-mark">
@@ -199,18 +1128,26 @@
             </span>
             Innovate<span class="her">HER</span>
           </a>
-          <p>A girls-led national community empowering young women to lead, create, and innovate with confidence.</p>
+
+          <p>
+            A girls-led national community empowering young women
+            to lead, create, and innovate with confidence.
+          </p>
+
           <div class="social-links">
-            <a href="https://www.instagram.com/innovateheroffcl/" target="_blank" rel="noopener" aria-label="InnovateHER on Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <!-- TODO: replace # with your Facebook page link -->
-            <a href="#" target="_blank" rel="noopener" aria-label="InnovateHER on Facebook">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            </a>
-            <!-- TODO: replace # with your TikTok page link -->
-            <a href="#" target="_blank" rel="noopener" aria-label="InnovateHER on TikTok">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            <a
+              href="https://www.instagram.com/innovateheroffcl/"
+              target="_blank"
+              rel="noopener"
+              aria-label="InnovateHER on Instagram"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
             </a>
           </div>
         </div>
@@ -220,8 +1157,8 @@
           <ul>
             <li><a href="about.html">About</a></li>
             <li><a href="events.html">Events</a></li>
-            <li><a href="resources.html">Resources</a></li>
             <li><a href="chapters.html">Chapters</a></li>
+            <li><a href="resources.html">Resources</a></li>
             <li><a href="get-involved.html">Get involved</a></li>
           </ul>
         </div>
@@ -229,9 +1166,14 @@
         <div class="footer-col">
           <h4>Get in touch</h4>
           <ul>
-            <li><a href="mailto:innovateheroffcl@gmail.com">innovateheroffcl@gmail.com</a></li>
+            <li>
+              <a href="mailto:innovateheroffcl@gmail.com">
+                innovateheroffcl@gmail.com
+              </a>
+            </li>
           </ul>
         </div>
+
       </div>
 
       <div class="footer-bottom">
@@ -239,6 +1181,8 @@
       </div>
     </div>
   </footer>
+
   <script src="js/main.js"></script>
+
 </body>
 </html>
