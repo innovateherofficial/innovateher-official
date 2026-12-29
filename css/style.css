@@ -538,7 +538,34 @@ em {
   font-size: 16px;
   line-height: 1.7;
 }
+ /* RESTORE CIRCULAR ICON BACKGROUNDS */
 
+.icon {
+  display: inline-flex;
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  flex: 0 0 54px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* Feature card icons */
+.feature-card .icon {
+  width: 66px;
+  height: 66px;
+  min-width: 66px;
+  flex-basis: 66px;
+  border-radius: 50%;
+}
+
+/* Keep icon artwork centered */
+.icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
 
 /* ---------- 9. ABOUT PAGE ---------- */
 
