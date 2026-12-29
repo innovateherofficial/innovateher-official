@@ -42,7 +42,7 @@
         <td><span class="status-pill status-${escapeHTML(chapter.status)}">${escapeHTML(chapter.status)}</span></td>
         <td>${formatDate(chapter.created_at)}</td>
         <td><button class="btn btn-secondary chapter-edit-button" data-chapter-id="${escapeHTML(chapter.id)}" type="button">Edit</button></td>
-      </tr>`).join("") : '<tr><td colspan="4" class="table-empty">No chapters yet. Add your first chapter above.</td></tr>';
+      </tr>`).join("") : '<tr><td colspan="5" class="table-empty">No chapters yet. Add your first chapter above.</td></tr>';
   }
 
   async function loadEvents() {
