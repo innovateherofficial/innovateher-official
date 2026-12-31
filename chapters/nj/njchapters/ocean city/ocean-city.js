@@ -1,179 +1,103 @@
-// =====================================================
-// OCEAN CITY CHAPTER
-// Handles leadership bios and the events slideshow.
-// =====================================================
-
+// Shared chapter event carousel and leadership biography behavior.
 document.addEventListener('DOMContentLoaded', () => {
-
-  // ---------------------------------------------------
-  // 1. LEADERSHIP BIO MODAL
-  // ---------------------------------------------------
-
+  // Centered leadership biography dialog.
   const bioModal = document.getElementById('bio-modal');
   const bioClose = document.getElementById('bio-close');
-
-  const bioName = document.getElementById('bio-name');
-  const bioRole = document.getElementById('bio-role');
-  const bioDescription = document.getElementById('bio-description');
-
-  const bioButtons = document.querySelectorAll('.leader-card button');
-
   if (bioModal && bioClose) {
-
-    bioButtons.forEach(button => {
-
+    const name = document.getElementById('bio-name');
+    const role = document.getElementById('bio-role');
+    const description = document.getElementById('bio-description');
+    document.querySelectorAll('.leader-card [data-name]').forEach(button => {
       button.addEventListener('click', () => {
-
-        bioName.textContent = button.dataset.name;
-        bioRole.textContent = button.dataset.role;
-        bioDescription.textContent = button.dataset.bio;
-
+        name.textContent = button.dataset.name || '';
+        role.textContent = button.dataset.role || '';
+        description.textContent = button.dataset.bio || '';
         bioModal.showModal();
-
       });
-
     });
-
-    // Close the modal with its close button.
-    bioClose.addEventListener('click', () => {
-      bioModal.close();
-    });
-
-    // Close the modal when the background is clicked.
+    bioClose.addEventListener('click', () => bioModal.close());
     bioModal.addEventListener('click', event => {
-
-      if (event.target === bioModal) {
-        bioModal.close();
-      }
-
+      if (event.target === bioModal) bioModal.close();
     });
-
   }
 
+  // Two-card desktop carousel, one-card mobile carousel.
+  const carousel = document.querySelector('.event-carousel, .slideshow');
+  if (!carousel) return;
+  const track = carousel.querySelector('.event-track');
+  const slides = Array.from(track ? track.querySelectorAll('.event-slide') : []);
+  if (!track || slides.length < 2) return;
 
-  // ---------------------------------------------------
-  // 2. EVENTS SLIDESHOW
-  // ---------------------------------------------------
+  const dotsWrap = carousel.querySelector('.event-dots, .slide-dots');
+  const prev = carousel.querySelector('#event-prev, #prev-slide');
+  const next = carousel.querySelector('#event-next, #next-slide');
+  if (!dotsWrap || !prev || !next) return;
 
-  const slideshow = document.getElementById('events-slideshow');
+  let current = 0;
+  let timer = null;
+  let visible = window.matchMedia('(max-width: 640px)').matches ? 1 : 2;
+  let maxStart = Math.max(0, slides.length - visible);
 
-  if (!slideshow) return;
-
-  const slides = slideshow.querySelectorAll('.event-slide');
-  const dots = slideshow.querySelectorAll('.slide-dot');
-
-  const previousButton = document.getElementById('prev-slide');
-  const nextButton = document.getElementById('next-slide');
-
-  if (
-    !slides.length ||
-    !dots.length ||
-    !previousButton ||
-    !nextButton
-  ) {
-    return;
-  }
-
-  let currentSlide = 0;
-  let slideshowTimer;
-
-
-  // Display the selected event.
-  function showSlide(index) {
-
-    currentSlide = (index + slides.length) % slides.length;
-
-    slides.forEach((slide, i) => {
-      slide.classList.toggle('active', i === currentSlide);
-    });
-
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === currentSlide);
-      dot.setAttribute(
-        'aria-current',
-        i === currentSlide ? 'true' : 'false'
-      );
-    });
-
-  }
-
-
-  // Move to the next event.
-  function nextSlide() {
-    showSlide(currentSlide + 1);
-  }
-
-
-  // Move to the previous event.
-  function previousSlide() {
-    showSlide(currentSlide - 1);
-  }
-
-
-  // Stop automatic rotation.
-  function stopSlideshow() {
-    clearInterval(slideshowTimer);
-  }
-
-
-  // Start or restart automatic rotation.
-  function startSlideshow() {
-
-    stopSlideshow();
-
-    if (
-      !window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches
-    ) {
-      slideshowTimer = setInterval(nextSlide, 5000);
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    maxStart = Math.max(0, slides.length - visible);
+    for (let i = 0; i <= maxStart; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = dotsWrap.classList.contains('slide-dots') ? 'slide-dot' : 'event-dot';
+      dot.setAttribute('aria-label', 'Show event cards starting at position ' + (i + 1));
+      dot.addEventListener('click', () => { show(i); restart(); });
+      dotsWrap.appendChild(dot);
     }
-
   }
 
-
-  // ---------------------------------------------------
-  // 3. SLIDESHOW BUTTONS
-  // ---------------------------------------------------
-
-  nextButton.addEventListener('click', () => {
-    nextSlide();
-    startSlideshow();
-  });
-
-  previousButton.addEventListener('click', () => {
-    previousSlide();
-    startSlideshow();
-  });
-
-
-  // ---------------------------------------------------
-  // 4. SLIDESHOW NAVIGATION DOTS
-  // ---------------------------------------------------
-
-  dots.forEach((dot, index) => {
-
-    dot.addEventListener('click', () => {
-      showSlide(index);
-      startSlideshow();
+  function show(index) {
+    current = (index + maxStart + 1) % (maxStart + 1);
+    const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+    const step = slides[0].getBoundingClientRect().width + gap;
+    track.style.transform = 'translate3d(' + (-current * step) + 'px, 0, 0)';
+    slides.forEach((slide, i) => {
+      slide.setAttribute('aria-hidden', (i < current || i >= current + visible) ? 'true' : 'false');
     });
+    Array.from(dotsWrap.children).forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+      dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+    });
+  }
 
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  function restart() {
+    stop();
+    if (maxStart > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(() => show(current === maxStart ? 0 : current + 1), 5000);
+    }
+  }
+
+  prev.addEventListener('click', () => { show(current === 0 ? maxStart : current - 1); restart(); });
+  next.addEventListener('click', () => { show(current === maxStart ? 0 : current + 1); restart(); });
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', restart);
+  carousel.addEventListener('focusin', stop);
+  carousel.addEventListener('focusout', event => {
+    if (!carousel.contains(event.relatedTarget)) restart();
   });
 
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const nextVisible = window.matchMedia('(max-width: 640px)').matches ? 1 : 2;
+      if (nextVisible !== visible) {
+        visible = nextVisible;
+        current = 0;
+        buildDots();
+      }
+      show(current);
+      restart();
+    }, 120);
+  });
 
-  // ---------------------------------------------------
-  // 5. PAUSE WHILE THE USER INTERACTS
-  // ---------------------------------------------------
-
-  slideshow.addEventListener('mouseenter', stopSlideshow);
-  slideshow.addEventListener('mouseleave', startSlideshow);
-
-  slideshow.addEventListener('focusin', stopSlideshow);
-  slideshow.addEventListener('focusout', startSlideshow);
-
-
-  // Start on the first slide.
-  showSlide(0);
-  startSlideshow();
-
+  buildDots();
+  show(0);
+  restart();
 });
