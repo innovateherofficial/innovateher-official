@@ -28,9 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const slides = Array.from(track ? track.querySelectorAll('.event-slide') : []);
   if (!track || slides.length < 2) return;
 
-  const dotsWrap = carousel.querySelector('.event-dots, .slide-dots');
-  const prev = carousel.querySelector('#event-prev, #prev-slide');
-  const next = carousel.querySelector('#event-next, #next-slide');
+  // Mainland/EHT place controls just outside the clipped carousel viewport.
+  const dotsWrap = document.querySelector('.event-dots, .slide-dots');
+  const prev = document.getElementById('event-prev') || document.getElementById('prev-slide');
+  const next = document.getElementById('event-next') || document.getElementById('next-slide');
   if (!dotsWrap || !prev || !next) return;
 
   let current = 0;
