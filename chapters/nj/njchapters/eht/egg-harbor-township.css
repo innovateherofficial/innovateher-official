@@ -538,3 +538,158 @@
  .chapter-eht .event-content { padding:26px; }
  .chapter-eht .chapter-contact { padding:60px 5%; }
 }
+
+/* Event carousel: rounded cards with automatic horizontal movement. */
+.chapter-eht .event-carousel,
+.chapter-eht .slideshow {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+}
+.chapter-eht .event-track {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  transition: transform .65s cubic-bezier(.22,.7,.2,1);
+  will-change: transform;
+}
+.chapter-eht .event-slide {
+  display: flex !important;
+  flex: 0 0 calc(50% - 10px);
+  flex-direction: column;
+  min-width: 0;
+  min-height: 360px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--rose) 24%, white);
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 12px 32px rgba(55, 35, 45, .07);
+  text-align: left;
+  opacity: 1;
+  transform: translateY(0);
+}
+.chapter-eht .event-slide .event-image {
+  width: 100%;
+  min-height: 175px;
+  height: 175px;
+  flex: 0 0 175px;
+  border-radius: 0;
+}
+.chapter-eht .event-slide .event-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 25px 26px 28px;
+}
+.chapter-eht .event-slide .event-content h3 {
+  margin: 10px 0 8px;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.25;
+}
+.chapter-eht .event-slide .event-content p {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.7;
+}
+.chapter-eht .event-slide > .event-label,
+.chapter-eht .event-slide > .event-content > .event-label {
+  color: var(--rose);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.chapter-eht .slideshow .event-slide {
+  padding: 34px 28px;
+  justify-content: center;
+  align-items: flex-start;
+}
+.chapter-eht .slideshow .event-slide h3 {
+  margin: 12px 0;
+  font-size: 1.55rem;
+}
+.chapter-eht .slideshow .event-slide p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.chapter-eht .event-controls,
+.chapter-eht .slideshow-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 26px;
+}
+.chapter-eht .event-arrow,
+.chapter-eht .slide-arrow {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.chapter-eht .event-dots,
+.chapter-eht .slide-dots { display:flex; align-items:center; gap:9px; }
+.chapter-eht .event-dot,
+.chapter-eht .slide-dot { transition:transform .2s ease, background .2s ease; }
+.chapter-eht .event-dot.active,
+.chapter-eht .slide-dot.active { transform:scale(1.25); }
+.chapter-eht .bio-modal[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(520px, calc(100vw - 36px));
+  max-width: 520px;
+  max-height: min(80vh, 680px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, var(--rose) 25%, white);
+  border-radius: 24px;
+  background: var(--white);
+  color: var(--text);
+  box-shadow: 0 24px 80px rgba(25, 15, 20, .24);
+}
+.chapter-eht .bio-modal::backdrop {
+  background: rgba(28, 18, 24, .58);
+  backdrop-filter: blur(5px);
+}
+.chapter-eht .bio-modal .modal-content,
+.chapter-eht .bio-modal .bio-modal-card {
+  position: relative;
+  padding: 48px 38px 40px;
+  text-align: center;
+}
+.chapter-eht .bio-modal .bio-close,
+.chapter-eht .bio-modal .modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--maroon);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.chapter-eht .bio-modal h2 { margin: 12px 0 8px; }
+.chapter-eht .bio-modal p { color:var(--muted); line-height:1.8; }
+@media (max-width: 640px) {
+  .chapter-eht .event-track { gap: 14px; }
+  .chapter-eht .event-slide { flex-basis: 100%; min-height: 320px; }
+  .chapter-eht .event-slide .event-image { height: 155px; min-height:155px; flex-basis:155px; }
+  .chapter-eht .slideshow .event-slide { min-height: 250px; padding: 30px 24px; }
+  .chapter-eht .bio-modal .modal-content,
+  .chapter-eht .bio-modal .bio-modal-card { padding: 48px 25px 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-eht .event-track { transition:none; }
+}
+
