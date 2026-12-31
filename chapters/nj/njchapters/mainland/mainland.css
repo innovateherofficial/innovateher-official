@@ -1,7 +1,10 @@
-/* mainland.css */
+/* =====================================================
+   MAINLAND CHAPTER
+   Coastal sea-glass visual theme.
+   Loaded after the shared css/style.css file.
+   ===================================================== */
 
-/* Mainland chapter: warm, editorial, community-rooted. */
-/* Loaded after the shared style.css file. */
+/* 1. CHAPTER COLORS AND BASE STYLES */
 
 .chapter-mainland {
   --maroon: #754052;
@@ -10,11 +13,16 @@
   --cream: #fdfaf7;
   --text: #392f32;
   --muted: #776b6d;
-  --chapter-hero-bg: linear-gradient(135deg, #f6e9e6 0%, #f1e1e4 48%, #fbf6ef 100%);
+  --white: #ffffff;
+
+  --chapter-hero-bg: linear-gradient(145deg,#f6e9e6 0%,#f1e1e4 52%,#fbf6ef 100%);
   --chapter-section-bg: #f6eeeb;
 
+  min-height: 100vh;
+  margin: 0;
   background: var(--cream);
   color: var(--text);
+  font-family: 'Inter', sans-serif;
 }
 
 .chapter-mainland *,
@@ -30,196 +38,338 @@
   color: var(--maroon);
 }
 
-/* Hero */
-
-.chapter-mainland .chapter-hero {
-  min-height: 420px;
-  display: flex;
-  align-items: center;
-  padding: 90px max(24px, calc((100% - 1120px) / 2));
-  text-align: left;
-  background: var(--chapter-hero-bg);
+.chapter-mainland a {
+  color: inherit;
 }
 
-.chapter-mainland .hero-inner {
-  max-width: 760px;
+/* 2. PAGE CONTAINER */
+
+.chapter-mainland .chapter-container {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+}
+
+/* 3. HERO SECTION */
+
+.chapter-mainland .chapter-hero {
+  padding: 105px 0 90px;
+  text-align: center;
+  background: var(--chapter-hero-bg);
+  border-bottom: 1px solid #d4e5e1;
 }
 
 .chapter-mainland .eyebrow {
   color: var(--rose);
-  text-transform: uppercase;
-  letter-spacing: .18em;
   font-size: .75rem;
   font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
 }
 
 .chapter-mainland .chapter-hero h1 {
-  font-size: clamp(2.8rem, 7vw, 5rem);
-  line-height: 1.08;
   margin: 16px 0;
+  font-size: clamp(2.8rem, 7vw, 5rem);
 }
 
-.chapter-mainland .chapter-hero p,
-.chapter-mainland .section-heading p {
-  color: var(--muted);
-  line-height: 1.85;
+.chapter-mainland .chapter-hero p {
   max-width: 650px;
-}
-
-/* General sections */
-
-.chapter-mainland .chapter-section {
-  max-width: 1180px;
-  margin: auto;
-  padding: 82px 24px;
-}
-
-.chapter-mainland .section-heading {
-  margin-bottom: 42px;
-  text-align: left;
-}
-
-.chapter-mainland .section-heading h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  margin: 12px 0;
-}
-
-/* Leadership */
-
-.chapter-mainland .leadership-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 320px);
-  justify-content: start;
-  gap: 28px;
-}
-
-.chapter-mainland .leader-card {
-  padding: 22px;
-  background: #fff;
-  border: 1px solid rgba(117, 64, 82, .15);
-  border-radius: 4px 24px 4px 4px;
-  text-align: center;
-}
-
-.chapter-mainland .leader-photo,
-.chapter-mainland .event-image,
-.chapter-mainland .gallery-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f0e2df;
-  color: var(--rose);
-  overflow: hidden;
-}
-
-.chapter-mainland .leader-photo {
-  aspect-ratio: 1;
-  margin-bottom: 18px;
-}
-
-/* Events carousel */
-
-.chapter-mainland .events-section,
-.chapter-mainland .involvement-section {
-  max-width: none;
-  background: var(--chapter-section-bg);
-}
-
-.chapter-mainland .events-inner,
-.chapter-mainland .involvement-inner {
-  max-width: 1120px;
-  margin: auto;
-}
-
-.chapter-mainland .event-carousel {
-  max-width: 850px;
-  margin: auto;
-}
-
-.chapter-mainland .event-slide {
-  display: none;
-  grid-template-columns: 1fr 1fr;
-  min-height: 300px;
-  background: white;
-}
-
-.chapter-mainland .event-slide.active {
-  display: grid;
-}
-
-.chapter-mainland .event-image {
-  min-height: 260px;
-}
-
-.chapter-mainland .event-content {
-  padding: 36px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.chapter-mainland .event-content p,
-.chapter-mainland .involvement-card p {
+  margin: 0 auto;
   color: var(--muted);
   line-height: 1.8;
 }
 
-.chapter-mainland .event-label,
-.chapter-mainland .leader-role {
-  color: var(--rose);
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  font-size: .75rem;
-  font-weight: 700;
+/* 4. GENERAL SECTIONS */
+
+.chapter-mainland .chapter-section {
+  padding: 80px 0;
 }
 
-.chapter-mainland .event-controls,
-.chapter-mainland .event-dots,
-.chapter-mainland .contact-links {
+.chapter-mainland .section-heading {
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.chapter-mainland .section-heading h2 {
+  margin: 10px 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.chapter-mainland .section-heading p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* 5. LEADERSHIP */
+
+.chapter-mainland .leadership-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 280px);
+  justify-content: center;
+  gap: 30px;
+}
+
+.chapter-mainland .leader-card {
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid #eee3e5;
+  border-radius: 22px 22px 10px 10px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(40, 91, 96, .05);
+}
+
+.chapter-mainland .leader-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-top: 24px;
+  background: var(--blush);
+  color: var(--muted);
+  font-size: .8rem;
 }
 
-.chapter-mainland .event-arrow {
+.chapter-mainland .leader-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chapter-mainland .leader-info {
+  padding: 25px 20px 28px;
+}
+
+.chapter-mainland .leader-info h3 {
+  margin: 0 0 7px;
+  font-size: 1.5rem;
+}
+
+.chapter-mainland .leader-role {
+  margin: 0 0 20px;
+  color: var(--rose);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* 6. BUTTONS */
+
+.chapter-mainland .outline-button {
+  display: inline-block;
+  padding: 11px 22px;
   border: 1px solid var(--maroon);
+  border-radius: 999px;
   background: transparent;
   color: var(--maroon);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: .2s ease;
+  text-decoration: none;
+}
+
+.chapter-mainland .outline-button:hover {
+  background: var(--maroon);
+  color: var(--white);
+}
+
+/* 7. BIOGRAPHY MODAL */
+
+.chapter-mainland .bio-modal {
+  width: min(480px, calc(100% - 35px));
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--text);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .2);
+}
+
+.chapter-mainland .bio-modal::backdrop {
+  background: rgba(35, 20, 27, .65);
+  backdrop-filter: blur(3px);
+}
+
+.chapter-mainland .modal-content {
+  position: relative;
+  padding: 45px 35px;
+  text-align: center;
+}
+
+.chapter-mainland .modal-close {
+  position: absolute;
+  top: 13px;
+  right: 17px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.chapter-mainland .modal-content h2 {
+  margin: 10px 0;
+  font-size: 2rem;
+}
+
+.chapter-mainland .modal-role {
+  color: var(--rose);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.chapter-mainland .modal-content p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* 8. EVENTS SLIDESHOW */
+
+.chapter-mainland .events-section {
+  background: var(--chapter-section-bg);
+}
+
+.chapter-mainland .slideshow {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.chapter-mainland .event-slide {
+  display: none;
+  min-height: 270px;
+  padding: 55px 35px;
+  border: 1px solid #d4e5e1;
+  background: var(--white);
+  text-align: center;
+}
+
+.chapter-mainland .event-slide.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: mainlandFadeIn .5s ease;
+}
+
+.chapter-mainland .event-slide .event-label {
+  color: var(--rose);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.chapter-mainland .event-slide h3 {
+  margin: 15px 0 10px;
+  font-size: 1.9rem;
+}
+
+.chapter-mainland .event-slide p {
+  max-width: 480px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* Slideshow controls */
+
+.chapter-mainland .slideshow-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.chapter-mainland .slide-arrow {
   width: 38px;
   height: 38px;
-  border-radius: 50%;
+  border: 1px solid var(--maroon);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--maroon);
+  font-size: 1.2rem;
   cursor: pointer;
 }
 
-.chapter-mainland .event-dot {
-  width: 9px;
-  height: 9px;
+.chapter-mainland .slide-arrow:hover {
+  background: var(--maroon);
+  color: var(--white);
+}
+
+.chapter-mainland .slide-dots {
+  display: flex;
+  gap: 9px;
+}
+
+.chapter-mainland .slide-dot {
+  width: 8px;
+  height: 8px;
   padding: 0;
-  border: 0;
+  border: none;
   border-radius: 50%;
-  background: #d8bdc0;
+  background: #b9d2cf;
   cursor: pointer;
 }
 
-.chapter-mainland .event-dot.active {
+.chapter-mainland .slide-dot.active {
   background: var(--maroon);
 }
 
-/* Gallery */
+@keyframes mainlandFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* 9. GALLERY */
 
 .chapter-mainland .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 15px;
 }
 
 .chapter-mainland .gallery-item {
-  aspect-ratio: 1;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--blush);
 }
 
-/* Get involved */
+.chapter-mainland .gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.chapter-mainland .gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+.chapter-mainland .gallery-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+/* 10. GET INVOLVED */
+
+.chapter-mainland .involvement-section {
+  background: var(--chapter-section-bg);
+}
 
 .chapter-mainland .involvement-grid {
   display: grid;
@@ -229,86 +379,103 @@
 
 .chapter-mainland .involvement-card {
   padding: 30px 24px;
-  background: #fff;
+  background: var(--white);
   text-align: center;
+  border-radius: 22px 22px 10px 10px;
+}
+
+.chapter-mainland .involvement-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+}
+
+.chapter-mainland .involvement-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.7;
 }
 
 .chapter-mainland .chapter-cta-row {
-  margin-top: 32px;
+  margin-top: 35px;
   text-align: center;
 }
 
-/* Buttons */
+/* 11. CONTACT */
 
-.chapter-mainland .chapter-button {
-  display: inline-block;
-  padding: 12px 24px;
-  border: 1px solid var(--maroon);
-  background: var(--maroon);
-  color: #fff;
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  font-size: .75rem;
-}
-
-.chapter-mainland .chapter-button:hover {
-  background: transparent;
-  color: var(--maroon);
-}
-
-/* Contact and footer */
-
-.chapter-mainland .chapter-contact {
-  padding: 75px 20px;
+.chapter-mainland .contact-section {
+  padding: 75px 0;
   text-align: center;
 }
 
-.chapter-mainland .chapter-contact p {
+.chapter-mainland .contact-section h2 {
+  margin: 10px 0;
+  font-size: 2.5rem;
+}
+
+.chapter-mainland .contact-section p {
   color: var(--muted);
   line-height: 1.8;
 }
 
-.chapter-mainland .back-link {
-  display: inline-block;
-  margin-top: 28px;
-  color: var(--maroon);
+.chapter-mainland .contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
 }
 
+.chapter-mainland .contact-links a {
+  color: var(--maroon);
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.chapter-mainland .back-link {
+  display: inline-block;
+  margin-top: 35px;
+  color: var(--maroon);
+  font-size: .85rem;
+  text-decoration: none;
+}
+
+.chapter-mainland .back-link:hover {
+  text-decoration: underline;
+}
+
+/* 12. FOOTER */
+
 .chapter-mainland > footer {
-  padding: 25px;
-  background: #38232a;
-  color: #fff;
   text-align: center;
 }
 
-/* Responsive layout */
+/* 13. RESPONSIVE DESIGN */
 
 @media (max-width: 700px) {
   .chapter-mainland .chapter-hero {
-    min-height: 340px;
-    padding: 70px 24px;
+    padding: 75px 0;
   }
 
   .chapter-mainland .chapter-section {
-    padding: 60px 20px;
-  }
-
-  .chapter-mainland .event-slide.active {
-    grid-template-columns: 1fr;
+    padding: 60px 0;
   }
 
   .chapter-mainland .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
   }
 
   .chapter-mainland .involvement-grid {
     grid-template-columns: 1fr;
   }
+
+  .chapter-mainland .event-slide {
+    padding: 40px 24px;
+  }
 }
 
-/* Accessibility: respect reduced-motion preferences */
+/* 14. ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   .chapter-mainland *,
@@ -318,4 +485,56 @@
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
+}
+
+
+/* Chapter-specific markup adapters */
+
+.chapter-mainland { min-height:100vh; font-family:'Inter',sans-serif; }
+.chapter-mainland .chapter-hero { min-height:390px; display:flex; align-items:center; justify-content:center; padding:90px 24px; text-align:center; border-bottom:1px solid #ead9dc; }
+.chapter-mainland .hero-inner { width:min(760px,100%); }
+.chapter-mainland .chapter-section { max-width:1100px; margin:0 auto; padding:80px 24px; }
+.chapter-mainland .events-section, .chapter-mainland .involvement-section { max-width:none; padding-left:max(5%,calc((100% - 1100px)/2)); padding-right:max(5%,calc((100% - 1100px)/2)); }
+.chapter-mainland .events-inner, .chapter-mainland .involvement-inner { width:100%; max-width:1100px; margin:0 auto; }
+.chapter-mainland .section-heading { text-align:center; }
+.chapter-mainland .section-heading p, .chapter-mainland .chapter-hero p { margin-left:auto; margin-right:auto; }
+.chapter-mainland .leadership-grid { grid-template-columns:repeat(auto-fit,minmax(240px,280px)); justify-content:center; }
+.chapter-mainland .leader-card { padding:18px 18px 28px; border-radius:18px; transition:transform .25s ease,box-shadow .25s ease; }
+.chapter-mainland .leader-card:hover { transform:translateY(-4px); box-shadow:0 12px 30px rgba(117,64,82,.10); }
+.chapter-mainland .leader-photo { width:100%; margin:0 0 20px; aspect-ratio:1; }
+.chapter-mainland .leader-photo img { width:100%; height:100%; object-fit:cover; }
+.chapter-mainland .leader-card h3 { margin:0 0 7px; font-size:1.5rem; }
+.chapter-mainland .leader-role { margin:0 0 18px; color:var(--rose); font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+.chapter-mainland .event-carousel { position:relative; max-width:760px; margin:0 auto; }
+.chapter-mainland .event-slide { display:none; grid-template-columns:1fr 1fr; min-height:280px; padding:0; border:1px solid #ead9dc; border-radius:18px; overflow:hidden; background:#fff; text-align:left; }
+.chapter-mainland .event-slide.active { display:grid; }
+.chapter-mainland .event-image { min-height:280px; background:var(--blush); color:var(--muted); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.chapter-mainland .event-image img { width:100%; height:100%; object-fit:cover; }
+.chapter-mainland .event-content { padding:34px; display:flex; flex-direction:column; justify-content:center; }
+.chapter-mainland .event-content h3 { margin:12px 0 8px; font-size:1.65rem; }
+.chapter-mainland .event-content p { color:var(--muted); line-height:1.75; }
+.chapter-mainland .event-label { color:var(--rose); font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.chapter-mainland .event-controls { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:24px; }
+.chapter-mainland .event-arrow { width:38px; height:38px; border:1px solid var(--maroon); border-radius:999px; background:transparent; color:var(--maroon); cursor:pointer; }
+.chapter-mainland .event-arrow:hover { background:var(--maroon); color:#fff; }
+.chapter-mainland .event-dots { display:flex; gap:9px; }
+.chapter-mainland .event-dot { width:8px; height:8px; padding:0; border:0; border-radius:50%; background:#d8bdc0; cursor:pointer; }
+.chapter-mainland .event-dot.active { background:var(--maroon); }
+.chapter-mainland .gallery-item { display:flex; align-items:center; justify-content:center; background:var(--blush); color:var(--muted); overflow:hidden; }
+.chapter-mainland .gallery-item img { width:100%; height:100%; object-fit:cover; }
+.chapter-mainland .chapter-button { display:inline-block; padding:11px 22px; border:1px solid var(--maroon); border-radius:999px; background:var(--maroon); color:#fff; font:inherit; font-size:.82rem; text-decoration:none; cursor:pointer; transition:.2s ease; }
+.chapter-mainland .chapter-button:hover { background:transparent; color:var(--maroon); }
+.chapter-mainland .chapter-contact { padding:75px 24px; text-align:center; }
+.chapter-mainland .chapter-contact h2 { margin:10px 0; font-size:2.5rem; }
+.chapter-mainland .chapter-contact p { color:var(--muted); line-height:1.8; }
+.chapter-mainland .chapter-contact .contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin-top:25px; }
+.chapter-mainland .chapter-contact .back-link { display:inline-block; margin-top:35px; color:var(--maroon); text-decoration:none; }
+.chapter-mainland > footer { text-align:center; }
+@media(max-width:700px) {
+ .chapter-mainland .chapter-section { padding:60px 5%; }
+ .chapter-mainland .events-section,.chapter-mainland .involvement-section { padding-left:5%; padding-right:5%; }
+ .chapter-mainland .event-slide.active { grid-template-columns:1fr; }
+ .chapter-mainland .event-image { min-height:210px; }
+ .chapter-mainland .event-content { padding:26px; }
+ .chapter-mainland .chapter-contact { padding:60px 5%; }
 }
