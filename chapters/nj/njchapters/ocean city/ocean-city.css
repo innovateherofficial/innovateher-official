@@ -648,3 +648,26 @@
   .chapter-ocean .event-track { transition:none; }
 }
 
+
+
+/* Header CTA contrast fix: keep the Join the Movement button distinct from the wine/teal header. */
+.chapter-ocean.chapter-page .site-header .nav-actions a.btn.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  color: var(--maroon);
+  border: 1px solid var(--maroon);
+  box-shadow: 0 4px 12px rgba(35, 25, 30, .12);
+  text-decoration: none;
+}
+.chapter-ocean.chapter-page .site-header .nav-actions a.btn.btn-primary:hover {
+  background: var(--maroon);
+  color: #ffffff;
+  border-color: var(--maroon);
+  box-shadow: 0 6px 16px rgba(35, 25, 30, .18);
+}
+.chapter-ocean.chapter-page .site-header .nav-actions a.btn.btn-primary:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 4px;
+}
