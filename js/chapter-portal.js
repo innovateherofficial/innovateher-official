@@ -204,7 +204,8 @@
   const eventForm = document.getElementById("eventForm");
   const eventMessage = document.getElementById("eventMessage");
   const dateInput = eventForm.elements.event_date;
-  dateInput.min = new Date().toLocaleDateString("en-CA");
+  const localDateString = () => { const now = new Date(); return [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-"); };
+  dateInput.min = localDateString();
 
   eventForm.addEventListener("submit", async event => {
     event.preventDefault();
@@ -248,7 +249,7 @@
       showMessage(eventMessage, "Your event couldn't be submitted. Please check the details and try again.", true);
     } else {
       eventForm.reset();
-      dateInput.min = new Date().toLocaleDateString("en-CA");
+      dateInput.min = localDateString();
       showMessage(eventMessage, "Your event has been submitted for International Leadership review.");
       await refreshStats();
     }
