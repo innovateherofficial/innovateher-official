@@ -1,109 +1,122 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chapter Leader Portal | InnovateHER</title>
+  <meta name="theme-color" content="#552033">
+  <title>Chapter Dashboard | InnovateHER</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/chapter-portal.css">
 </head>
-
 <body class="portal-page">
-
-  <header class="site-header">
-    <nav class="nav">
-      <a href="index.html" class="nav-logo">
-        Innovate<span class="her">HER</span>
-      </a>
-      <div class="chapter-portal-nav-actions"><a href="index.html" class="portal-back">Main website</a><button id="chapterSignOutButton" class="btn btn-secondary" type="button">Sign out</button></div>
-    </nav>
-  </header>
-
-  <main class="portal-dashboard">
-
-    <section class="portal-welcome">
-      <span class="portal-eyebrow">Chapter Leader Portal</span>
-      <h1>Your chapter. <em>Your community.</em></h1>
-      <p>
-        Welcome to your InnovateHER leadership workspace.
-        Access your resources, manage events, and stay
-        connected with the wider network.
-      </p>
-    </section>
-
-    <section class="chapter-overview">
-      <div>
-        <span class="portal-label">YOUR CHAPTER</span>
-        <h2 id="chapterName">Chapter name</h2>
-        <p id="chapterLocation">Location</p>
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portalSidebar">
+      <a href="index.html" class="portal-brand">Innovate<span>HER</span><small>CHAPTER NETWORK</small></a>
+      <div class="sidebar-chapter">
+        <span class="sidebar-kicker">YOUR WORKSPACE</span>
+        <strong id="sidebarChapterName">Your Chapter</strong>
+        <span id="sidebarChapterLocation">Loading chapter…</span>
       </div>
-      <span class="chapter-status">Chapter Leader</span>
-    </section>
-
-    <section class="portal-section">
-      <div class="portal-section-heading">
-        <div>
-          <span class="portal-eyebrow">Your workspace</span>
-          <h2>Manage your chapter</h2>
-        </div>
+      <nav class="portal-side-nav" aria-label="Chapter dashboard">
+        <button class="side-nav-link is-active" type="button" data-section="overview"><span>⌂</span> Overview</button>
+        <button class="side-nav-link" type="button" data-section="events"><span>▦</span> Events</button>
+        <button class="side-nav-link" type="button" data-section="resources"><span>✳</span> Resources</button>
+        <button class="side-nav-link" type="button" data-section="profile"><span>◎</span> Chapter Profile</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="index.html">← Main website</a>
+        <button id="chapterSignOutButton" type="button">Sign out ↗</button>
       </div>
+    </aside>
 
-      <div class="portal-grid">
+    <main class="portal-main">
+      <header class="portal-topbar">
+        <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open navigation">☰</button>
+        <div><span class="topbar-kicker">INNOVATEHER / CHAPTER PORTAL</span><strong id="chapterLeaderIdentity">Chapter Leader Workspace</strong></div>
+        <span class="topbar-status"><i></i> Leader access</span>
+      </header>
 
-        <a href="submit-event.html" class="portal-card">
-          <span class="portal-icon">＋</span>
-          <h3>Submit an Event</h3>
-          <p>
-            Share an upcoming workshop or community
-            event for national approval.
-          </p>
-          <span class="portal-card-link">Submit an event →</span>
-        </a>
+      <div class="portal-content">
+        <section class="portal-panel is-visible" id="section-overview">
+          <div class="dashboard-heading">
+            <div><span class="portal-eyebrow">WELCOME TO YOUR WORKSPACE</span><h1>Your chapter. <em>Your community.</em></h1><p>Keep your chapter organized, share events, and make your work visible across the InnovateHER network.</p></div>
+          </div>
+          <div class="chapter-overview">
+            <div><span class="portal-label">YOUR CHAPTER</span><h2 id="chapterName">Loading…</h2><p id="chapterLocation"></p></div>
+            <span class="chapter-status">Chapter Leader</span>
+          </div>
+          <div class="portal-stat-grid">
+            <article class="portal-stat"><span>ALL SUBMISSIONS</span><strong id="eventTotal">—</strong><small>Events submitted by your chapter</small></article>
+            <article class="portal-stat"><span>AWAITING REVIEW</span><strong id="eventPending">—</strong><small>Submitted for international review</small></article>
+            <article class="portal-stat"><span>APPROVED</span><strong id="eventApproved">—</strong><small>Approved chapter events</small></article>
+          </div>
+          <div class="portal-section-heading"><div><span class="portal-eyebrow">QUICK ACCESS</span><h2>What would you like to do?</h2></div></div>
+          <div class="portal-grid">
+            <button class="portal-card quick-action" type="button" data-section="events"><span class="portal-icon">＋</span><h3>Manage events</h3><p>Submit a workshop or review your chapter's event submissions.</p><span class="portal-card-link">Open events →</span></button>
+            <button class="portal-card quick-action" type="button" data-section="profile"><span class="portal-icon">◎</span><h3>Update your profile</h3><p>Keep your chapter description and public contact information current.</p><span class="portal-card-link">Edit chapter profile →</span></button>
+            <button class="portal-card quick-action" type="button" data-section="resources"><span class="portal-icon">✳</span><h3>Chapter resources</h3><p>Review the core standards and materials for running your chapter.</p><span class="portal-card-link">View resources →</span></button>
+          </div>
+        </section>
 
-        <a href="my-events.html" class="portal-card">
-          <span class="portal-icon">▦</span>
-          <h3>My Events</h3>
-          <p>
-            Review your submitted events and
-            check their approval status.
-          </p>
-          <span class="portal-card-link">Manage events →</span>
-        </a>
+        <section class="portal-panel" id="section-events">
+          <div class="dashboard-heading"><div><span class="portal-eyebrow">PLAN & SHARE</span><h1>Chapter <em>events.</em></h1><p>Submit workshops and community events for International Leadership to review.</p></div></div>
+          <div class="portal-subpanel">
+            <div class="portal-section-heading"><div><span class="portal-eyebrow">NEW SUBMISSION</span><h2>Submit an event</h2></div></div>
+            <div class="auth-message" id="eventMessage" role="status" aria-live="polite" hidden></div>
+            <form id="eventForm" class="portal-form">
+              <label>Event title<input name="title" maxlength="120" required placeholder="e.g. Intro to Engineering Workshop"></label>
+              <label>Event type<select name="event_type"><option value="">Choose a type</option><option>Workshop</option><option>Community Event</option><option>Fundraiser</option><option>Meeting</option><option>Outreach</option><option>Other</option></select></label>
+              <label class="form-wide">Description<textarea name="description" rows="4" maxlength="2500" required placeholder="What will participants do or learn?"></textarea></label>
+              <label>Event date<input name="event_date" type="date" required></label>
+              <label>Start time<input name="start_time" type="time"></label>
+              <label>End time<input name="end_time" type="time"></label>
+              <label>Minimum age<input name="age_min" type="number" min="0" max="99" placeholder="Optional"></label>
+              <label>Maximum age<input name="age_max" type="number" min="0" max="99" placeholder="Optional"></label>
+              <label>Available spots<input name="spots_available" type="number" min="1" max="10000" placeholder="Optional"></label>
+              <label class="form-wide">Registration link<input name="registration_url" type="url" placeholder="https://…"></label>
+              <p class="form-note form-wide">Your chapter's location will be attached automatically. Submissions are sent as pending and must be reviewed before appearing publicly.</p>
+              <div class="form-wide"><button class="portal-primary-button" type="submit" id="eventSubmitButton">Submit for review</button></div>
+            </form>
+          </div>
+          <div class="portal-subpanel events-list-panel">
+            <div class="portal-section-heading"><div><span class="portal-eyebrow">YOUR CHAPTER</span><h2>Event submissions</h2></div><button class="portal-text-button" id="refreshEvents" type="button">Refresh ↻</button></div>
+            <div id="eventsList" class="events-list"><p class="portal-muted">Loading your events…</p></div>
+          </div>
+        </section>
 
-        <a href="chapter-resources.html" class="portal-card">
-          <span class="portal-icon">⌂</span>
-          <h3>Chapter Resources</h3>
-          <p>
-            Find workshop instructions, volunteer
-            guidelines, templates, and flyers.
-          </p>
-          <span class="portal-card-link">Explore resources →</span>
-        </a>
+        <section class="portal-panel" id="section-resources">
+          <div class="dashboard-heading"><div><span class="portal-eyebrow">TOOLS & GUIDANCE</span><h1>Chapter <em>resources.</em></h1><p>A shared starting point for consistent, thoughtful chapter programming.</p></div></div>
+          <div class="resource-grid">
+            <article class="resource-card"><span>01 / PROGRAMMING</span><h3>Workshop planning</h3><p>Choose a clear learning goal, prepare a hands-on activity, and make sure every participant has a meaningful role.</p></article>
+            <article class="resource-card"><span>02 / SAFETY</span><h3>Event readiness</h3><p>Confirm venue permission, adult supervision where required, accessible materials, and an emergency contact plan before an event.</p></article>
+            <article class="resource-card"><span>03 / VOLUNTEERS</span><h3>Volunteer coordination</h3><p>Share responsibilities in advance, communicate arrival details, and give volunteers a short activity briefing.</p></article>
+            <article class="resource-card"><span>04 / COMMUNICATION</span><h3>Promoting your work</h3><p>Use approved InnovateHER branding, obtain permission before sharing participant photos, and keep event details accurate.</p></article>
+          </div>
+          <p class="resource-note">More downloadable templates and shared chapter materials can be added here as the official resource library is finalized.</p>
+        </section>
 
-        <a href="chapter-information.html" class="portal-card">
-          <span class="portal-icon">✳</span>
-          <h3>Chapter Information</h3>
-          <p>
-            Access chapter guidelines, leadership
-            expectations, and important updates.
-          </p>
-          <span class="portal-card-link">View information →</span>
-        </a>
-
+        <section class="portal-panel" id="section-profile">
+          <div class="dashboard-heading"><div><span class="portal-eyebrow">YOUR CHAPTER'S PUBLIC PRESENCE</span><h1>Chapter <em>profile.</em></h1><p>Keep your chapter's public description and contact details up to date.</p></div></div>
+          <div class="portal-subpanel profile-subpanel">
+            <div class="portal-section-heading"><div><span class="portal-eyebrow">EDIT DETAILS</span><h2 id="profileChapterName">Chapter information</h2></div><span class="editable-note">Leader-editable</span></div>
+            <div class="auth-message" id="profileMessage" role="status" aria-live="polite" hidden></div>
+            <form id="profileForm" class="portal-form">
+              <label class="form-wide">Chapter description<textarea name="description" rows="5" maxlength="1200" placeholder="Tell your community what your chapter does…"></textarea></label>
+              <label class="form-wide">Meeting location<input name="meeting_location" maxlength="240" placeholder="e.g. Mainland Regional High School, Room 214"></label>
+              <label>Public contact email<input name="contact_email" type="email" maxlength="254" placeholder="chapter@example.org"></label>
+              <label>Public contact phone<input name="contact_phone" type="tel" maxlength="40" placeholder="Optional"></label>
+              <label>Website<input name="website_url" type="url" maxlength="500" placeholder="https://…"></label>
+              <label>Instagram<input name="instagram_url" type="url" maxlength="500" placeholder="https://instagram.com/…"></label>
+              <div class="form-wide profile-locked"><strong>Official chapter details</strong><p>Chapter name, city, state, country, and approval status are managed by International Leadership.</p><span id="lockedChapterLocation"></span></div>
+              <div class="form-wide"><button class="portal-primary-button" type="submit" id="profileSaveButton">Save chapter profile</button></div>
+            </form>
+          </div>
+        </section>
+        <div class="portal-footer-note">InnovateHER Chapter Network · Building access to engineering, together.</div>
       </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        &copy; 2026 InnovateHER. All rights reserved.
-      </div>
-    </div>
-  </footer>
-
+    </main>
+  </div>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-client.js"></script>
   <script src="js/chapter-portal.js"></script>
