@@ -288,6 +288,52 @@
     catch (error) { auth.showMessage(message, error.message || "Could not load events."); }
   });
 
+  const eventReviewDialog = document.getElementById("eventReviewDialog");
+  const eventReviewForm = document.getElementById("eventReviewForm");
+  let reviewTarget = null;
+
+  function closeEventReviewDialog() {
+    eventReviewDialog.close();
+    eventReviewForm.reset();
+    reviewTarget = null;
+  }
+
+  document.getElementById("eventReviewClose").addEventListener("click", closeEventReviewDialog);
+  document.getElementById("eventReviewCancel").addEventListener("click", closeEventReviewDialog);
+
+  eventReviewForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!reviewTarget) return;
+    const notes = eventReviewForm.elements.review_notes.value.trim();
+    if (!notes) {
+      eventReviewForm.elements.review_notes.focus();
+      return;
+    }
+
+    const {eventId, nextStatus, button} = reviewTarget;
+    const submitButton = document.getElementById("eventReviewSubmit");
+    submitButton.disabled = true;
+    submitButton.textContent = nextStatus === "changes_requested" ? "Sending request…" : "Rejecting…";
+    try {
+      const {data, error} = await client.from("events")
+        .update({status:nextStatus, review_notes:notes, reviewed_by:founderUser.id, reviewed_at:new Date().toISOString()})
+        .eq("id", eventId)
+        .select("id")
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("The event was not updated. Refresh and confirm you still have international leadership access.");
+      closeEventReviewDialog();
+      auth.showMessage(message, nextStatus === "changes_requested" ? "Changes requested. Your feedback has been sent to the chapter leader." : "Event rejected. Your feedback has been sent to the chapter leader.", false);
+      await Promise.all([loadEvents(), loadOverview()]);
+    } catch (error) {
+      auth.showMessage(message, error.message || "Could not update this event.");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Send feedback";
+      if (button?.isConnected) button.disabled = false;
+    }
+  });
+
   eventsList.addEventListener("click", async event => {
     const button = event.target.closest(".event-action");
     if (!button) return;
@@ -295,31 +341,37 @@
     const eventId = card?.dataset.eventId;
     const nextStatus = button.dataset.status;
     if (!eventId || !["approved","rejected","changes_requested"].includes(nextStatus)) return;
-    let reviewNotes = null;
-    if (nextStatus !== "approved") {
-      reviewNotes = window.prompt(nextStatus === "changes_requested" ? "What should the chapter leader change before resubmitting?" : "Why is this event being rejected? Please provide feedback for the chapter leader.");
-      if (reviewNotes === null) return;
-      reviewNotes = reviewNotes.trim();
-      if (!reviewNotes) { auth.showMessage(message, "Please enter feedback before continuing."); return; }
-    }
 
-    button.disabled = true;
-    button.textContent = nextStatus === "approved" ? "Approving…" : nextStatus === "changes_requested" ? "Sending feedback…" : "Rejecting…";
-    const {error} = await client.from("events")
-      .update({status:nextStatus, review_notes:reviewNotes, reviewed_by:founderUser.id, reviewed_at:new Date().toISOString()})
-      .eq("id", eventId);
-    if (error) {
-      auth.showMessage(message, error.message || "Could not update this event.");
-      button.disabled = false;
-      button.textContent = nextStatus === "approved" ? "Approve" : nextStatus === "changes_requested" ? "Request changes" : "Reject";
+    if (nextStatus !== "approved") {
+      reviewTarget = {eventId, nextStatus, button};
+      const isChangeRequest = nextStatus === "changes_requested";
+      document.getElementById("eventReviewTitle").textContent = isChangeRequest ? "Request event changes" : "Reject event submission";
+      document.getElementById("eventReviewPrompt").textContent = isChangeRequest
+        ? "Tell the chapter leader exactly what needs to be updated before this event can be approved."
+        : "Explain why this submission cannot move forward. The chapter leader will receive your feedback.";
+      document.getElementById("eventReviewSubmit").textContent = isChangeRequest ? "Send change request" : "Confirm rejection";
+      eventReviewDialog.showModal();
+      document.getElementById("eventReviewNotes").focus();
       return;
     }
 
-    auth.showMessage(message, nextStatus === "changes_requested" ? "Feedback sent to the chapter leader." : `Event ${nextStatus}.`, false);
+    if (!window.confirm("Approve this event? It will become visible as an approved event.")) return;
+    button.disabled = true;
+    button.textContent = "Approving…";
     try {
+      const {data, error} = await client.from("events")
+        .update({status:"approved", review_notes:null, reviewed_by:founderUser.id, reviewed_at:new Date().toISOString()})
+        .eq("id", eventId)
+        .select("id")
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("The event was not updated. Refresh and confirm you still have international leadership access.");
+      auth.showMessage(message, "Event approved and marked ready for publication.", false);
       await Promise.all([loadEvents(), loadOverview()]);
-    } catch (loadError) {
-      auth.showMessage(message, loadError.message || "The event was updated, but the dashboard could not refresh.");
+    } catch (error) {
+      auth.showMessage(message, error.message || "Could not approve this event.");
+      button.disabled = false;
+      button.textContent = "Approve";
     }
   });
 
