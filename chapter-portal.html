@@ -63,18 +63,44 @@
           <div class="portal-subpanel">
             <div class="portal-section-heading"><div><span class="portal-eyebrow">NEW SUBMISSION</span><h2>Submit an event</h2></div></div>
             <div class="auth-message" id="eventMessage" role="status" aria-live="polite" hidden></div>
-            <form id="eventForm" class="portal-form">
-              <label>Event title<input name="title" maxlength="120" required placeholder="e.g. Intro to Engineering Workshop"></label>
-              <label>Event type<select name="event_type"><option value="">Choose a type</option><option>Workshop</option><option>Community Event</option><option>Fundraiser</option><option>Meeting</option><option>Outreach</option><option>Other</option></select></label>
-              <label class="form-wide">Description<textarea name="description" rows="4" maxlength="2500" required placeholder="What will participants do or learn?"></textarea></label>
-              <label>Event date<input name="event_date" type="date" required></label>
-              <label>Start time<input name="start_time" type="time"></label>
-              <label>End time<input name="end_time" type="time"></label>
-              <label>Minimum age<input name="age_min" type="number" min="0" max="99" placeholder="Optional"></label>
-              <label>Maximum age<input name="age_max" type="number" min="0" max="99" placeholder="Optional"></label>
-              <label>Available spots<input name="spots_available" type="number" min="1" max="10000" placeholder="Optional"></label>
-              <label class="form-wide">Registration link<input name="registration_url" type="url" placeholder="https://…"></label>
-              <p class="form-note form-wide">Your chapter's location will be attached automatically. Submissions are sent as pending and must be reviewed before appearing publicly.</p>
+            <form id="eventForm" class="portal-form event-submission-form">
+              <fieldset class="event-form-section form-wide">
+                <legend><span>01</span> Event basics</legend>
+                <p class="event-section-intro">Give your event a clear name and explain what participants will experience.</p>
+                <div class="event-fields">
+                  <label class="required-field">Event title<input name="title" maxlength="120" required placeholder="e.g. Intro to Engineering Workshop"><small>Use a short, descriptive title.</small></label>
+                  <label>Event type<select name="event_type"><option value="">Choose a type</option><option>Workshop</option><option>Community Event</option><option>Fundraiser</option><option>Meeting</option><option>Outreach</option><option>Other</option></select><small>Choose the closest match.</small></label>
+                  <label class="form-wide required-field">Description<textarea name="description" rows="4" maxlength="2500" required placeholder="What will participants do, make, or learn? Include the main activities and goals."></textarea><small>Be specific so reviewers and families understand what the event involves.</small></label>
+                </div>
+              </fieldset>
+              <fieldset class="event-form-section form-wide">
+                <legend><span>02</span> Date & location</legend>
+                <p class="event-section-intro">Your chapter's official location is added automatically and cannot be changed in this form.</p>
+                <div class="event-location-card"><span>CHAPTER LOCATION</span><strong id="eventChapterLocation">Loading chapter location…</strong></div>
+                <div class="event-fields">
+                  <label class="required-field">Event date<input name="event_date" type="date" required><small>Select a future date.</small></label>
+                  <label>Start time<input name="start_time" type="time"><small>Optional, but helpful for attendees.</small></label>
+                  <label>End time<input name="end_time" type="time"><small>If provided, it must be later than the start time.</small></label>
+                </div>
+              </fieldset>
+              <fieldset class="event-form-section form-wide">
+                <legend><span>03</span> Audience & capacity</legend>
+                <p class="event-section-intro">Share who the event is designed for and how many people you can accommodate.</p>
+                <div class="event-fields">
+                  <label>Minimum participant age<input name="age_min" type="number" min="0" max="99" placeholder="Optional"><small>Leave blank if there is no minimum.</small></label>
+                  <label>Maximum participant age<input name="age_max" type="number" min="0" max="99" placeholder="Optional"><small>Leave blank if there is no maximum.</small></label>
+                  <label>Available spots<input name="spots_available" type="number" min="1" max="10000" placeholder="Optional"><small>Enter the number of available places.</small></label>
+                </div>
+              </fieldset>
+              <fieldset class="event-form-section form-wide">
+                <legend><span>04</span> Registration</legend>
+                <p class="event-section-intro">Add a registration page if participants need to sign up in advance.</p>
+                <div class="event-fields">
+                  <label class="form-wide">Registration link<input name="registration_url" type="url" placeholder="https://…"><small>Use a complete link beginning with https://.</small></label>
+                </div>
+              </fieldset>
+              <div class="event-review-notice form-wide"><strong>What happens next?</strong><p>Your submission goes to International Leadership for review. It will not appear publicly until it is approved. If changes are needed, the reviewer will leave feedback here so you can edit and resubmit.</p></div>
+              <p class="event-required-note form-wide"><span>*</span> Required fields. All other fields are optional.</p>
               <div class="form-wide event-form-actions"><button class="portal-primary-button" type="submit" id="eventSubmitButton">Submit for review</button><button class="portal-secondary-button" type="button" id="cancelEventEdit" hidden>Cancel edit</button></div>
             </form>
           </div>
