@@ -226,3 +226,48 @@
     flex-direction: column;
   }
 }
+
+
+/* CHAPTER LEADER AUTHENTICATION */
+.auth-message {
+  margin: 0 0 20px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.auth-message[hidden] {
+  display: none;
+}
+
+.auth-message.is-error {
+  color: #8b2635;
+  background: #fff1f2;
+  border-color: #efc6cc;
+}
+
+.auth-message.is-success {
+  color: #285b43;
+  background: #eff8f2;
+  border-color: #c7e5d2;
+}
+
+.chapter-portal-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 520px) {
+  .chapter-portal-nav-actions {
+    gap: 9px;
+  }
+
+  .chapter-portal-nav-actions .btn {
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
