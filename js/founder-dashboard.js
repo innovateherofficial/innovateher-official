@@ -45,6 +45,120 @@
       </tr>`).join("") : '<tr><td colspan="5" class="table-empty">No chapters yet. Add your first chapter above.</td></tr>';
   }
 
+  async function loadLeaderAssignments() {
+    const userSelect = document.getElementById("leaderUserId");
+    const chapterSelect = document.getElementById("leaderChapterId");
+    const assignmentsBody = document.getElementById("leaderAssignmentsBody");
+    const [profilesResult, membershipsResult, chaptersResult] = await Promise.all([
+      client.from("profiles").select("id,full_name,email,is_founder").order("full_name", {ascending:true}),
+      client.from("chapter_memberships").select("id,user_id,chapter_id,role,created_at").eq("role", "chapter_leader").order("created_at", {ascending:false}),
+      client.from("chapters").select("id,name,country,state,city,status").order("name", {ascending:true})
+    ]);
+
+    if (profilesResult.error) throw profilesResult.error;
+    if (membershipsResult.error) throw membershipsResult.error;
+    if (chaptersResult.error) throw chaptersResult.error;
+
+    const profiles = profilesResult.data || [];
+    const memberships = membershipsResult.data || [];
+    const chapters = chaptersResult.data || [];
+    const profileById = Object.fromEntries(profiles.map(profile => [profile.id, profile]));
+    const chapterById = Object.fromEntries(chapters.map(chapter => [chapter.id, chapter]));
+    const assignedUserIds = new Set(memberships.map(item => item.user_id));
+    const availableProfiles = profiles.filter(profile => !profile.is_founder && !assignedUserIds.has(profile.id));
+    const activeChapters = chapters.filter(chapter => chapter.status === "active");
+
+    userSelect.innerHTML = '<option value="">Choose an account…</option>' + availableProfiles.map(profile => {
+      const label = profile.full_name || profile.email || `Account ${profile.id.slice(0, 8)}`;
+      const detail = profile.full_name && profile.email ? ` — ${profile.email}` : "";
+      return `<option value="${escapeHTML(profile.id)}">${escapeHTML(label + detail)}</option>`;
+    }).join("");
+    chapterSelect.innerHTML = '<option value="">Choose a chapter…</option>' + activeChapters.map(chapter =>
+      `<option value="${escapeHTML(chapter.id)}">${escapeHTML(chapter.name)} — ${escapeHTML([chapter.city, chapter.state].filter(Boolean).join(", "))}</option>`
+    ).join("");
+
+    userSelect.disabled = availableProfiles.length === 0;
+    chapterSelect.disabled = activeChapters.length === 0;
+    document.getElementById("assignLeaderButton").disabled = availableProfiles.length === 0 || activeChapters.length === 0;
+
+    if (!availableProfiles.length) {
+      userSelect.innerHTML = '<option value="">No unassigned leader accounts available</option>';
+    }
+    if (!activeChapters.length) {
+      chapterSelect.innerHTML = '<option value="">No active chapters available</option>';
+    }
+
+    assignmentsBody.innerHTML = memberships.length ? memberships.map(membership => {
+      const profile = profileById[membership.user_id];
+      const chapter = chapterById[membership.chapter_id];
+      const leaderName = profile?.full_name || "Name not provided";
+      const email = profile?.email || "Email unavailable";
+      const chapterName = chapter?.name || "Chapter unavailable";
+      return `<tr>
+        <td><strong>${escapeHTML(leaderName)}</strong></td>
+        <td>${escapeHTML(email)}</td>
+        <td>${escapeHTML(chapterName)}</td>
+        <td><button class="btn btn-secondary leader-remove-button" data-membership-id="${escapeHTML(membership.id)}" type="button">Remove access</button></td>
+      </tr>`;
+    }).join("") : '<tr><td colspan="4" class="table-empty">No chapter leaders have been assigned yet.</td></tr>';
+  }
+
+  document.getElementById("leaderAssignmentForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const userId = form.elements.user_id.value;
+    const chapterId = form.elements.chapter_id.value;
+    if (!userId || !chapterId) return;
+
+    const button = document.getElementById("assignLeaderButton");
+    button.disabled = true;
+    button.textContent = "Assigning…";
+    try {
+      const {data, error} = await client.from("chapter_memberships")
+        .insert({user_id:userId, chapter_id:chapterId, role:"chapter_leader"})
+        .select("id")
+        .maybeSingle();
+      if (error) {
+        if (error.code === "23505") throw new Error("This account already has a chapter assignment. Remove its current access before assigning it elsewhere.");
+        throw error;
+      }
+      if (!data) throw new Error("The assignment could not be confirmed. Refresh and check the assignments list.");
+      form.reset();
+      auth.showMessage(message, "Chapter leader access assigned successfully.", false);
+      await loadLeaderAssignments();
+    } catch (error) {
+      auth.showMessage(message, error.message || "Could not assign chapter access.");
+    } finally {
+      button.textContent = "Assign chapter access";
+      button.disabled = document.getElementById("leaderUserId").disabled || document.getElementById("leaderChapterId").disabled;
+    }
+  });
+
+  document.getElementById("leaderAssignmentsBody").addEventListener("click", async event => {
+    const button = event.target.closest(".leader-remove-button");
+    if (!button) return;
+    const membershipId = button.dataset.membershipId;
+    if (!membershipId || !window.confirm("Remove this person's chapter leader access? They will no longer be able to open the chapter portal.")) return;
+
+    button.disabled = true;
+    button.textContent = "Removing…";
+    try {
+      const {data, error} = await client.from("chapter_memberships")
+        .delete()
+        .eq("id", membershipId)
+        .select("id")
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("No assignment was removed. Refresh and check that you still have international leadership access.");
+      auth.showMessage(message, "Chapter leader access removed.", false);
+      await loadLeaderAssignments();
+    } catch (error) {
+      auth.showMessage(message, error.message || "Could not remove chapter access.");
+      button.disabled = false;
+      button.textContent = "Remove access";
+    }
+  });
+
   async function loadEvents() {
     const filter = document.getElementById("eventStatusFilter").value;
     let query = client.from("events")
@@ -211,7 +325,7 @@
       if (!access) return;
       founderUser = access.session.user;
       document.getElementById("founderIdentity").textContent = access.profile.full_name || "Founder";
-      await Promise.all([loadOverview(), loadEvents()]);
+      await Promise.all([loadOverview(), loadLeaderAssignments(), loadEvents()]);
     } catch (error) {
       auth.showMessage(message, error.message || "The dashboard could not load.");
     }
