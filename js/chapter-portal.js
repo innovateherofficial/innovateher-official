@@ -179,7 +179,7 @@
     const events = await loadEvents();
     if (!events) return;
     document.getElementById("eventTotal").textContent = events.length;
-    document.getElementById("eventPending").textContent = events.filter(item => ["pending","draft"].includes(item.status)).length;
+    document.getElementById("eventPending").textContent = events.filter(item => ["pending","draft","changes_requested"].includes(item.status)).length;
     document.getElementById("eventApproved").textContent = events.filter(item => item.status === "approved").length;
   }
 
