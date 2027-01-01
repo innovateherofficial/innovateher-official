@@ -136,6 +136,21 @@
         </label>
       </div>
       <div id="eventsList" class="founder-events-list"><p class="table-empty">Loading events…</p></div>
+      <dialog id="eventReviewDialog" class="event-review-dialog" aria-labelledby="eventReviewTitle">
+        <form id="eventReviewForm" class="event-review-form">
+          <div class="event-review-heading">
+            <div><span class="portal-eyebrow">International Leadership</span><h2 id="eventReviewTitle">Send review feedback</h2></div>
+            <button class="chapter-edit-close" type="button" id="eventReviewClose" aria-label="Close review form">×</button>
+          </div>
+          <p id="eventReviewPrompt" class="event-review-prompt">Explain what needs to change so the chapter leader knows how to move forward.</p>
+          <label class="event-review-label" for="eventReviewNotes">Feedback for the chapter leader <span>Required</span></label>
+          <textarea id="eventReviewNotes" name="review_notes" rows="5" maxlength="2000" required placeholder="Be specific, constructive, and clear about what needs attention."></textarea>
+          <div class="event-review-form-actions">
+            <button class="btn btn-secondary" type="button" id="eventReviewCancel">Cancel</button>
+            <button class="btn btn-primary" type="submit" id="eventReviewSubmit">Send feedback</button>
+          </div>
+        </form>
+      </dialog>
     </section>
   </main>
 
