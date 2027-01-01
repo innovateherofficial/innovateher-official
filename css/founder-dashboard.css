@@ -96,3 +96,8 @@
 .chapter-edit-close { width:34px; height:34px; border:0; border-radius:50%; background:#f7edef; color:#642d3d; font-size:24px; line-height:1; cursor:pointer; }
 .chapter-edit-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; }
 @media(max-width:520px) { .chapter-edit-actions { flex-direction:column-reverse; } .chapter-edit-actions .btn { width:100%; } }
+
+
+/* Event review feedback */
+.event-review-note { max-width:720px; margin:12px 0 0; padding:11px 13px; border-left:3px solid #b66d82; border-radius:6px; background:#fbf3f5; color:#65404c; font-size:12px; line-height:1.6; }
+.status-changes_requested { background:#fff4e8; color:#95602d; }
