@@ -286,6 +286,7 @@
     button.disabled = true;
     button.textContent = "Submitting…";
     showMessage(eventMessage, "");
+    const wasEditing = Boolean(editingEventId);
     const result = editingEventId
       ? await client.from("events").update(payload).eq("id", editingEventId).eq("chapter_id", currentChapter.id)
       : await client.from("events").insert(payload);
@@ -294,7 +295,7 @@
       showMessage(eventMessage, "Your event couldn't be submitted. Please check the details and try again.", true);
     } else {
       stopEventEdit();
-      showMessage(eventMessage, "Your event has been submitted for International Leadership review.");
+      showMessage(eventMessage, wasEditing ? "Your updated event has been resubmitted for International Leadership review." : "Your event has been submitted for International Leadership review.");
       await refreshStats();
     }
     button.disabled = false;
@@ -311,6 +312,7 @@
       const location = [currentChapter.city,currentChapter.state,currentChapter.country].filter(Boolean).join(", ");
       document.getElementById("chapterName").textContent = currentChapter.name;
       document.getElementById("chapterLocation").textContent = location;
+      document.getElementById("eventChapterLocation").textContent = location;
       document.getElementById("sidebarChapterName").textContent = currentChapter.name;
       document.getElementById("sidebarChapterLocation").textContent = location;
       document.getElementById("chapterLeaderIdentity").textContent = currentUser.email || "Chapter Leader";
