@@ -121,11 +121,13 @@
       [chapter.city, chapter.state, chapter.country].filter(Boolean).join(", ");
   }
 
+  let editingEventId = null;
+
   async function loadEvents() {
     const list = document.getElementById("eventsList");
     list.replaceChildren();
     const { data, error } = await client.from("events")
-      .select("id,title,event_date,start_time,status,city,state")
+      .select("id,title,description,event_date,start_time,end_time,status,city,state,event_type,age_min,age_max,spots_available,registration_url,review_notes")
       .eq("chapter_id", currentChapter.id)
       .order("event_date", { ascending: false });
     if (error) {
@@ -155,6 +157,18 @@
         status.className = `event-status ${String(item.status).toLowerCase()}`;
         status.textContent = item.status;
         row.append(details, status);
+        if (item.review_notes) {
+          const feedback = document.createElement("p");
+          feedback.className = "event-review-feedback";
+          feedback.textContent = `International Leadership feedback: ${item.review_notes}`;
+          row.append(feedback);
+        }
+        if (["changes_requested", "rejected"].includes(item.status)) {
+          const edit = document.createElement("button");
+          edit.type = "button"; edit.className = "portal-secondary-button event-edit-button";
+          edit.dataset.eventId = item.id; edit.textContent = "Edit & resubmit";
+          row.append(edit);
+        }
         list.append(row);
       });
     }
@@ -202,6 +216,34 @@
   });
 
   const eventForm = document.getElementById("eventForm");
+  const cancelEventEdit = document.getElementById("cancelEventEdit");
+  function stopEventEdit() {
+    editingEventId = null;
+    eventForm.reset();
+    dateInput.min = localDateString();
+    document.getElementById("eventSubmitButton").textContent = "Submit for review";
+    cancelEventEdit.hidden = true;
+  }
+  document.getElementById("eventsList").addEventListener("click", async event => {
+    const editButton = event.target.closest(".event-edit-button");
+    if (!editButton) return;
+    const {data, error} = await client.from("events")
+      .select("id,title,description,event_date,start_time,end_time,event_type,age_min,age_max,spots_available,registration_url,status")
+      .eq("id", editButton.dataset.eventId).eq("chapter_id", currentChapter.id).single();
+    if (error || !data || !["changes_requested","rejected"].includes(data.status)) {
+      showMessage(eventMessage, "This event is no longer available to edit. Refresh and try again.", true);
+      return;
+    }
+    editingEventId = data.id;
+    for (const field of ["title","description","event_date","start_time","end_time","event_type","age_min","age_max","spots_available","registration_url"]) {
+      eventForm.elements[field].value = data[field] ?? "";
+    }
+    document.getElementById("eventSubmitButton").textContent = "Resubmit for review";
+    cancelEventEdit.hidden = false;
+    showMessage(eventMessage, "Update the event details below, then resubmit for review.");
+    eventForm.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  cancelEventEdit.addEventListener("click", stopEventEdit);
   const eventMessage = document.getElementById("eventMessage");
   const dateInput = eventForm.elements.event_date;
   const localDateString = () => { const now = new Date(); return [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-"); };
@@ -244,17 +286,19 @@
     button.disabled = true;
     button.textContent = "Submitting…";
     showMessage(eventMessage, "");
-    const { error } = await client.from("events").insert(payload);
+    const result = editingEventId
+      ? await client.from("events").update(payload).eq("id", editingEventId).eq("chapter_id", currentChapter.id)
+      : await client.from("events").insert(payload);
+    const {error} = result;
     if (error) {
       showMessage(eventMessage, "Your event couldn't be submitted. Please check the details and try again.", true);
     } else {
-      eventForm.reset();
-      dateInput.min = localDateString();
+      stopEventEdit();
       showMessage(eventMessage, "Your event has been submitted for International Leadership review.");
       await refreshStats();
     }
     button.disabled = false;
-    button.textContent = "Submit for review";
+    button.textContent = editingEventId ? "Resubmit for review" : "Submit for review";
   });
 
   document.getElementById("refreshEvents").addEventListener("click", refreshStats);
