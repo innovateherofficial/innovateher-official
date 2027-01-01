@@ -2,6 +2,7 @@
   const form = document.getElementById("founderLoginForm");
   const message = document.getElementById("loginMessage");
   const submit = document.getElementById("loginSubmit");
+  const forgotLink = document.getElementById("forgotPasswordLink");
   const client = window.innovateHerSupabase;
 
   const params = new URLSearchParams(window.location.search);
@@ -15,6 +16,31 @@
     if (!client) window.InnovateHERAuth?.showMessage(message, "Sign-in is temporarily unavailable. Please refresh the page.");
     return;
   }
+
+  forgotLink?.addEventListener("click", async (event) => {
+    event.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    if (!email) {
+      window.InnovateHERAuth.showMessage(message, "Enter your leadership email address first, then select Forgot your password.");
+      document.getElementById("email").focus();
+      return;
+    }
+
+    forgotLink.textContent = "Sending recovery email…";
+    forgotLink.setAttribute("aria-disabled", "true");
+    const redirectTo = new URL("reset-password.html", window.location.href).href;
+    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+
+    if (error) {
+      window.InnovateHERAuth.showMessage(message, "We couldn't send the recovery email. Please try again in a moment.");
+      forgotLink.textContent = "Forgot your password?";
+      forgotLink.removeAttribute("aria-disabled");
+      return;
+    }
+
+    window.InnovateHERAuth.showMessage(message, "If that email belongs to an account, a password-reset link is on its way. Check your inbox.", false);
+    forgotLink.textContent = "Recovery email sent";
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
