@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chapter Login | InnovateHER</title>
+  <title>Chapter Leader Login | InnovateHER</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/chapter-portal.css">
 </head>
@@ -23,15 +23,15 @@
   <main class="portal-login">
     <div class="portal-login-card">
 
-      <span class="portal-eyebrow">InnovateHER Leadership</span>
+      <span class="portal-eyebrow">InnovateHER · Chapter Leadership</span>
 
-      <h1>Welcome <em>back.</em></h1>
+      <h1>Chapter leader <em>login.</em></h1>
 
       <p>
-        Sign in to access your chapter's resources,
-        manage events, and stay connected with
-        the InnovateHER network.
+        Sign in to access your chapter workspace, submit events for review, and stay connected with the InnovateHER network.
       </p>
+
+      <div id="chapterLoginMessage" class="auth-message" role="status" aria-live="polite" hidden></div>
 
       <form id="chapterLoginForm">
 
@@ -39,6 +39,7 @@
         <input
           type="email"
           id="email"
+          name="email"
           placeholder="Your chapter email"
           autocomplete="username"
           required
@@ -48,6 +49,7 @@
         <input
           type="password"
           id="password"
+          name="password"
           placeholder="Enter your password"
           autocomplete="current-password"
           required
@@ -65,7 +67,7 @@
           Contact the national team.
         </a>
         <br>
-        <small><a href="founder-login.html">Leadership Login</a></small>
+        <small><a href="founder-login.html">International Leadership Login</a></small>
       </p>
 
     </div>
@@ -79,6 +81,8 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
   <script src="js/chapter-portal.js"></script>
 </body>
 </html>
