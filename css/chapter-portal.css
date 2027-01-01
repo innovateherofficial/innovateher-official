@@ -385,6 +385,7 @@
 
 
 /* Event review feedback and resubmission */
+.event-row { flex-wrap:wrap; }
 .event-review-feedback { flex-basis:100%; width:100%; padding:11px 13px; border-left:3px solid #b66d82; border-radius:6px; background:#fbf3f5; color:#65404c !important; line-height:1.6; }
 .event-edit-button { margin-top:4px; }
 .event-form-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
