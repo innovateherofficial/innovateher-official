@@ -162,7 +162,7 @@
   async function loadEvents() {
     const filter = document.getElementById("eventStatusFilter").value;
     let query = client.from("events")
-      .select("id,chapter_id,title,description,event_date,start_time,end_time,city,state,country,status,created_at")
+      .select("id,chapter_id,title,description,event_date,start_time,end_time,city,state,country,status,review_notes,reviewed_at,created_at")
       .order("event_date", {ascending:true});
 
     if (filter !== "all") query = query.eq("status", filter);
@@ -187,10 +187,12 @@
           <h3>${escapeHTML(event.title)}</h3>
           <p class="event-card-chapter">${escapeHTML(chapterNames[event.chapter_id] || "Chapter")} · ${escapeHTML([event.city,event.state,event.country].filter(Boolean).join(", "))}</p>
           <p class="event-card-description">${escapeHTML(event.description || "")}</p>
+          ${event.review_notes ? `<p class="event-review-note"><strong>Review feedback:</strong> ${escapeHTML(event.review_notes)}</p>` : ""}
         </div>
         <div class="event-card-actions">
           ${event.status === "pending" ? `
             <button class="btn btn-primary event-action" data-status="approved" type="button">Approve</button>
+            <button class="btn btn-secondary event-action" data-status="changes_requested" type="button">Request changes</button>
             <button class="btn btn-secondary event-action" data-status="rejected" type="button">Reject</button>
           ` : ""}
           ${event.status === "approved" ? '<span class="event-approved-note">Visible as an approved event</span>' : ""}
@@ -292,21 +294,28 @@
     const card = button.closest("[data-event-id]");
     const eventId = card?.dataset.eventId;
     const nextStatus = button.dataset.status;
-    if (!eventId || !["approved","rejected"].includes(nextStatus)) return;
+    if (!eventId || !["approved","rejected","changes_requested"].includes(nextStatus)) return;
+    let reviewNotes = null;
+    if (nextStatus !== "approved") {
+      reviewNotes = window.prompt(nextStatus === "changes_requested" ? "What should the chapter leader change before resubmitting?" : "Why is this event being rejected? Please provide feedback for the chapter leader.");
+      if (reviewNotes === null) return;
+      reviewNotes = reviewNotes.trim();
+      if (!reviewNotes) { auth.showMessage(message, "Please enter feedback before continuing."); return; }
+    }
 
     button.disabled = true;
-    button.textContent = nextStatus === "approved" ? "Approving…" : "Rejecting…";
+    button.textContent = nextStatus === "approved" ? "Approving…" : nextStatus === "changes_requested" ? "Sending feedback…" : "Rejecting…";
     const {error} = await client.from("events")
-      .update({status:nextStatus, reviewed_by:founderUser.id})
+      .update({status:nextStatus, review_notes:reviewNotes, reviewed_by:founderUser.id, reviewed_at:new Date().toISOString()})
       .eq("id", eventId);
     if (error) {
       auth.showMessage(message, error.message || "Could not update this event.");
       button.disabled = false;
-      button.textContent = nextStatus === "approved" ? "Approve" : "Reject";
+      button.textContent = nextStatus === "approved" ? "Approve" : nextStatus === "changes_requested" ? "Request changes" : "Reject";
       return;
     }
 
-    auth.showMessage(message, `Event ${nextStatus}.`, false);
+    auth.showMessage(message, nextStatus === "changes_requested" ? "Feedback sent to the chapter leader." : `Event ${nextStatus}.`, false);
     try {
       await Promise.all([loadEvents(), loadOverview()]);
     } catch (loadError) {
