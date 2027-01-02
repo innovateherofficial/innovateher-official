@@ -61,9 +61,6 @@
     const category = categorySlug(event.event_type);
     const location = [event.city, event.state].filter(Boolean).join(", ");
     const time = [formatTime(event.start_time), formatTime(event.end_time)].filter(Boolean).join(" – ");
-    const ageRange = event.age_min != null && event.age_max != null
-      ? `Ages ${event.age_min}–${event.age_max}`
-      : event.age_min != null ? `Ages ${event.age_min}+` : "";
     const registrationUrl = safeRegistrationUrl(event.registration_url);
     const description = String(event.description || "").trim();
     const usefulDescription = description.length >= 35 ? `<p>${escapeHTML(description)}</p>` : "";
@@ -78,10 +75,16 @@
           <h3>${escapeHTML(event.title)}</h3>
           ${usefulDescription}
           <div class="event-meta">
-            <div class="meta-row"><span class="meta-label">Date</span><span class="meta-value">${escapeHTML(formatDate(event.event_date))}</span></div>
-            ${time ? `<div class="meta-row"><span class="meta-label">Time</span><span class="meta-value">${escapeHTML(time)}</span></div>` : ""}
-            ${ageRange ? `<div class="meta-row"><span class="meta-label">Ages</span><span class="meta-value">${escapeHTML(ageRange.replace(/^Ages\\s*/, ""))}</span></div>` : ""}
-            ${event.spots_available != null ? `<div class="meta-row"><span class="meta-label">Availability</span><span class="meta-value">${escapeHTML(event.spots_available)} spots</span></div>` : ""}
+            <div class="meta-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              ${escapeHTML(formatDate(event.event_date))}
+            </div>
+            ${time ? `<div class="meta-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${escapeHTML(time)}</div>` : ""}
+            <div class="meta-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              ${event.age_min != null && event.age_max != null ? `Ages ${escapeHTML(event.age_min)}–${escapeHTML(event.age_max)}` : event.age_min != null ? `Ages ${escapeHTML(event.age_min)}+` : "All ages"}
+            </div>
+            ${event.spots_available != null ? `<div class="meta-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>${escapeHTML(event.spots_available)} spots available</div>` : ""}
           </div>
           ${registrationUrl ? `<a class="btn btn-primary event-register-link" href="${escapeHTML(registrationUrl)}" target="_blank" rel="noopener noreferrer">Register</a>` : ""}
         </article>
