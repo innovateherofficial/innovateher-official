@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../../../../js/supabase-client.js" defer></script>
   <script src="../../../../js/script.js" defer></script>
   <script src="mainland.js" defer></script>
 </head>
@@ -72,38 +74,19 @@
           <p>Discover workshops, activities, and experiences happening through the Mainland Chapter.</p>
         </div>
 
-        <div class="event-carousel" id="event-carousel">
-          <div class="event-track">
-<article class="event-slide active">
-            <div class="event-image">Event photo coming soon</div>
-            <div class="event-content">
-              <span class="event-label">Coming Soon</span>
-              <h3>Upcoming Chapter Events</h3>
-              <p>Details about upcoming workshops and chapter activities will be shared here.</p>
-            </div>
-          </article>
-
-          <article class="event-slide">
-            <div class="event-image">Event photo coming soon</div>
-            <div class="event-content">
-              <span class="event-label">Hands-On Learning</span>
-              <h3>STEM Workshops</h3>
-              <p>Explore creative, hands-on opportunities to experiment, build, and learn.</p>
-            </div>
-          </article>
-
-          <article class="event-slide">
-            <div class="event-image">Event photo coming soon</div>
-            <div class="event-content">
-              <span class="event-label">Community</span>
-              <h3>Community Connections</h3>
-              <p>More opportunities to connect with the Mainland community will be announced soon.</p>
-            </div>
-          </article>
+        <div class="event-carousel" id="event-carousel" data-chapter-id="65944ed4-b8d4-45df-a0be-a6971935a506">
+          <div class="event-track" id="chapter-event-track">
+            <article class="event-slide active">
+              <div class="event-content">
+                <span class="event-label">Loading Events</span>
+                <h3>Upcoming Chapter Events</h3>
+                <p>Approved Mainland Chapter events will appear here.</p>
+              </div>
+            </article>
           </div>
         </div>
 
-        <div class="event-controls">
+        <div class="event-controls" id="chapter-event-controls" hidden>
           <button class="event-arrow" id="event-prev" type="button" aria-label="Previous event">‹</button>
           <div class="event-dots" id="event-dots"></div>
           <button class="event-arrow" id="event-next" type="button" aria-label="Next event">›</button>
