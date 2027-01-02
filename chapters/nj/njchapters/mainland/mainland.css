@@ -745,3 +745,45 @@
   max-width: 650px;
   margin: 0 auto;
 }
+
+
+/* Mainland hero spacing refinement */
+.chapter-mainland.chapter-page .chapter-hero {
+  min-height: 320px;
+  padding: 62px 24px;
+}
+.chapter-mainland.chapter-page .chapter-hero .eyebrow {
+  display: block;
+  margin: 0 0 7px;
+}
+.chapter-mainland.chapter-page .chapter-hero h1 { margin: 0 0 12px; }
+.chapter-mainland.chapter-page .chapter-hero p { margin: 0 auto; }
+
+/* Leadership biography popup, matching the other chapter pages */
+.chapter-mainland .bio-modal[open] {
+  position: fixed; inset: 0; margin: auto;
+  width: min(520px, calc(100vw - 36px)); max-width: 520px;
+  max-height: min(80vh, 680px); padding: 0; overflow: auto;
+  border: 1px solid color-mix(in srgb, var(--rose) 25%, white);
+  border-radius: 24px; background: var(--white); color: var(--text);
+  box-shadow: 0 24px 80px rgba(25, 15, 20, .24);
+}
+.chapter-mainland .bio-modal::backdrop {
+  background: rgba(28, 18, 24, .58); backdrop-filter: blur(5px);
+}
+.chapter-mainland .bio-modal-card {
+  position: relative; padding: 48px 38px 40px; text-align: center;
+}
+.chapter-mainland .bio-modal .bio-close {
+  position: absolute; top: 14px; right: 18px;
+  display: grid; place-items: center; width: 36px; height: 36px;
+  border: 0; border-radius: 50%; background: var(--blush);
+  color: var(--maroon); font-size: 1.5rem; cursor: pointer;
+}
+.chapter-mainland .bio-modal h2 { margin: 12px 0 8px; }
+.chapter-mainland .bio-modal p { color: var(--muted); line-height: 1.8; }
+.chapter-mainland .leader-card .bio-trigger { margin-top: 2px; }
+@media (max-width: 640px) {
+  .chapter-mainland.chapter-page .chapter-hero { min-height: 285px; padding: 52px 20px; }
+  .chapter-mainland .bio-modal-card { padding: 48px 25px 30px; }
+}
