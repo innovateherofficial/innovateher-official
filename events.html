@@ -53,28 +53,52 @@
     </section>
 
     <!-- ============ EVENTS LIST ============ -->
-    <!-- Pure CSS filtering — works even if JavaScript is blocked or fails to load.
-         Radio inputs control which cards + empty-state message show via :checked rules in style.css. -->
+    <!-- ============ EVENTS LIST + FILTERS ============ -->
     <section class="section">
       <div class="container">
-        <input type="radio" name="event-filter" id="filter-all" class="tab-radio" checked>
-        <input type="radio" name="event-filter" id="filter-workshop" class="tab-radio">
-        <input type="radio" name="event-filter" id="filter-info-session" class="tab-radio">
-        <input type="radio" name="event-filter" id="filter-conference" class="tab-radio">
-        <input type="radio" name="event-filter" id="filter-showcase" class="tab-radio">
-
-        <div class="filter-tabs" role="tablist" aria-label="Filter events by category">
-          <label for="filter-all" class="filter-tab">All</label>
-          <label for="filter-workshop" class="filter-tab">Workshop</label>
-          <label for="filter-info-session" class="filter-tab">Info Session</label>
-          <label for="filter-conference" class="filter-tab">Conference</label>
-          <label for="filter-showcase" class="filter-tab">Showcase</label>
+        <div class="events-toolbar" role="search" aria-label="Find and sort events">
+          <label class="events-search-field">
+            <span class="sr-only">Search events</span>
+            <span class="events-field-icon" aria-hidden="true">⌕</span>
+            <input id="event-search" type="search" placeholder="Search events..." autocomplete="off">
+          </label>
+          <label class="events-filter-field">
+            <span class="sr-only">Filter by location</span>
+            <span class="events-field-icon" aria-hidden="true">⌖</span>
+            <input id="event-location" type="search" placeholder="City or state..." autocomplete="off">
+          </label>
+          <label class="events-filter-field">
+            <span class="sr-only">Filter by date</span>
+            <select id="event-date-filter">
+              <option value="any">Any date</option>
+              <option value="7">Next 7 days</option>
+              <option value="30">Next 30 days</option>
+            </select>
+          </label>
+          <label class="events-filter-field">
+            <span class="sr-only">Filter by category</span>
+            <select id="event-category-filter">
+              <option value="all">All categories</option>
+              <option value="workshop">Workshops</option>
+              <option value="info-session">Info sessions</option>
+              <option value="conference">Conferences</option>
+              <option value="showcase">Showcases</option>
+            </select>
+          </label>
+          <label class="events-filter-field events-sort-field">
+            <span class="sr-only">Sort events</span>
+            <select id="event-sort">
+              <option value="soonest">Sort: Soonest</option>
+              <option value="latest">Sort: Latest</option>
+              <option value="az">Sort: A–Z</option>
+            </select>
+          </label>
         </div>
-
+        <p class="events-results-count" id="events-results-count" aria-live="polite"></p>
         <div class="events-grid" id="events-grid" aria-live="polite">
           <p class="events-loading">Loading upcoming InnovateHER events…</p>
         </div>
-        <p class="empty-state" id="events-empty">No events in this category yet — check back soon!</p>
+        <p class="empty-state" id="events-empty" hidden>No events match those filters. Try changing your search.</p>
       </div>
     </section>
 
