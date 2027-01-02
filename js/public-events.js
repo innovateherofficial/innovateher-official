@@ -78,10 +78,10 @@
           <h3>${escapeHTML(event.title)}</h3>
           ${usefulDescription}
           <div class="event-meta">
-            <div class="meta-row"><span aria-hidden="true">📅</span><span>${escapeHTML(formatDate(event.event_date))}</span></div>
-            ${time ? `<div class="meta-row"><span aria-hidden="true">🕒</span><span>${escapeHTML(time)}</span></div>` : ""}
-            ${ageRange ? `<div class="meta-row"><span aria-hidden="true">👧</span><span>${escapeHTML(ageRange)}</span></div>` : ""}
-            ${event.spots_available != null ? `<div class="meta-row"><span aria-hidden="true">✦</span><span>${escapeHTML(event.spots_available)} spots available</span></div>` : ""}
+            <div class="meta-row"><span class="meta-label">Date</span><span class="meta-value">${escapeHTML(formatDate(event.event_date))}</span></div>
+            ${time ? `<div class="meta-row"><span class="meta-label">Time</span><span class="meta-value">${escapeHTML(time)}</span></div>` : ""}
+            ${ageRange ? `<div class="meta-row"><span class="meta-label">Ages</span><span class="meta-value">${escapeHTML(ageRange.replace(/^Ages\\s*/, ""))}</span></div>` : ""}
+            ${event.spots_available != null ? `<div class="meta-row"><span class="meta-label">Availability</span><span class="meta-value">${escapeHTML(event.spots_available)} spots</span></div>` : ""}
           </div>
           ${registrationUrl ? `<a class="btn btn-primary event-register-link" href="${escapeHTML(registrationUrl)}" target="_blank" rel="noopener noreferrer">Register</a>` : ""}
         </article>
