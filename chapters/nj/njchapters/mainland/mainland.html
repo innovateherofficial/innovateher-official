@@ -56,15 +56,27 @@
           <div class="leader-photo">Y</div>
           <h3>Yasmine Saloum</h3>
           <p class="leader-role">Co-President</p>
+          <button class="chapter-button bio-trigger" type="button" data-name="Yasmine Saloum" data-role="Co-President" data-bio="Learn more about Yasmine and her work helping lead the InnovateHER Mainland Chapter. A fuller leadership biography will be shared here soon.">Read Bio</button>
         </article>
 
         <article class="leader-card">
           <div class="leader-photo">S</div>
           <h3>Samantha Moreta</h3>
           <p class="leader-role">Co-President</p>
+          <button class="chapter-button bio-trigger" type="button" data-name="Samantha Moreta" data-role="Co-President" data-bio="Learn more about Samantha and her work helping lead the InnovateHER Mainland Chapter. A fuller leadership biography will be shared here soon.">Read Bio</button>
         </article>
       </div>
     </section>
+
+    <dialog class="bio-modal" id="bio-modal" aria-labelledby="bio-name">
+      <div class="bio-modal-card">
+        <button class="bio-close" id="bio-close" type="button" aria-label="Close biography">&times;</button>
+        <div class="eyebrow">Meet Our Leadership</div>
+        <h2 id="bio-name">Name</h2>
+        <div class="leader-role" id="bio-role">Position</div>
+        <p id="bio-description"></p>
+      </div>
+    </dialog>
 
     <section class="chapter-section events-section">
       <div class="events-inner">
