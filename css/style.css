@@ -1249,3 +1249,81 @@ input::placeholder, textarea::placeholder { color: #9a8f8e; }
   .event-card { padding: 23px; }
   .event-card .top-row { margin-bottom: 16px; }
 }
+
+
+/* Restore the original Opening Workshop / Holiday Workshop card design.
+   The dynamic event feed keeps the same layout and styling as the original cards. */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;
+  gap: 28px;
+}
+.event-card-link { display: block; border-radius: var(--radius-lg); }
+.event-card {
+  display: flex;
+  height: 100%;
+  padding: 30px;
+  flex-direction: column;
+  border: 3px solid var(--blush);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition), box-shadow var(--transition), border-color 150ms;
+}
+.event-card-link:hover .event-card {
+  transform: translateY(-6px) rotate(-0.8deg);
+  border-color: var(--pink);
+  box-shadow: var(--shadow-hover);
+}
+.event-card .top-row {
+  display: flex;
+  margin-bottom: 18px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.event-card .tag {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--blush);
+  color: var(--wine-dark);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+.event-card .location {
+  max-width: 58%;
+  color: var(--text-light);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: right;
+}
+.event-card h3 { margin: 0 0 10px; font-size: 26px; }
+.event-card > p { margin: 0; font-size: 15.5px; line-height: 1.7; }
+.event-card .event-meta {
+  display: grid;
+  margin-top: auto;
+  padding-top: 22px;
+  gap: 10px;
+}
+.event-card .meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--wine-dark);
+  font-size: 15px;
+  font-weight: 500;
+}
+.event-card .meta-row svg { flex: 0 0 auto; color: var(--rose-text); }
+.event-card .event-register-link { margin-top: 24px; align-self: flex-start; }
+@media (max-width: 960px) {
+  .events-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .events-grid { grid-template-columns: 1fr; gap: 22px; }
+}
