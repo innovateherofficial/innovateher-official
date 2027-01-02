@@ -74,7 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
       <article class="event-slide">
         <div class="event-image">InnovateHER Chapter Event</div>
         <div class="event-content">
-          <span class="event-label">${escapeHTML(event.event_type || 'Chapter Event')}</span>
           <h3>${escapeHTML(event.title)}</h3>
           <p class="chapter-event-details">
             ${escapeHTML(formatDate(event.event_date))}
