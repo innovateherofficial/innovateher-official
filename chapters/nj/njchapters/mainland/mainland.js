@@ -76,7 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="event-content">
           <span class="event-label">${escapeHTML(event.event_type || 'Chapter Event')}</span>
           <h3>${escapeHTML(event.title)}</h3>
-          <p>${escapeHTML(event.description || 'Join the Mainland Chapter for this upcoming event.')}</p>
           <p class="chapter-event-details">
             ${escapeHTML(formatDate(event.event_date))}
             ${time ? `<span> · ${escapeHTML(time)}</span>` : ''}
