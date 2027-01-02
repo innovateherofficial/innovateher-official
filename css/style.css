@@ -1118,3 +1118,12 @@ input::placeholder, textarea::placeholder { color: #9a8f8e; }
   .state-name { font-size: 17px; }
   .chapter-grid { grid-template-columns: 1fr; }
 }
+
+/* Database-powered public event cards */
+.events-loading {
+  grid-column:1/-1; padding:36px 20px; border:2px dashed var(--pink);
+  border-radius:var(--radius-md); background:var(--blush-light);
+  color:var(--text-body); font-family:var(--font-ui); text-align:center;
+}
+.event-register-link { margin-top:24px; align-self:flex-start; }
+.event-card .event-meta { margin-top:auto; }
