@@ -146,6 +146,7 @@
 
     .gi-hero-image-wrap {
       position: relative;
+      height: 475px;
       padding: 0 0 25px 25px;
     }
 
@@ -160,13 +161,18 @@
     }
 
     .gi-hero-image {
-      position: relative;
+      position: absolute;
+      top: 50%;
+      left: 50%;
       z-index: 1;
       display: block;
-      width: 100%;
-      height: 450px;
+      width: 450px;
+      height: 100%;
+      max-width: none;
       object-fit: cover;
       background: var(--gi-blush);
+      transform: translate(-50%, -50%) rotate(90deg);
+      transform-origin: center;
     }
 
     .gi-image-caption {
@@ -633,8 +639,12 @@
         margin: 15px 12px 0 0;
       }
 
+      .gi-hero-image-wrap {
+        height: 355px;
+      }
+
       .gi-hero-image {
-        height: 330px;
+        width: 330px;
       }
 
       .gi-leadership,
