@@ -1320,7 +1320,10 @@ input::placeholder, textarea::placeholder { color: #9a8f8e; }
   font-weight: 500;
 }
 .event-card .meta-row svg { flex: 0 0 auto; color: var(--rose-text); }
-.event-card .event-register-link { margin-top: 24px; align-self: flex-start; }
+.event-card .event-register-link {
+  margin: 24px auto 0;
+  align-self: center;
+}
 @media (max-width: 960px) {
   .events-grid { grid-template-columns: repeat(2, 1fr); }
 }
