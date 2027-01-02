@@ -716,3 +716,32 @@
   outline: 3px solid var(--rose);
   outline-offset: 4px;
 }
+
+/* Hero alignment: keep the heading centered with its description directly beneath it. */
+.chapter-mainland.chapter-page .chapter-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.chapter-mainland.chapter-page .chapter-hero .hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.chapter-mainland.chapter-page .chapter-hero .hero-inner h1,
+.chapter-mainland.chapter-page .chapter-hero .hero-inner p {
+  width: 100%;
+  text-align: center;
+}
+
+.chapter-mainland.chapter-page .chapter-hero .hero-inner p {
+  max-width: 650px;
+  margin: 0 auto;
+}
