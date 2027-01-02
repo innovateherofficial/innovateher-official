@@ -1127,3 +1127,52 @@ input::placeholder, textarea::placeholder { color: #9a8f8e; }
 }
 .event-register-link { margin-top:24px; align-self:flex-start; }
 .event-card .event-meta { margin-top:auto; }
+
+
+/* Events directory search + filter toolbar */
+.events-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.7fr) minmax(160px, 1.15fr) repeat(3, minmax(135px, 1fr));
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 14px;
+  border: 2px solid var(--blush);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+.events-toolbar label { position: relative; display: block; min-width: 0; }
+.events-toolbar input,
+.events-toolbar select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 34px 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--ivory);
+  color: var(--text);
+  font-size: 14px;
+}
+.events-toolbar input:focus,
+.events-toolbar select:focus { border-color: var(--wine); outline: 3px solid rgba(219,168,177,.3); }
+.events-toolbar .events-search-field input { padding-left: 38px; }
+.events-field-icon { position: absolute; z-index: 1; top: 50%; left: 13px; color: var(--wine-light); font-size: 20px; line-height: 1; transform: translateY(-50%); pointer-events: none; }
+.events-filter-field select { cursor: pointer; }
+.events-results-count { margin: 0 0 22px; color: var(--text-light); font-size: 14px; }
+#events-empty[hidden] { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@media (max-width: 1050px) {
+  .events-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .events-search-field { grid-column: span 2; }
+}
+@media (max-width: 720px) {
+  .events-toolbar { grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+  .events-search-field { grid-column: 1 / -1; }
+  .events-sort-field { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) {
+  .events-toolbar { grid-template-columns: 1fr; }
+  .events-search-field, .events-sort-field { grid-column: auto; }
+}
