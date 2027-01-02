@@ -1143,7 +1143,7 @@ input::placeholder, textarea::placeholder { color: #9a8f8e; }
   box-shadow: var(--shadow-soft);
 }
 .events-toolbar label { position: relative; display: block; min-width: 0; }
-.events-toolbar input,
+.events-toolbar input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),
 .events-toolbar select {
   width: 100%;
   min-height: 48px;
@@ -1154,9 +1154,9 @@ input::placeholder, textarea::placeholder { color: #9a8f8e; }
   color: var(--text);
   font-size: 14px;
 }
+.events-toolbar .events-search-field input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]) { padding-left: 38px; }
 .events-toolbar input:focus,
 .events-toolbar select:focus { border-color: var(--wine); outline: 3px solid rgba(219,168,177,.3); }
-.events-toolbar .events-search-field input { padding-left: 38px; }
 .events-field-icon { position: absolute; z-index: 1; top: 50%; left: 13px; color: var(--wine-light); font-size: 20px; line-height: 1; transform: translateY(-50%); pointer-events: none; }
 .events-filter-field select { cursor: pointer; }
 .events-results-count { margin: 0 0 22px; color: var(--text-light); font-size: 14px; }
