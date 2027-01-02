@@ -1,7 +1,6 @@
 // Public InnovateHER events — only approved, upcoming submissions are displayed.
 (() => {
   const grid = document.getElementById("events-grid");
-  const emptyState = document.getElementById("events-empty");
   const client = window.innovateHerSupabase;
 
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -99,7 +98,6 @@
       grid.innerHTML = events.length
         ? events.map(renderEvent).join("")
         : '<p class="events-loading">No upcoming events just yet — check back soon!</p>';
-      if (emptyState) emptyState.style.display = "none";
     } catch (error) {
       console.error("Could not load public InnovateHER events:", error);
       grid.innerHTML = '<p class="events-loading">We could not load events right now. Please try again soon.</p>';
