@@ -1,7 +1,17 @@
 // Public InnovateHER events — only approved, upcoming submissions are displayed.
 (() => {
   const grid = document.getElementById("events-grid");
+  const emptyState = document.getElementById("events-empty");
+  const resultsCount = document.getElementById("events-results-count");
   const client = window.innovateHerSupabase;
+  const controls = {
+    search: document.getElementById("event-search"),
+    location: document.getElementById("event-location"),
+    date: document.getElementById("event-date-filter"),
+    category: document.getElementById("event-category-filter"),
+    sort: document.getElementById("event-sort")
+  };
+  let allEvents = [];
 
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
@@ -26,8 +36,7 @@
     const [hourText, minuteText] = value.split(":");
     const hour = Number(hourText);
     const suffix = hour >= 12 ? "PM" : "AM";
-    const displayHour = hour % 12 || 12;
-    return `${displayHour}:${minuteText} ${suffix}`;
+    return `${hour % 12 || 12}:${minuteText} ${suffix}`;
   }
 
   function categorySlug(value) {
@@ -79,6 +88,42 @@
       </div>`;
   }
 
+  function renderFilteredEvents() {
+    const searchTerm = controls.search.value.trim().toLowerCase();
+    const locationTerm = controls.location.value.trim().toLowerCase();
+    const category = controls.category.value;
+    const dateWindow = controls.date.value;
+    const today = localDateString();
+    const lastDate = dateWindow === "any" ? null : new Date();
+    if (lastDate) lastDate.setDate(lastDate.getDate() + Number(dateWindow));
+    const lastDateString = lastDate ? localDateString(lastDate) : null;
+
+    let visibleEvents = allEvents.filter(event => {
+      const searchableText = [event.title, event.description, event.event_type, event.city, event.state, event.country]
+        .filter(Boolean).join(" ").toLowerCase();
+      const locationText = [event.city, event.state, event.country].filter(Boolean).join(" ").toLowerCase();
+      const matchesSearch = !searchTerm || searchableText.includes(searchTerm);
+      const matchesLocation = !locationTerm || locationText.includes(locationTerm);
+      const matchesCategory = category === "all" || categorySlug(event.event_type) === category;
+      const matchesDate = !lastDateString || (event.event_date >= today && event.event_date <= lastDateString);
+      return matchesSearch && matchesLocation && matchesCategory && matchesDate;
+    });
+
+    if (controls.sort.value === "latest") {
+      visibleEvents.sort((a,b) => b.event_date.localeCompare(a.event_date) || String(b.start_time || "").localeCompare(String(a.start_time || "")));
+    } else if (controls.sort.value === "az") {
+      visibleEvents.sort((a,b) => String(a.title || "").localeCompare(String(b.title || "")));
+    } else {
+      visibleEvents.sort((a,b) => a.event_date.localeCompare(b.event_date) || String(a.start_time || "").localeCompare(String(b.start_time || "")));
+    }
+
+    grid.innerHTML = visibleEvents.length
+      ? visibleEvents.map(renderEvent).join("")
+      : "";
+    emptyState.hidden = visibleEvents.length > 0;
+    resultsCount.textContent = `${visibleEvents.length} ${visibleEvents.length === 1 ? "event" : "events"} found`;
+  }
+
   async function loadPublicEvents() {
     if (!client) {
       grid.innerHTML = '<p class="events-loading">Events are temporarily unavailable. Please check back soon.</p>';
@@ -94,15 +139,19 @@
         .order("start_time", {ascending:true});
 
       if (error) throw error;
-      const events = data || [];
-      grid.innerHTML = events.length
-        ? events.map(renderEvent).join("")
-        : '<p class="events-loading">No upcoming events just yet — check back soon!</p>';
+      allEvents = data || [];
+      renderFilteredEvents();
     } catch (error) {
       console.error("Could not load public InnovateHER events:", error);
       grid.innerHTML = '<p class="events-loading">We could not load events right now. Please try again soon.</p>';
+      resultsCount.textContent = "";
     }
   }
+
+  Object.values(controls).forEach(control => {
+    control.addEventListener("input", renderFilteredEvents);
+    control.addEventListener("change", renderFilteredEvents);
+  });
 
   loadPublicEvents();
 })();
